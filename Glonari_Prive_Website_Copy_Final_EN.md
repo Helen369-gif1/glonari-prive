@@ -1,0 +1,376 @@
+# GLONARI PRIVÉ™
+
+## Website Copy — Compact English Version · Final
+
+Exceptional Living. Intelligent Wealth.
+
+---
+
+# PAGE 01 — HOME
+
+## Screen 01 — Hero
+
+**The Private Estates Collection**
+
+### Exceptional Living. Intelligent Wealth.
+
+A different relationship with exceptional real estate, your lifestyle and your wealth.
+
+**CTA:** Reposition Your Wealth
+
+**CTA:** Experience Your Home
+
+## Screen 02 — Two Opportunities
+
+### One program. Two distinct opportunities.
+
+The freedom to think differently about real estate.
+
+**For Property Owners — Reposition Your Wealth.**
+
+Explore a qualifying property contribution in exchange for GPA equity, and a different way to hold your real estate wealth.
+
+**CTA:** The Owner Opportunity
+
+**For Prospective Members — Own Your Wealth. Experience Your Home.**
+
+Enjoy an exceptional residence through a separate Home agreement while investing your capital differently.
+
+**CTA:** The Member Experience
+
+## Screen 03 — The Privé Philosophy
+
+### Where you live. Where you invest.
+
+Your lifestyle and investment need not be represented by the same asset.
+
+Glonari Properties seeks to own and operate a curated residential portfolio. GPA is its Class A corporate equity; occupancy is governed by a separate Home agreement.
+
+## Screen 04 — The Private Estates Collection
+
+### Exceptional places. Exceptional possibilities.
+
+**The Oceanfront Experience**
+
+**Above the Extraordinary**
+
+**A Private Sanctuary**
+
+**CTA:** Explore the Collection
+
+*Illustrative residences; not available inventory.*
+
+## Screen 05 — Gia & Estate Management
+
+**Gia™ — AI-Powered Estate Manager**
+
+### Enjoy your estate. Leave the management to us.
+
+A specialized Gia, supported by human estate management professionals, is designed to coordinate the responsibilities of an exceptional home.
+
+**CTA:** Meet Gia & Explore Estate Management
+
+## Screen 06 — Private Invitation
+
+### Your next chapter begins with a conversation.
+
+Explore your property, your residence and your financial objectives in a confidential discussion.
+
+**CTA:** Request a Private Consultation
+
+**Secondary CTA:** Talk with Gia
+
+---
+
+# PAGE 02 — PROPERTY OWNERS
+
+## Screen 01 — Hero
+
+**For Exceptional Property Owners**
+
+### Reposition Your Wealth.
+
+One exceptional property. A world of possibilities.
+
+**CTA:** Request a Property Evaluation
+
+## Screen 02 — The Cost of Waiting
+
+### Even without a mortgage, ownership has a cost.
+
+Taxes, insurance, staffing, maintenance, repairs and periodic improvements continue even when a property is unsold.
+
+Your property may be desirable. The purchase commitment may be the barrier.
+
+Glonari Privé introduces an alternative proposition for prospective residents who want to enjoy an exceptional home without committing its full purchase price to a single property. This may broaden the potential audience, although demand and placement are not assured.
+
+## Screen 03 — A Different Form of Ownership
+
+### From one title to divisible equity.
+
+Glonari Properties may acquire a qualifying property at an agreed valuation in exchange for GPA, its non-voting Class A shares. You would participate in its portfolio and operating enterprise, rather than retain direct title to the property.
+
+Unlike a whole-property sale, divisible equity may allow eligible shareholders to sell part of their holdings while retaining the remainder, subject to transfer restrictions and available buyers. Liquidity and sale prices are not guaranteed.
+
+## Screen 04 — The Intelligence Behind the Wealth
+
+### More than property appreciation.
+
+Glonari Properties is designed to create economic value through its real estate assets and operating business.
+
+**Real Estate** — Independently supported property values.
+
+**Contracted Income** — Recurring Home agreements and qualifying operating revenue.
+
+**NAV+** — Estimated net asset value plus eligible incremental net operating value, without double counting.
+
+**Reinvestment** — Available retained earnings may support additional acquisitions.
+
+GPA is corporate equity, not cash or direct title to an individual property. Investment values may rise or fall, and capital may be lost.
+
+## Screen 05 — Your Owner Journey
+
+### A confidential, considered process.
+
+**01 — Property Evaluation**
+
+Review the property, title, valuation and operating costs.
+
+**02 — Agreed Acquisition**
+
+Explore an individual proposal, complete due diligence and agree the consideration and applicable terms.
+
+**03 — GPA Ownership**
+
+Upon completion, receive shares and transfer agreed property responsibilities.
+
+Every property is different. Explore an individual proposal based on your property and financial objectives.
+
+**CTA:** Request a Property Evaluation
+
+---
+
+# PAGE 03 — MEMBERS
+
+## Screen 01 — Hero
+
+**For Prospective Residents**
+
+### Own Your Wealth. Experience Your Home.
+
+An exceptional place to live. An intelligent way to invest.
+
+**CTA:** Explore the Member Experience
+
+## Screen 02 — Beyond Traditional Renting
+
+### A residence that feels like your home.
+
+An exceptional home is more than a place to stay. It is a reflection of your lifestyle, preferences and personal choices.
+
+Traditional leases may limit personalization and residential continuity. Privé is designed around a more considered residential relationship, with opportunities to shape your home experience according to your individual agreement.
+
+Privacy, personal expression and greater continuity — supported by thoughtful estate management.
+
+*Occupancy rights, duration and permitted modifications are governed by the individual Home agreement.*
+
+## Screen 03 — Capital Flexibility
+
+### The same exceptional residence. A different capital decision.
+
+Rather than committing the full purchase price to one property, an eligible member may establish a qualifying GPA investment and enjoy the residence through a separate Home agreement.
+
+Choose how you allocate your capital while keeping your investment and residential relationship separate. Ending a Home agreement does not automatically redeem or sell your GPA holdings.
+
+GPA qualification and Home fees vary by property. Lower initial capital does not necessarily mean lower ongoing costs. Residential fees remain payable regardless of investment performance.
+
+GPA is corporate equity, not cash or direct title to an individual property. Investment values may rise or fall, and capital may be lost.
+
+## Screen 04 — How It Works
+
+### Enjoy the residence. Invest separately.
+
+**01 — Choose Your Residence**
+
+Explore qualifying homes or introduce one for review.
+
+**02 — Establish Your GPA Position**
+
+Qualify under the property-specific financial and investment requirements.
+
+**03 — Enjoy Your Home**
+
+Complete the Home agreement and onboarding with Estate Management.
+
+Gia and human estate professionals are designed to coordinate household staff, contractors, maintenance, equipment and estate administration. You may also explore other qualifying residences as your needs change, subject to availability and new agreements.
+
+**CTA:** Explore Estate Management
+
+## Screen 05 — Private Invitation
+
+### The life you desire. The wealth you want to build.
+
+Discover a residential experience shaped around your lifestyle and financial objectives.
+
+**CTA:** Request a Private Consultation
+
+**Secondary CTA:** Explore the Collection
+
+---
+
+# PAGE 04 — THE PRIVATE ESTATES COLLECTION
+
+## Screen 01 — Hero
+
+### Exceptional places. Exceptional possibilities.
+
+A curated vision for extraordinary residential experiences.
+
+**CTA:** Explore Residences
+
+## Screen 02 — The Collection
+
+### A residence as individual as your life.
+
+**Coastal Residences — The Oceanfront Experience**
+
+An expansive terrace, panoramic views and architecture designed around the horizon.
+
+**Urban Residences — Above the Extraordinary**
+
+A refined city residence with a different perspective on the skyline.
+
+**Private Retreats — A Private Sanctuary**
+
+A retreat where architectural beauty meets privacy and calm.
+
+*Conceptual residences and imagery only. No residence pictured is represented as owned, listed or available.*
+
+## Screen 03 — A Residence of Your Choosing
+
+### Your next home may be one you introduce to us.
+
+Rather than limit your search to available portfolio properties, introduce an exceptional residence you would like Glonari Properties to evaluate for acquisition and Privé participation.
+
+**CTA:** Introduce a Residence
+
+## Screen 04 — Private Invitation
+
+### Find a place that feels like you.
+
+Tell us where you would like to live and what matters most in your residential experience.
+
+**CTA:** Request a Private Consultation
+
+---
+
+# PAGE 05 — GIA & ESTATE MANAGEMENT
+
+## Screen 01 — Hero
+
+**Gia™ — AI-Powered Estate Manager**
+
+### Enjoy your estate. Leave the management to us.
+
+Exceptional homes involve complex responsibilities. Privé brings together Gia and human estate management professionals to coordinate the residence.
+
+**CTA:** Talk with Gia
+
+## Screen 02 — Meet Gia
+
+### A conversation, not a search box.
+
+Gia is your intelligent guide to Glonari Privé. Ask questions about the opportunity, explore residences, understand GPA or request an explanation of the information presented on the website.
+
+**CTA:** Start a Conversation
+
+## Screen 03 — The Estate Experience
+
+### Thoughtful coordination throughout your home.
+
+**Household Staff** — Scheduling, communication and coordination.
+
+**Maintenance** — Service schedules, maintenance history and preventive care.
+
+**Contractors** — Coordinate estimates, approved work and vendors.
+
+**Property Systems** — Track appliances, mechanical equipment and service needs.
+
+**Estate Administration** — Assist with budgets, documentation and renewal coordination.
+
+**Personal Preferences** — Support a residential experience tailored to your preferences.
+
+Gia is designed to support coordination alongside qualified human professionals. Services and responsibility for costs depend on each Home agreement.
+
+## Screen 04 — Invitation
+
+### More time to enjoy your home.
+
+Discover an estate experience designed around the way you want to live.
+
+**CTA:** Request a Private Consultation
+
+---
+
+# PAGE 06 — PRIVATE CONSULTATION
+
+## Screen 01 — Consultation Request
+
+### Your next chapter begins with a conversation.
+
+Explore your property, your residence and your financial objectives in a confidential discussion.
+
+**I am interested in:**
+
+- Repositioning a property
+- Experiencing a residence
+- General program information
+
+**Form Fields**
+
+- Name
+- Email Address
+- Preferred Location or Property Details (Optional)
+- Message (Optional)
+
+I agree to be contacted regarding my inquiry and acknowledge the Privacy Policy.
+
+**CTA:** Request a Private Consultation
+
+---
+
+# SHARED WEBSITE ELEMENTS
+
+## Main Navigation
+
+- Home
+- Property Owners
+- Members
+- The Collection
+- Gia & Estate Management
+
+**Primary CTA:** Private Consultation
+
+## Persistent Gia Assistant
+
+**Meet Gia**
+
+Your intelligent Privé guide.
+
+**CTA:** Talk with Gia
+
+## Footer
+
+**GLONARI PRIVÉ™**
+
+Exceptional Living. Intelligent Wealth.
+
+Home · Property Owners · Members · The Collection · Gia & Estate Management · Private Consultation
+
+Privacy Policy · Terms of Use · Investment Disclosures
+
+© 2026 Glonari Properties. All rights reserved.
+
+**General Website Disclosure**
+
+Participation is subject to property qualification, investor eligibility, applicable law and definitive agreements. GPA represents corporate equity and involves investment risk. Property imagery may be illustrative. Residential availability, investment performance and liquidity are not guaranteed.
