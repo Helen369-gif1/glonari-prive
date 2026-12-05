@@ -29,7 +29,7 @@
 @media (max-width:480px){.actions{flex-direction:column;min-width:0}.hero p.lead{font-size:16px}}
 
 /* 02 Two Opportunities */
-.two{padding-block:var(--section-y)}
+.two{padding-top:var(--section-y)}
 .two-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);align-items:start}
 .two-grid>*{min-width:0}
 .two h2{grid-column:1/10;display:grid;grid-template-columns:subgrid;font-size:clamp(30px,3.8vw,52px);line-height:1.12}
@@ -58,3 +58,32 @@
   .opp-b{margin-top:64px;padding-left:24px}
 }
 @media (prefers-reduced-motion:reduce){.js-reveal .reveal-photo:not(.is-in){clip-path:none}}
+
+/* 03 The Privé Philosophy — final state is the base; the pinned scene only plays towards it */
+.philo{padding-top:var(--section-y);padding-bottom:clamp(120px,16vw,240px)}
+.philo-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:1fr auto auto 1fr;column-gap:clamp(16px,2vw,32px);align-items:start}
+.philo-grid>*{min-width:0}
+.philo h2{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:subgrid;font-size:clamp(30px,3.8vw,52px);line-height:1.12}
+.philo h2 span{display:block}
+.ph-l{grid-column:1/5;text-align:right}
+.ph-r{grid-column:9/13}
+.philo-photo{position:relative;z-index:1;grid-column:5/9;grid-row:1/5;aspect-ratio:4/5;overflow:hidden;background:var(--line)}
+.philo-photo picture,.philo-photo img{display:block;width:100%;height:100%}
+.philo-photo img{object-fit:cover}
+.philo-sub{grid-column:1/5;grid-row:3;margin-top:28px;text-align:right;font:italic 400 clamp(22px,1.7vw,24px)/1.35 var(--accent)}
+.philo-body{grid-column:9/13;grid-row:3;margin-top:48px;max-width:40ch}
+.philo-line{display:none}
+/* pinned scene: desktop only, set by js */
+.has-scenes .philo{padding-top:0}
+.has-scenes .philo-stage{position:relative;height:100svh;padding-top:var(--header-h);display:flex;align-items:center}
+.has-scenes .philo-stage .container{width:min(100%,calc(var(--container) + 2 * var(--page-pad)))}
+.has-scenes .philo-line{display:block;position:absolute;left:50%;top:calc(var(--header-h) + (100svh - var(--header-h)) * .3);height:calc((100svh - var(--header-h)) * .4);width:1px;background:var(--rose)}
+@media (max-width:900px),(max-height:639px){
+  .philo-grid{display:block}
+  .philo h2{display:block}
+  .ph-l,.ph-r{text-align:left}
+  .ph-l::after{content:"";display:block;width:1px;height:64px;margin:24px 0;background:var(--rose)}
+  .philo-photo{max-width:480px;margin-top:48px}
+  .philo-sub{margin-top:40px;text-align:left}
+  .philo-body{margin-top:24px}
+}
