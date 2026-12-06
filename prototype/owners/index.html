@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glonari Privé — Property Owners, scroll prototype</title>
+<style>
+@font-face{font-family:Cinzel;font-weight:400;src:url(fonts/cinzel-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cinzel;font-weight:500;src:url(fonts/cinzel-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Playfair;font-style:italic;font-weight:400;src:url(fonts/playfair-display-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mont;font-weight:400;src:url(fonts/montserrat-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mont;font-weight:500;src:url(fonts/montserrat-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mont;font-weight:600;src:url(fonts/montserrat-latin-600-normal.woff2) format("woff2");font-display:swap}
+:root{--bg:#F4EDE2;--surface:#FBF7F0;--line:#E2D7C6;--ink:#1F1A14;--ink2:#5C5145;--obs:#0B1016;--mid:#142332;--rose:#B76E4C;--rose-soft:#D39A7B;--plat:#D9DDE3;--cham:#F3EFE6;--pad:clamp(24px,4vw,56px);--y:clamp(88px,10vw,148px);--hh:84px;--ease:cubic-bezier(.22,.61,.36,1)}
+@media(max-width:768px){:root{--hh:72px}}@media(max-width:480px){:root{--hh:64px;--pad:20px}}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--obs);-webkit-text-size-adjust:100%}
+body{font:400 17px/1.65 Mont,sans-serif;color:var(--ink);background:var(--bg)}
+img{display:block;max-width:100%}a{color:inherit}ul{list-style:none}
+h1,h2,h3{font-weight:400}
+.cn{font-family:Cinzel,serif;font-weight:400;line-height:1.04}
+.pf{font-family:Playfair,serif;font-style:italic;font-weight:400;line-height:1.1;text-transform:none}
+.ln{display:block;white-space:nowrap}
+.w{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:top;padding:0 .14em .18em 0;margin:0 -.14em -.18em 0}.c{display:inline-block;will-change:transform}
+.k{display:flex;align-items:center;gap:18px;font:500 12px/1.4 Mont;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}.k:before{content:"";width:72px;height:1px;background:var(--rose);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border:1px solid var(--rose);border-radius:2px;background:var(--rose);color:var(--obs);font:600 13px/1.3 Mont;letter-spacing:.06em;text-decoration:none;transition:background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease)}
+.btn:hover{background:var(--rose-soft);border-color:var(--rose-soft)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px)}.grid>*{min-width:0}
+/* header: same as the site (solid obsidian) */
+.nav{position:fixed;inset:0 0 auto;z-index:40;height:var(--hh);background:var(--obs);color:var(--cham);border-bottom:1px solid #ffffff24}
+.nav-in{display:flex;align-items:center;gap:32px;height:100%;padding-inline:var(--pad)}
+.brand{display:grid;justify-items:center;line-height:1;text-decoration:none;margin-right:auto}
+.brand b{font:500 20px/1 Cinzel;letter-spacing:.2em;margin-right:-.2em}.brand span{font:500 9px/1 Mont;letter-spacing:.7em;margin:7px -.7em 0 0;color:var(--rose-soft)}
+.menu{display:flex;gap:clamp(18px,2vw,32px);font-size:13px;font-weight:500}.menu a{text-decoration:none;padding:8px 0;border-bottom:1px solid transparent}.menu a:hover,.menu a[aria-current]{border-color:var(--rose-soft)}
+.nav .btn{min-height:42px;padding:8px 20px}
+@media(max-width:900px){.menu{display:none}}@media(max-width:600px){.nav .btn{display:none}}
+#note{position:fixed;left:16px;bottom:16px;z-index:60;max-width:430px;background:#0B1016e6;color:var(--cham);font:400 13px/1.45 Mont,Arial,sans-serif;padding:12px 16px;border-left:3px solid var(--rose)}#note b{display:block;font:500 11px Mont,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-soft);margin-bottom:4px}
+@media(max-width:700px){#note{display:none}}
+
+/* 01 Hero — light */
+.hero{position:relative;min-height:100svh;padding:calc(var(--hh) + clamp(40px,7vh,88px)) var(--pad) clamp(80px,11vh,130px);overflow-x:clip}
+.hero .txt{position:relative;z-index:2}
+.hero h1{font-size:clamp(42px,8.2vw,132px);margin-top:40px}
+.hero .l2{padding-left:10vw}.hero .l3{padding-left:4vw}
+.hero .sub{font-size:clamp(24px,2.5vw,36px);max-width:14em;margin:clamp(28px,3.4vw,48px) 0 0 15vw;color:var(--ink2)}
+.hero .btn{margin:clamp(28px,3vw,40px) 0 0 15vw}
+.phw{position:absolute;right:var(--pad);top:calc(var(--hh) + 40px);width:min(28vw,430px)}
+.phw:before{content:"";position:absolute;inset:0;border:1px solid var(--rose);transform:translate(14px,14px)}
+.phw .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#cdbfa8}.phw img{width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.hero{min-height:0}.phw{position:relative;top:auto;right:auto;width:min(78%,420px);margin:56px 0 0 auto}.hero .l2,.hero .l3{padding-left:0}.hero .sub,.hero .btn{margin-left:0}.hero h1{font-size:clamp(40px,11.5vw,80px)}.ln{white-space:normal}}
+
+/* 02 Cost of Waiting — dark */
+.cost{background:var(--obs);color:var(--cham);padding:var(--y) var(--pad)}
+.cost{overflow-x:clip}
+.cost .ph{grid-column:1/5;grid-row:2/5;align-self:start;aspect-ratio:3/4;overflow:hidden;background:#142332;margin-top:clamp(48px,5vw,80px)}.cost .ph img{width:100%;height:116%;object-fit:cover}
+.cost h2{grid-column:5/13;grid-row:1;font-size:clamp(30px,4.6vw,76px)}.cost h2 .ln{white-space:normal}
+.cost .p1{grid-column:5/12;grid-row:2;margin-top:clamp(48px,5vw,80px);font-size:clamp(20px,1.9vw,27px);line-height:1.5;text-indent:3.2em}
+.cost .say{grid-column:5/13;grid-row:3;margin-top:clamp(72px,8vw,128px);font-size:clamp(26px,3.5vw,56px)}
+.cost .say .ln{white-space:normal}.cost .say .ln+.ln{color:var(--rose-soft);margin-top:.18em;padding-left:1.4em}
+.cost .p3{grid-column:7/13;grid-row:4;margin-top:clamp(56px,6vw,96px);padding-top:28px;border-top:1px solid #ffffff24;font-size:18px;color:var(--plat)}
+@media(max-width:900px){.cost .ph{grid-column:1/9;grid-row:auto;margin:48px 0 0}.cost h2,.cost .p1,.cost .say,.cost .p3{grid-column:1/13;grid-row:auto}.cost .say .ln+.ln{padding-left:0}.cost .p1{text-indent:0}}
+
+/* 03 Different Form of Ownership — light, pinned stage */
+.form{background:var(--bg);overflow-x:clip}
+.stage{min-height:calc(100svh - var(--hh));padding:clamp(40px,6vh,72px) var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.form h2{font-size:clamp(34px,5.6vw,92px)}.form h2 .ln+.ln{padding-left:8vw}
+.slices{container-type:inline-size;display:flex;width:82%;height:clamp(200px,38vh,420px)}
+.sl{flex:0 0 12.5%;height:100%;background:url(img/coll-retreat-1600.jpg) no-repeat;background-size:100cqw auto;background-position:calc(var(--i)*-12.5cqw) 58%;position:relative}
+.sl.sold{outline:1px solid var(--rose);outline-offset:-1px}
+.vista{position:relative;height:min(100svh,920px);overflow:hidden;background:var(--obs)}
+.vista img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover}
+.cph2{grid-column:1/5;grid-row:1/3;aspect-ratio:4/5;overflow:hidden;background:var(--line)}.cph2 img{width:100%;height:112%;object-fit:cover}
+.form .txs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px)}
+.form .txs p{font-size:18px;line-height:1.6;max-width:40ch}.form .txs p:first-child{grid-column:1/6}.form .txs p:last-child{grid-column:7/12;margin-top:28px}
+@media(max-width:900px){.slices{width:100%}.stage{min-height:0;padding-top:var(--y);padding-bottom:var(--y);gap:48px}.form .txs p:first-child,.form .txs p:last-child{grid-column:1/13;margin-top:0;max-width:none}.form .txs{row-gap:24px}.form h2 .ln{white-space:normal}.form h2 .ln+.ln{padding-left:0}}
+
+/* 04 Intelligence — dark, sticky headline, typographic list */
+.intel{background:var(--obs);color:var(--cham);padding:var(--y) var(--pad)}
+.intel .l{grid-column:1/6;position:sticky;top:calc(var(--hh) + 48px);align-self:start}
+.intel h2{font-size:clamp(38px,5.4vw,88px)}.intel .intro{margin-top:clamp(32px,3.4vw,48px);font-size:clamp(18px,1.5vw,21px);color:var(--plat);max-width:24em}
+.intel .r{grid-column:7/13}
+.intel .row{position:relative;padding:clamp(36px,4vw,56px) 0 clamp(40px,4.4vw,64px)}
+.intel .row .rl{position:absolute;left:0;right:0;top:0;height:1px;background:var(--rose);transform-origin:left}
+.intel dt{font:400 clamp(30px,3.4vw,52px)/1.06 Cinzel}
+.intel dd{margin-top:16px;font-size:18px;color:var(--plat);max-width:28em}
+.intel .disc{margin-top:clamp(40px,5vw,72px);padding-top:28px;border-top:1px solid #ffffff24;font-size:16px;color:var(--plat)}
+@media(max-width:900px){.intel .l{grid-column:1/13;position:static}.intel .r{grid-column:1/13;margin-top:56px}.intel h2 .ln{white-space:normal}}
+
+/* 05 Journey — light */
+.journey{background:var(--bg);padding:var(--y) var(--pad);overflow-x:clip}
+.journey h2{font-size:clamp(36px,6.4vw,104px)}.journey h2 .ln+.ln{padding-left:10vw}
+.route{position:relative;margin-top:clamp(80px,9vw,140px);height:14px}
+.route .rl{position:absolute;left:0;right:0;top:6px;height:1.5px;background:var(--rose);transform-origin:left}
+.route .rd{position:absolute;left:0;top:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--rose)}
+.steps{margin-top:-7px}
+.step{position:relative;padding-top:calc(var(--stem) + 28px)}
+.step:before{content:"";position:absolute;left:0;top:7px;width:1px;height:var(--stem);background:var(--rose);transform-origin:top}
+.step:after{content:"";position:absolute;left:-3px;top:4px;width:7px;height:7px;border-radius:50%;background:var(--rose)}
+.step:nth-child(1){grid-column:1/5;--stem:56px}.step:nth-child(2){grid-column:5/9;--stem:184px}.step:nth-child(3){grid-column:9/13;--stem:104px}
+.step .n{display:block;font:400 clamp(56px,6.4vw,100px)/1 Cinzel;color:var(--rose)}
+.step h3{margin-top:12px;font:400 clamp(24px,2.2vw,32px)/1.15 Cinzel}
+.step p{margin-top:14px;font-size:18px;max-width:22em;color:var(--ink2)}
+.close{margin-top:clamp(110px,13vw,200px);border-top:1px solid var(--line);padding-top:clamp(48px,5vw,80px);align-items:end}.close p{align-self:end}
+.close p{grid-column:6/13;font-size:clamp(28px,3.2vw,50px);max-width:20em}
+.close .btn{grid-column:6/13;justify-self:start;margin-top:36px;align-self:start}
+@media(max-width:900px){.steps{margin-top:40px}.route{display:none}.step:nth-child(n){grid-column:1/13;--stem:44px;margin-bottom:24px}.journey h2 .ln{white-space:normal}.journey h2 .ln+.ln{padding-left:0}.close p,.close .btn,.cph2{grid-column:1/13}.cph2{grid-row:auto;aspect-ratio:4/3;margin-bottom:32px}.close .btn{margin-top:32px}}
+
+/* footer — as on the site */
+.foot{background:var(--obs);color:var(--plat);padding:var(--y) var(--pad) 40px}
+.foot-big{font:400 clamp(44px,8vw,128px)/1 Cinzel;color:var(--cham);letter-spacing:.04em}.foot-line{margin-top:12px;font:italic 400 clamp(24px,3vw,44px)/1.1 Playfair}
+.foot-row{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-top:64px;padding-top:28px;border-top:1px solid #ffffff24;font:500 12px/1.6 Mont;letter-spacing:.14em;text-transform:uppercase}
+.foot-links{display:flex;gap:10px 28px;flex-wrap:wrap}.foot-links a{text-decoration:none}.foot-docs{display:flex;gap:10px 28px;flex-wrap:wrap}
+.foot-legal{margin-top:40px;max-width:60em}.foot-legal h2{font:600 16px Mont;color:var(--cham)}.foot-legal p{margin-top:8px;font-size:16px}.foot-legal small{display:block;margin-top:16px;font-size:16px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head>
+<body>
+<header class="nav"><div class="nav-in"><a class="brand" href="#"><b>GLONARI</b><span>PRIVÉ</span></a>
+<nav aria-label="Main"><ul class="menu"><li><a href="#">Home</a></li><li><a href="#" aria-current="page">Property Owners</a></li><li><a href="#">Members</a></li><li><a href="#">The Collection</a></li><li><a href="#">Gia &amp; Estate Management</a></li></ul></nav>
+<a class="btn" href="#">Private Consultation</a></div></header>
+<div id="note"><b>Прототип</b><span>Листайте вниз: эффекты привязаны к прокрутке.</span></div>
+
+<main>
+<section class="hero" id="s1" aria-labelledby="h-hero" data-note="01 Hero|Светлый экран, чтобы страница не повторяла Home. Заголовок лесенкой въезжает по буквам, фото раскрывается снизу, тонкая рамка со смещением.">
+  <div class="txt">
+    <p class="k">For Exceptional Property Owners</p>
+    <h1 class="cn" id="h-hero" data-split><span class="ln">Reposition</span><span class="ln pf l2">Your</span><span class="ln l3">Wealth.</span></h1>
+    <p class="sub pf" id="hs">One exceptional property. A world of possibilities.</p>
+    <a class="btn" href="#" id="hb">Request a Property Evaluation</a>
+  </div>
+  <div class="phw"><div class="ph" id="hph"><img src="img/home-02-owner-1122.jpg" width="1122" height="1402" alt="" fetchpriority="high"></div></div>
+</section>
+
+<section class="cost" id="s2" aria-labelledby="h-cost" data-theme="dark" data-note="02 The Cost of Waiting|Тёмный экран. Заголовок по буквам, две фразы-итога разъезжаются в стороны при прокрутке. Фото временное (будет owners-02).">
+  <div class="grid">
+    <div class="ph" id="cph"><img src="img/home-05-retreat-900.jpg" width="900" height="1125" alt="" loading="lazy"></div>
+    <h2 class="cn" id="h-cost" data-split><span class="ln">Even without a mortgage,</span><span class="ln pf">ownership has a cost.</span></h2>
+    <p class="p1">Taxes, insurance, staffing, maintenance, repairs and periodic improvements continue even when a property is unsold.</p>
+    <div class="say pf"><span class="ln" data-drift="-30">Your property may be desirable.</span><span class="ln" data-drift="30">The purchase commitment may be the barrier.</span></div>
+    <p class="p3">Glonari Privé introduces an alternative proposition for prospective residents who want to enjoy an exceptional home without committing its full purchase price to a single property. This may broaden the potential audience, although demand and placement are not assured.</p>
+  </div>
+</section>
+
+<div class="vista" id="vista" data-theme="dark" data-note="Пауза|Фото на весь экран: медленный параллакс, без текста. Фото временное."><img src="img/home-06-1600.jpg" alt=""></div>
+
+<section class="form" id="s3" aria-labelledby="h-form" data-theme="light" data-note="03 A Different Form of Ownership|Закреплённая сцена: одно фото делится на 8 долей, две отъезжают и выцветают. Тексты по очереди выделяются. Без цифр.">
+  <div class="stage" id="stage">
+    <h2 class="cn" id="h-form" data-split><span class="ln">From one title</span><span class="ln pf">to divisible equity.</span></h2>
+    <div class="slices" id="slices" role="img" aria-label=""><i class="sl" style="--i:0"></i><i class="sl" style="--i:1"></i><i class="sl" style="--i:2"></i><i class="sl" style="--i:3"></i><i class="sl" style="--i:4"></i><i class="sl" style="--i:5"></i><i class="sl sold" style="--i:6"></i><i class="sl sold" style="--i:7"></i></div>
+    <div class="txs"><p id="t1">Glonari Properties may acquire a qualifying property at an agreed valuation in exchange for GPA, its non-voting Class A shares. You would participate in its portfolio and operating enterprise, rather than retain direct title to the property.</p>
+    <p id="t2">Unlike a whole-property sale, divisible equity may allow eligible shareholders to sell part of their holdings while retaining the remainder, subject to transfer restrictions and available buyers. Liquidity and sale prices are not guaranteed.</p></div>
+  </div>
+</section>
+
+<section class="intel" id="s4" aria-labelledby="h-intel" data-theme="dark" data-note="04 The Intelligence Behind the Wealth|Тёмный экран. Заголовок закреплён слева, справа четыре пункта: линии прорисовываются, названия светлеют. Без карточек.">
+  <div class="grid">
+    <div class="l"><h2 class="cn" id="h-intel" data-split><span class="ln pf">More than</span><span class="ln">property</span><span class="ln">appreciation.</span></h2>
+    <p class="intro">Glonari Properties is designed to create economic value through its real estate assets and operating business.</p></div>
+    <div class="r"><dl>
+      <div class="row"><i class="rl"></i><dt>Real Estate —</dt><dd>Independently supported property values.</dd></div>
+      <div class="row"><i class="rl"></i><dt>Contracted Income —</dt><dd>Recurring Home agreements and qualifying operating revenue.</dd></div>
+      <div class="row"><i class="rl"></i><dt>NAV+ —</dt><dd>Estimated net asset value plus eligible incremental net operating value, without double counting.</dd></div>
+      <div class="row"><i class="rl"></i><dt>Reinvestment —</dt><dd>Available retained earnings may support additional acquisitions.</dd></div></dl>
+      <p class="disc">GPA is corporate equity, not cash or direct title to an individual property. Investment values may rise or fall, and capital may be lost.</p></div>
+  </div>
+</section>
+
+<section class="journey" id="s5" aria-labelledby="h-jr" data-theme="light" data-note="05 Your Owner Journey|Три шага на одной прямой линии, каждый свисает на своей высоте. Линия прорисовывается, точка едет по ней, шаги появляются по очереди.">
+  <h2 class="cn" id="h-jr" data-split><span class="ln">A confidential,</span><span class="ln pf">considered process.</span></h2>
+  <div class="route" id="route"><i class="rl"></i><b class="rd"></b></div>
+  <div class="steps grid">
+    <div class="step"><span class="n">01 —</span><h3>Property Evaluation</h3><p>Review the property, title, valuation and operating costs.</p></div>
+    <div class="step"><span class="n">02 —</span><h3>Agreed Acquisition</h3><p>Explore an individual proposal, complete due diligence and agree the consideration and applicable terms.</p></div>
+    <div class="step"><span class="n">03 —</span><h3>GPA Ownership</h3><p>Upon completion, receive shares and transfer agreed property responsibilities.</p></div>
+  </div>
+  <div class="close grid"><div class="cph2" id="cph2"><img src="img/home-05-city-900.jpg" alt=""></div><p class="pf">Every property is different. Explore an individual proposal based on your property and financial objectives.</p><a class="btn" href="#">Request a Property Evaluation</a></div>
+</section>
+</main>
+
+<footer class="foot" data-theme="dark"><p class="foot-big">GLONARI PRIVÉ™</p><p class="foot-line">Exceptional Living. Intelligent Wealth.</p>
+<div class="foot-row"><nav class="foot-links" aria-label="Footer"><a href="#">Home</a><a href="#">Property Owners</a><a href="#">Members</a><a href="#">The Collection</a><a href="#">Gia &amp; Estate Management</a><a href="#">Private Consultation</a></nav><ul class="foot-docs"><li>Privacy Policy</li><li>Terms of Use</li><li>Investment Disclosures</li></ul></div>
+<div class="foot-legal"><h2>General Website Disclosure</h2><p>Participation is subject to property qualification, investor eligibility, applicable law and definitive agreements. GPA represents corporate equity and involves investment risk. Property imagery may be illustrative. Residential availability, investment performance and liquidity are not guaranteed.</p><small>© 2026 Glonari Properties. All rights reserved.</small></div></footer>
+
+<script src="lib/gsap.min.js"></script><script src="lib/ScrollTrigger.min.js"></script>
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const note=$('#note');
+function noteWatch(){const secs=$$('[data-note]');let cur=null;const upd=()=>{const m=innerHeight*.5;for(const x of [...secs].reverse()){const r=x.getBoundingClientRect();if(r.top<=m&&r.bottom>m){if(cur!==x){cur=x;const [a,b]=x.dataset.note.split('|');note.innerHTML='<b>'+a+'</b>'+b}break}}};addEventListener('scroll',upd,{passive:true});upd()}
+noteWatch();
+if(!window.gsap||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+gsap.registerPlugin(ScrollTrigger);
+/* letters in masked words; heading keeps its full text for screen readers */
+function split(h){h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());return $$('.ln',h).map(ln=>{const t=ln.textContent;ln.textContent='';ln.setAttribute('aria-hidden','true');t.split(' ').forEach((wd,i,a)=>{const w=document.createElement('span');w.className='w';[...wd].forEach(ch=>{const c=document.createElement('span');c.className='c';c.textContent=ch;w.appendChild(c)});ln.appendChild(w);if(i<a.length-1)ln.appendChild(document.createTextNode(' '))});return $$('.c',ln)})}
+const lines={};$$('[data-split]').forEach(h=>{lines[h.id]=split(h);gsap.set(lines[h.id].flat(),{yPercent:115})});
+const rise=(id,trig,start='top 82%')=>lines[id].forEach((cs,i)=>gsap.to(cs,{yPercent:0,duration:.9,ease:'power3.out',stagger:.03,delay:i*.12,scrollTrigger:{trigger:trig,start,toggleActions:'play none none reverse'}}));
+/* 01 hero: plays on load */
+{const cs=lines['h-hero'];gsap.set('#hph',{clipPath:'inset(100% 0 0 0)'});gsap.set('#hph img',{scale:1.25});gsap.set(['#hs','#hb'],{autoAlpha:0,y:24});
+ const tl=gsap.timeline({defaults:{ease:'power3.out'}});
+ tl.to('#hph',{clipPath:'inset(0% 0 0 0)',duration:1.3,ease:'power2.inOut'},0).to('#hph img',{scale:1,duration:1.8,ease:'power2.out'},0)
+ cs.forEach((c,i)=>tl.to(c,{yPercent:0,duration:.9,stagger:.035},.25+i*.14));
+ tl.to(['#hs','#hb'],{autoAlpha:1,y:0,duration:.8,stagger:.12},'-=.4');}
+/* 02 cost */
+rise('h-cost','#h-cost');
+gsap.matchMedia().add('(min-width:901px)',()=>{$$('[data-drift]').forEach(el=>{const d=+el.dataset.drift;gsap.fromTo(el,{x:-d*.6},{x:d,ease:'none',scrollTrigger:{trigger:'.say',start:'top bottom',end:'bottom top',scrub:true}})})});
+gsap.fromTo('#cph img',{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:'#cph',start:'top bottom',end:'bottom top',scrub:true}});
+/* 03 form: pinned stage on large screens, finished composition elsewhere */
+rise('h-form','#h-form','top 90%');
+gsap.matchMedia().add('(min-width:901px) and (min-height:640px)',()=>{
+ const sl=$$('.sl'),sold=$$('.sl.sold');
+ gsap.set(sl,{clipPath:'inset(100% 0 0 0)'});gsap.set('#t2',{opacity:.28});
+ const tl=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:'#stage',start:'top top+='+$('.nav').offsetHeight,end:'+=190%',pin:true,scrub:.6}});
+ tl.to({},{duration:.3}).to(sl,{clipPath:'inset(0% 0 0 0)',duration:1,stagger:.1})
+   .to({},{duration:.4})
+   .to(sl,{x:i=>i*10,duration:.8},'split')
+   .to(sold,{x:i=>(6+i)*10+70,filter:'grayscale(1) sepia(.35) brightness(1.1)',opacity:.55,duration:1.1},'split+=.3')
+   .to('#t1',{opacity:.3,duration:.8},'split+=.4').to('#t2',{opacity:1,duration:.8},'split+=.6').to({},{duration:.8});
+ return()=>{gsap.set([sl,'#t1','#t2'],{clearProps:'all'})}});
+gsap.matchMedia().add('(max-width:900px),(max-height:639px)',()=>{gsap.set('.sl.sold',{opacity:.6,filter:'grayscale(1) sepia(.35)'})});
+/* vista */
+gsap.fromTo('#vista img',{yPercent:-5,scale:1.12},{yPercent:5,scale:1,ease:'none',scrollTrigger:{trigger:'#vista',start:'top bottom',end:'bottom top',scrub:true}});
+gsap.fromTo('#vista',{clipPath:'inset(10% 7% 10% 7%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:{trigger:'#vista',start:'top 90%',end:'top 15%',scrub:true}});
+/* 04 intel */
+rise('h-intel','#h-intel');
+$$('.intel .row').forEach(r=>{gsap.fromTo($('.rl',r),{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:r,start:'top 88%',end:'top 55%',scrub:true}});gsap.fromTo([$('dt',r),$('dd',r)],{opacity:.28,y:18},{opacity:1,y:0,ease:'none',stagger:.1,scrollTrigger:{trigger:r,start:'top 85%',end:'top 50%',scrub:true}})});
+/* 05 journey */
+rise('h-jr','#h-jr');
+{const st={trigger:'#route',start:'top 85%',end:'top 35%',scrub:true};gsap.fromTo('#route .rl',{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:st});gsap.fromTo('#route .rd',{left:'0%'},{left:'100%',ease:'none',scrollTrigger:st});
+ $$('.step').forEach((s,i)=>{gsap.from(s,{opacity:0,y:36,duration:.9,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 88%',toggleActions:'play none none reverse'}})});
+ gsap.fromTo('#cph2 img',{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:'#cph2',start:'top bottom',end:'bottom top',scrub:true}});
+ gsap.from('.close p, .close .btn',{opacity:0,y:30,duration:.9,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.close',start:'top 85%',toggleActions:'play none none reverse'}})}
+addEventListener('load',()=>ScrollTrigger.refresh());
+})();
+</script>
+</body></html>
