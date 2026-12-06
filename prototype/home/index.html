@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glonari Privé — Home, scroll prototype</title>
+<style>
+@font-face{font-family:Cinzel;src:url(fonts/cinzel-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Playfair;font-style:italic;src:url(fonts/playfair-display-latin-400-italic.woff2)}
+@font-face{font-family:Mont;src:url(fonts/montserrat-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Mont;src:url(fonts/montserrat-latin-500-normal.woff2);font-weight:500}
+:root{--bg:#F4EDE2;--surface:#FBF7F0;--line:#E2D7C6;--ink:#1F1A14;--ink2:#5C5145;--obs:#0B1016;--mid:#142332;--rose:#B76E4C;--rose-soft:#D49A7C;--cham:#F3EFE6;--plat:#D9DDE3;--pad:clamp(24px,4vw,56px);--y:clamp(88px,10vw,148px)}
+*{margin:0;box-sizing:border-box}html{background:var(--obs)}
+html{overflow-x:hidden}body{font:400 18px/1.6 Mont,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.cn{font-family:Cinzel,serif;font-weight:400;line-height:1.02}.pf{font-family:Playfair,serif;font-style:italic;font-weight:400;line-height:1.08}
+.k{font:500 13px Mont;letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:18px}.k:before{content:'';width:72px;height:1px;background:var(--rose)}
+.btn{display:inline-block;padding:17px 30px;border:1px solid var(--rose);font:500 14px Mont;letter-spacing:.04em;transition:.3s}.btn.fill{background:var(--rose);color:#fff}.btn:hover{background:var(--ink);color:var(--cham);border-color:var(--ink)}
+.dark .btn:hover{background:var(--cham);color:var(--obs);border-color:var(--cham)}
+.pad{padding-inline:var(--pad)}
+.ln{display:block;white-space:nowrap}
+.w{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:top;padding:0 .14em .18em 0;margin:0 -.14em -.18em 0}.c{display:inline-block;will-change:transform}
+/* header */
+.top{position:fixed;inset:0 0 auto;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);z-index:50;color:var(--cham);transition:color .4s}
+.top.ink{color:var(--ink)}.top .logo{font:400 20px Cinzel;letter-spacing:.18em}.top nav{display:flex;gap:30px;font:500 12px Mont;letter-spacing:.14em;text-transform:uppercase}.top .btn{padding:12px 20px;font-size:12px;border-color:currentColor}
+/* note chip */
+#note{position:fixed;left:16px;bottom:16px;z-index:60;max-width:430px;background:#0B1016e6;color:#F3EFE6;font:400 13px/1.45 Mont;padding:12px 16px;border-left:3px solid var(--rose)}#note b{display:block;font:500 11px Mont;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-soft);margin-bottom:4px}
+/* 01 hero */
+.hero{position:sticky;top:0;height:100vh;z-index:0;color:var(--cham);overflow:hidden;background:var(--obs)}
+.hero img{position:absolute;inset:-4% 0;width:100%;height:108%;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(to top,#0B1016cc,#0B101620 55%,#0B101655)}
+.hero .mist{position:absolute;inset:0;background:linear-gradient(to top,#E9B995,#EED3B8 60%,#E4C3A6);opacity:0}
+.hero .inner{position:absolute;left:var(--pad);right:var(--pad);bottom:22vh}
+.hero h1{font-size:clamp(52px,8.6vw,136px);margin-top:26px}.hero .sub{font-size:20px;max-width:30em;margin-top:30px;color:var(--plat)}
+.hero .acts{display:flex;gap:14px;margin-top:38px}.hero .btn.out{color:var(--cham);border-color:#F3EFE699}
+.flow{position:relative;z-index:2}
+.panel{background:var(--bg);margin-top:-14vh;padding-top:calc(14vh + var(--y))}
+/* 02 */
+.two h2{font-size:clamp(46px,8vw,128px);margin-top:48px}.two .l2{padding-left:11vw}.two .l3{padding-left:3vw}
+.two .sub{font-size:clamp(26px,2.6vw,38px);max-width:14em;margin:56px 0 0 auto;width:34vw;color:var(--ink2)}
+.cards{position:relative;height:100vh;background:var(--bg);overflow:hidden;margin-top:var(--y)}
+.card{position:absolute;inset:0;visibility:hidden}
+.card>*{position:absolute}
+.card .ph{overflow:hidden;background:#cdbfa8}.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .ey{font:500 13px Mont;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
+.card p{font-size:18px;color:var(--ink)}
+.cA .ey{left:6vw;top:24vh}.cA .ph{left:35vw;top:14vh;width:25vw;height:52vh}.cA .tx{left:66vw;top:34vh;width:26vw}.cA .tt{left:6vw;top:58vh;font-size:clamp(46px,7vw,112px);z-index:3}
+.cB .tt{left:6vw;top:15vh;font-size:clamp(40px,5.2vw,84px);z-index:3}.cB .ey{left:6vw;top:49vh;width:14vw;line-height:1.6}.cB .ph{left:22vw;top:44vh;width:56vw;height:42vh}.cB .tx{left:80vw;top:49vh;width:16vw}.cB .tx p{font-size:16px}
+.cn-counter{position:absolute;right:var(--pad);top:96px;font:500 12px Mont;letter-spacing:.2em;color:var(--ink2);z-index:4}
+/* 03 */
+.quiet{background:var(--bg);padding-top:var(--y)}
+.quiet h2{font-size:clamp(44px,6.4vw,100px);margin-top:50px}.quiet .l2{padding-left:3vw}
+.rule{height:1px;background:var(--rose);margin:54px var(--pad) 0;position:relative;transform-origin:left}.rule i{position:absolute;right:-1px;top:-5px;width:11px;height:11px;border-radius:50%;background:var(--rose)}
+.q{display:grid;grid-template-columns:repeat(12,1fr);gap:28px;margin-top:clamp(80px,9vw,140px)}
+.q .a{grid-column:2/6;margin-top:150px;font-size:20px}.q .b{grid-column:7/13;font-size:clamp(30px,3.5vw,52px);line-height:1.18}
+.q .b .wd{opacity:.14;display:inline-block;white-space:pre}
+.keep{margin-top:clamp(120px,15vw,220px);border-top:1px solid var(--line);padding-top:clamp(80px,8vw,120px);overflow:hidden}
+.keep .a{font-size:clamp(70px,12.5vw,200px)}.keep .b{font-size:clamp(56px,10vw,160px);text-align:right}
+.keep .t{margin:70px 0 0;padding-left:50%;font-size:20px;max-width:none;padding-right:var(--pad)}
+/* 04 */
+.phil{position:relative;height:100vh;overflow:hidden;background:var(--obs);margin-top:var(--y)}
+.phil .bg{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover}
+.phil .dim{position:absolute;inset:0;background:#0B1016;opacity:0}
+.door{position:absolute;top:0;bottom:0;width:50%;display:flex;flex-direction:column;justify-content:center;padding:0 5vw;z-index:3}
+.door.L{left:0;background:var(--bg);color:var(--ink);align-items:flex-end;text-align:right}.door.R{right:0;background:var(--mid);color:var(--cham)}
+.door .s{font-size:clamp(34px,5vw,80px)}.door .big{font-size:clamp(70px,11.5vw,184px)}
+.phil .say{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--cham);padding:0 10vw;z-index:2;font-size:clamp(34px,5vw,80px)}
+.phil2{padding:var(--y) 0 0;background:var(--bg)}
+.phil2 .g{display:grid;grid-template-columns:repeat(12,1fr);gap:28px}.phil2 .a{grid-column:2/7;font-size:clamp(24px,2.4vw,34px);line-height:1.4}.phil2 .b{grid-column:8/12;margin-top:120px}.phil2 .b p+p{margin-top:20px}
+/* 05 */
+.many{padding-top:var(--y);background:var(--bg)}
+.many h2{font-size:clamp(60px,12vw,190px);margin-top:50px}.many .l2{padding-left:9vw}
+.many .live{font-size:clamp(28px,3vw,44px);padding-left:calc(9vw + 8vw);margin-top:20px}
+.tri{display:grid;grid-template-columns:repeat(12,1fr);gap:28px;margin-top:clamp(90px,9vw,140px);align-items:start}
+.tri figure:nth-child(1){grid-column:1/6}.tri figure:nth-child(2){grid-column:6/10;margin-top:190px}.tri figure:nth-child(3){grid-column:10/13;margin-top:50px;margin-right:calc(var(--pad)*-1)}
+.tri .ph{overflow:hidden}.tri .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+.tri figure:nth-child(1) .ph{height:min(70vh,720px)}.tri figure:nth-child(2) .ph{height:min(54vh,560px)}.tri figure:nth-child(3) .ph{height:min(46vh,470px)}
+.tri figcaption{font-size:clamp(22px,2.1vw,30px);margin-top:22px;padding-right:var(--pad)}
+.route{position:relative;margin:110px var(--pad) 0;height:14px}.route .rl{position:absolute;left:0;right:0;top:6px;height:1.5px;background:var(--rose);transform-origin:left;transform:scaleX(0)}.route .rd{position:absolute;left:0;top:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--rose);opacity:0}
+.evolve{margin-top:70px;border-top:1px solid var(--line);padding:clamp(80px,8vw,120px) 0 var(--y);text-align:center;overflow:hidden}
+.evolve .a{font-size:clamp(60px,9vw,140px)}.evolve .b{font-size:clamp(46px,7vw,112px)}
+.evolve p{max-width:36em;margin:70px auto 0;font-size:20px;padding:0 var(--pad)}.evolve small{display:block;max-width:40em;margin:26px auto 0;font-size:16px;color:var(--ink2);padding:0 var(--pad)}.evolve .btn{margin-top:40px}
+/* 06 */
+.coll{position:relative;height:100vh;background:var(--obs);overflow:hidden;color:var(--cham)}
+.coll .ph{position:absolute;inset:0;overflow:hidden}.coll .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.1)}.coll .ph:after{content:'';position:absolute;inset:0;background:#0B1016;opacity:.36}
+.coll .mist{position:absolute;inset:0;background:linear-gradient(to top,#E9B995,#EED3B8 60%,#E4C3A6);opacity:0;z-index:2}
+.ct{position:absolute;left:var(--pad);right:var(--pad);z-index:3;visibility:hidden}
+.ct .a{font-size:clamp(46px,7.6vw,122px)}.ct .b{font-size:clamp(40px,6.4vw,102px)}
+.cend{position:absolute;left:0;right:0;bottom:7vh;text-align:center;z-index:3;visibility:hidden;padding:0 var(--pad)}
+.cend .big{white-space:nowrap;font-size:clamp(40px,6.6vw,104px);border-bottom:1px solid var(--rose);display:inline-block}
+.cend p{max-width:40em;margin:26px auto 0;font-size:18px;color:var(--plat)}.cend small{display:block;margin-top:22px;font-size:16px;color:var(--plat)}
+/* 07 */
+.gia{background:var(--obs);color:var(--cham);padding:var(--y) 0;position:relative}
+.gia h2{font-size:clamp(44px,6.4vw,100px);margin-top:50px}.gia .l2{padding-left:4vw}
+.gia .k{color:var(--rose-soft)}
+.gia .g{display:grid;grid-template-columns:repeat(12,1fr);gap:28px;margin-top:clamp(80px,8vw,120px);padding-top:50px;border-top:1px solid #ffffff24}.gia .g p{grid-column:7/12;font-size:22px;color:var(--plat)}.gia .g p+p{margin-top:22px;font-size:18px}.gia .g div{grid-column:7/12}.gia .g .btn{margin-top:40px;color:var(--cham)}
+.gia .more{margin-top:clamp(100px,12vw,180px);font-size:clamp(46px,7.6vw,122px);padding-left:var(--pad);padding-right:var(--pad)}
+/* 08 */
+.inv{position:relative;height:100vh;overflow:hidden;background:var(--mid);margin-top:-14vh;color:var(--cham)}
+.inv img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;object-position:left bottom}
+.inv:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(to left,#0B101699,#0B101666 40%,transparent 62%)}
+.inv .in{position:absolute;left:49vw;right:var(--pad);top:24vh;z-index:2}.inv h2{font-size:clamp(34px,4.6vw,70px)}.inv p{font-size:22px;margin-top:30px;max-width:28em}.inv .acts{display:flex;gap:12px;margin-top:38px;flex-wrap:wrap}.inv .btn.out{color:var(--cham);border-color:#F3EFE699}
+footer{background:var(--obs);color:var(--cham);padding:clamp(80px,9vw,130px) var(--pad) 40px;position:relative}
+footer .big{font-size:clamp(48px,8vw,128px)}footer .tag{margin-top:6px;font-size:clamp(26px,3vw,44px);color:var(--plat)}
+footer .rowf{display:flex;justify-content:space-between;gap:40px;margin-top:70px;padding-top:30px;border-top:1px solid #ffffff24;font:500 12px Mont;letter-spacing:.14em;text-transform:uppercase;flex-wrap:wrap}
+footer .disc{margin-top:40px;font-size:16px;color:var(--plat);max-width:60em}
+</style></head>
+<body>
+<header class="top" id="top"><div class="logo">GLONARI PRIVÉ</div><nav><a>Property Owners</a><a>Members</a><a>The Collection</a><a>Gia</a></nav><a class="btn">Private Consultation</a></header>
+<div id="note"><b>Прототип</b><span>Листайте вниз: все эффекты привязаны к прокрутке.</span></div>
+
+<section class="hero" id="s1" data-note="01 Hero|Строки заголовка расходятся в стороны, фото светлеет до дымки, поверх него поднимается светлая панель с прямым краем (ERA).">
+  <img src="img/home-01-1344.jpg" alt=""><div class="shade"></div><div class="mist"></div>
+  <div class="inner"><div class="k" style="color:var(--rose-soft)">The Private Estates Collection</div>
+    <h1 class="cn" id="h1"><span class="ln" data-drift="-70">Exceptional Living.</span><span class="ln pf" data-drift="90" style="padding-left:7vw">Intelligent Wealth.</span></h1>
+    <p class="sub">A different relationship with exceptional real estate, your lifestyle and your wealth.</p>
+    <div class="acts"><a class="btn fill">Reposition Your Wealth</a><a class="btn out">Experience Your Home</a></div></div>
+</section>
+
+<div class="flow">
+<section class="panel arch two pad" id="s2" data-theme="light" data-note="02 Two Opportunities|Заголовок лесенкой: строки въезжают и после остановки продолжают медленно смещаться (Lenval). Ниже закреплённая сцена: фото раскрывается из щели, затем сменяется второй композицией (ERA).">
+  <div class="k">Two Opportunities</div>
+  <h2 class="cn" id="h2a"><span class="ln" data-drift="-50">One program.</span><span class="ln pf l2" data-drift="40">Two distinct</span><span class="ln l3" data-drift="-30">opportunities.</span></h2>
+  <p class="sub pf" data-par="-40">The freedom to think differently about real estate.</p>
+</section>
+<section class="cards" id="cards" data-theme="light">
+  <div class="cn-counter" id="cnt">01 / 02</div>
+  <div class="card cA">
+    <div class="ey">For Property Owners —</div>
+    <div class="ph"><img src="img/home-02-owner-1122.jpg" alt=""></div>
+    <div class="tx"><p>Explore a qualifying property contribution in exchange for GPA equity, and a different way to hold your real estate wealth.</p><a class="btn" style="margin-top:30px">The Owner Opportunity</a></div>
+    <h3 class="tt cn"><span class="ln">Reposition</span><span class="ln pf" style="padding-left:5vw">Your Wealth.</span></h3>
+  </div>
+  <div class="card cB">
+    <h3 class="tt cn"><span class="ln">Own Your Wealth.</span><span class="ln pf" style="padding-left:8vw">Experience Your Home.</span></h3>
+    <div class="ey">For Prospective Members —</div>
+    <div class="ph"><img src="img/home-02-member-1448.jpg" alt=""></div>
+    <div class="tx"><p>Enjoy an exceptional residence through a separate Home agreement while investing your capital differently.</p><a class="btn" style="margin-top:26px">The Member Experience</a></div>
+  </div>
+</section>
+
+<section class="quiet pad" id="s3" data-theme="light" data-note="03 The Quiet Constraint|Две строки уезжают в разные стороны, линия прорисовывается до точки («один адрес»), слова вопроса проявляются по одному, финальные строки смещаются навстречу друг другу.">
+  <div class="k">The Quiet Constraint</div>
+  <h2 class="cn"><span class="ln" data-drift="-50">An exceptional home.</span><span class="ln pf l2" data-drift="50">A fortune tied to one address.</span></h2>
+  <div class="rule" id="rule" style="margin-inline:0"><i></i></div>
+  <div class="q"><p class="a" data-par="-50">Exceptional residences often hold a significant portion of personal wealth, concentrating capital in a single property.</p>
+    <p class="b pf" id="qq">What if you could enjoy the lifestyle you desire without committing your wealth to one address?</p></div>
+  <div class="keep" style="margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)"><span class="ln a cn" data-drift="-120">Keep the life.</span><span class="ln b pf" data-drift="120">Reposition the wealth.</span>
+    <p class="t" data-par="-30">Glonari Privé introduces a different relationship between your home, your lifestyle and your capital.</p></div>
+</section>
+
+<section class="phil" id="s4" data-theme="dark" data-note="04 Where you live. Where you invest.|Закреплённая сцена: две створки (светлая и тёмная) расходятся и открывают фото на весь экран, поверх него проявляется фраза.">
+  <img class="bg" src="img/home-03-1122.jpg" alt=""><div class="dim"></div>
+  <div class="say pf" id="say">Your lifestyle and investment need not be represented by the same asset.</div>
+  <div class="door L"><span class="s pf">Where you</span><span class="big cn">live.</span></div>
+  <div class="door R"><span class="s pf">Where you</span><span class="big cn">invest.</span></div>
+</section>
+<section class="phil2 pad" id="s4b" data-theme="light">
+  <div class="g"><p class="a pf" data-par="-30">Glonari Properties seeks to own and operate a curated residential portfolio. GPA is its Class A corporate equity; occupancy is governed by a separate Home agreement.</p>
+  <div class="b" data-par="-70"><p>Your investment participates in a broader real estate portfolio and operating business, rather than being tied to the ownership of a single residence.</p><a class="btn" style="margin-top:34px">Discover the Owner Opportunity</a></div></div>
+</section>
+
+<section class="many pad" id="s5" data-theme="light" data-note="05 One Life. Many Homes.|Заголовок лесенкой с проявлением по буквам. Три фото движутся с разной скоростью (Lenval), между ними прорисовывается линия-маршрут (ERA). Новые фото нужны вертикальные.">
+  <div class="k">The Freedom to Live Differently</div>
+  <h2 class="cn"><span class="ln" data-drift="-60">One Life.</span><span class="ln l2" data-drift="60">Many Homes.</span></h2>
+  <p class="live pf">Live everywhere you love.</p>
+  <div class="tri">
+    <figure data-par="-30"><div class="ph"><img src="img/coll-coastal-1600.jpg" style="object-position:35% 50%" data-in="-40" alt=""></div><figcaption class="pf">A villa overlooking the Mediterranean.</figcaption></figure>
+    <figure data-par="-110"><div class="ph"><img src="img/coll-urban-1600.jpg" style="object-position:72% 50%" data-in="-70" alt=""></div><figcaption class="pf">A refined city residence.</figcaption></figure>
+    <figure data-par="-60"><div class="ph"><img src="img/coll-retreat-1600.jpg" style="object-position:14% 50%" data-in="-50" alt=""></div><figcaption class="pf">A peaceful retreat in the countryside.</figcaption></figure>
+  </div>
+  <div class="route"><i class="rl"></i><b class="rd"></b></div>
+  <div class="evolve" style="margin-inline:calc(var(--pad)*-1)"><span class="ln a cn">Life evolves.</span><span class="ln b pf">Your home can evolve with it.</span>
+    <p>Privé is designed to give you the freedom to explore different residential experiences while keeping your investment separate from where you live.</p><small>Residential changes are subject to property availability, qualification and individual Home agreements.</small><a class="btn">Explore the Member Experience</a></div>
+</section>
+
+<section class="coll" id="s6" data-theme="dark" data-note="06 The Private Estates Collection|Закреплённая сцена: фото на весь экран, переход через светлую дымку (Lenval), надписи всплывают по буквам. В конце фото сужается в окно, под ним тёмный фон с текстом (ERA).">
+  <div class="ph p1"><img src="img/coll-coastal-1600.jpg" style="object-position:38% 50%" alt=""></div>
+  <div class="ph p2"><img src="img/coll-urban-1600.jpg" style="object-position:78% 50%" alt=""></div>
+  <div class="ph p3"><img src="img/coll-retreat-1600.jpg" style="object-position:20% 50%" alt=""></div>
+  <div class="mist"></div>
+  <div class="ct t0" style="bottom:12vh"><span class="ln a cn">Exceptional places.</span><span class="ln b pf" style="text-align:right">Exceptional possibilities.</span></div>
+  <div class="ct t1" style="top:14vh"><span class="ln pf" style="font-size:7vw">The</span><span class="ln cn" style="font-size:16vw;line-height:.9">Oceanfront</span><span class="ln pf" style="font-size:8vw;text-align:right">Experience</span></div>
+  <div class="ct t2" style="top:20vh"><span class="ln pf" style="font-size:7vw">Above the</span><span class="ln cn" style="font-size:12.4vw;line-height:.95">Extraordinary</span></div>
+  <div class="ct t3" style="top:18vh;text-align:right"><span class="ln pf" style="font-size:7vw">A Private</span><span class="ln cn" style="font-size:15vw;line-height:.95">Sanctuary</span></div>
+  <div class="cend"><a class="big cn">Explore the Collection</a><p>Discover a curated vision of exceptional living — from coastal villas and sophisticated city residences to secluded private retreats.</p><p style="margin-top:12px">Your next home may even be a residence you introduce to us for evaluation.</p><small>Illustrative residences; not available inventory.</small></div>
+</section>
+
+<section class="gia pad dark" id="s7" data-theme="dark" data-note="07 Gia & Estate Management|Тёмный экран продолжает концовку коллекции без шва. Строки заголовка лесенкой смещаются, итоговая строка проявляется по буквам.">
+  <div class="k">Gia™ — AI-Powered Estate Manager</div>
+  <h2 class="cn"><span class="ln" data-drift="-40">Enjoy your estate.</span><span class="ln pf l2" data-drift="40">Leave the management to us.</span></h2>
+  <div class="g"><div><p data-par="-30">A specialized Gia, supported by human estate management professionals, is designed to coordinate the responsibilities of an exceptional home.</p><p>From household staff and property maintenance to contractors and estate administration, Gia is designed to help simplify the everyday responsibilities of exceptional living.</p><a class="btn">Meet Gia &amp; Explore Estate Management</a></div></div>
+  <div class="more pf" id="more">More time for the life you love.</div>
+</section>
+
+<section class="inv" id="s8" data-theme="dark" data-note="08 Private Invitation|Светлая дуга поднимается над тёмным экраном, фото движется медленнее текста.">
+  <img src="img/home-06.jpg" alt="">
+  <div class="in"><h2 class="cn"><span class="ln">Your next chapter</span><span class="ln">begins with</span><span class="ln">a conversation.</span></h2><p>Explore your property, your residence and your financial objectives in a confidential discussion.</p><div class="acts"><a class="btn fill">Request a Private Consultation</a><a class="btn out">Talk with Gia</a></div></div>
+</section>
+<footer id="foot" data-theme="dark"><div class="big cn">GLONARI PRIVÉ™</div><div class="tag pf">Exceptional Living. Intelligent Wealth.</div>
+ <div class="rowf"><span>Home · Property Owners · Members · The Collection · Gia &amp; Estate Management · Private Consultation</span><span>Privacy Policy · Terms of Use · Investment Disclosures</span></div>
+ <p class="disc"><b>General Website Disclosure.</b> Participation is subject to property qualification, investor eligibility, applicable law and definitive agreements. GPA represents corporate equity and involves investment risk. Property imagery may be illustrative. Residential availability, investment performance and liquidity are not guaranteed.</p><p class="disc" style="margin-top:16px">© 2026 Glonari Properties. All rights reserved.</p></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* split lines into masked characters */
+function chars(el){const t=el.textContent;el.textContent='';t.split(' ').forEach((wd,i,a)=>{const w=document.createElement('span');w.className='w';[...wd].forEach(ch=>{const c=document.createElement('span');c.className='c';c.textContent=ch;w.appendChild(c)});el.appendChild(w);if(i<a.length-1)el.appendChild(document.createTextNode(' '))});return $$('.c',el)}
+function revealChars(el,trig,opts={}){const cs=chars(el);gsap.set(cs,{yPercent:115});return gsap.to(cs,{yPercent:0,duration:.9,ease:'power3.out',stagger:.035,scrollTrigger:trig?{trigger:trig,start:opts.start||'top 80%',toggleActions:'play none none reverse'}:undefined,paused:!trig,...opts.to})}
+/* generic: drift lines, parallax blocks */
+$$('[data-drift]').forEach(el=>{const d=+el.dataset.drift;gsap.fromTo(el,{x:-d*.6},{x:d,ease:'none',scrollTrigger:{trigger:el.closest('section'),start:'top bottom',end:'bottom top',scrub:true}})});
+$$('[data-par]').forEach(el=>{gsap.fromTo(el,{y:-el.dataset.par*-1.4},{y:+el.dataset.par*1.4,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}})});
+/* headings: characters rise on entry (kept 'ln' lines intact) */
+['#s2 h2 .ln','.quiet h2 .ln','.many h2 .ln','.gia h2 .ln','.hero h1 .ln'].forEach(sel=>$$(sel).forEach((el,i)=>revealChars(el,el,{start:'top 88%',to:{delay:i*.12}})));
+/* 01 hero: mist */
+gsap.timeline({scrollTrigger:{trigger:'.flow',start:'top 62%',end:'top 15%',scrub:true}}).to('.hero .mist',{opacity:.7},0).to('.hero img',{filter:'saturate(1.15)',scale:1.06},0).to('.hero .inner',{opacity:0,y:-40},0);
+/* arch panels flatten as they rise */
+
+
+const inv=$('#s8');gsap.fromTo('#s8 img',{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:inv,start:'top bottom',end:'bottom top',scrub:true}});
+gsap.from('#s8 .in',{y:90,ease:'none',scrollTrigger:{trigger:inv,start:'top bottom',end:'top 20%',scrub:true}});
+/* 02 cards pinned */
+{const A=$('.cA'),B=$('.cB'),cnt=$('#cnt');const ca=chars($('.cA .tt .ln',A)),cb=chars($('.cB .tt .ln',B));const ca2=chars($$('.cA .tt .ln',A)[1]),cb2=chars($$('.cB .tt .ln',B)[1]);
+ gsap.set([ca,ca2,cb,cb2],{yPercent:115});gsap.set('.cA .ph',{clipPath:'inset(0 50% 0 50%)'});gsap.set('.cB .ph',{clipPath:'inset(50% 0 50% 0)'});gsap.set([A,B],{visibility:'visible'});gsap.set([A.querySelectorAll('.ey,.tx'),B.querySelectorAll('.ey,.tx')],{autoAlpha:0,y:24});gsap.set('.cA .ph img',{scale:1.25});gsap.set('.cB .ph img',{scale:1.25});gsap.set(B,{autoAlpha:0});
+ const tl=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:'#cards',start:'top top',end:'+=420%',pin:true,scrub:.6,onUpdate:s=>{cnt.textContent=s.progress<.5?'01 / 02':'02 / 02'}}});
+ tl.to('.cA .ph',{clipPath:'inset(0 0% 0 0%)',duration:1.2}).to('.cA .ph img',{scale:1,duration:1.6},'<').to(ca,{yPercent:0,stagger:.04,duration:.8},'-=.6').to(ca2,{yPercent:0,stagger:.04,duration:.8},'<.2').to(A.querySelectorAll('.ey,.tx'),{autoAlpha:1,y:0,duration:.7},'-=.5').to({}, {duration:1.1})
+ .to([ca,ca2],{yPercent:-115,stagger:.02,duration:.6}).to(A.querySelectorAll('.ey,.tx'),{autoAlpha:0,y:-24,duration:.5},'<').to('.cA .ph',{clipPath:'inset(0 50% 0 50%)',duration:1},'<.2').set(A,{autoAlpha:0}).set(B,{autoAlpha:1})
+ .to('.cB .ph',{clipPath:'inset(0% 0 0% 0)',duration:1.2}).to('.cB .ph img',{scale:1,duration:1.6},'<').to(cb,{yPercent:0,stagger:.03,duration:.8},'-=.6').to(cb2,{yPercent:0,stagger:.03,duration:.8},'<.2').to(B.querySelectorAll('.ey,.tx'),{autoAlpha:1,y:0,duration:.7},'-=.5').to({}, {duration:1.6});}
+/* 03 quiet */
+gsap.fromTo('#rule',{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:'#rule',start:'top 85%',end:'top 35%',scrub:true}});
+{const q=$('#qq');const words=q.textContent.split(' ');q.innerHTML=words.map(w=>`<span class="wd">${w} </span>`).join('');gsap.to($$('.wd',q),{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:q,start:'top 80%',end:'bottom 45%',scrub:true}})}
+/* 04 doors pinned */
+{const say=$('#say');const words=say.textContent.split(' ');say.innerHTML=words.map(w=>`<span class="w"><span class="c">${w}</span></span> `).join('');const cs=$$('.c',say);gsap.set(cs,{yPercent:115});
+ gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:'#s4',start:'top top',end:'+=260%',pin:true,scrub:.6}}).to({}, {duration:.5}).to('.door.L',{xPercent:-100,duration:1.4},'a').to('.door.R',{xPercent:100,duration:1.4},'a').fromTo('#s4 .bg',{scale:1.18},{scale:1,duration:2},'a').to('#s4 .dim',{opacity:.38,duration:1},'a+.6').to(cs,{yPercent:0,stagger:.08,duration:.8,ease:'power3.out'},'a+1').to({}, {duration:1}).to(cs,{yPercent:-115,stagger:.03,duration:.6}).to('#s4 .dim',{opacity:.8,duration:.6},'<');}
+/* 05 many homes: slow image inside frames + route draw */
+$$('[data-in]').forEach(i=>gsap.fromTo(i,{yPercent:-(+i.dataset.in)/8},{yPercent:(+i.dataset.in)/8,ease:'none',scrollTrigger:{trigger:i,start:'top bottom',end:'bottom top',scrub:true}}));
+{const st={trigger:'.route',start:'top 85%',end:'top 35%',scrub:true};gsap.to('.route .rl',{scaleX:1,ease:'none',scrollTrigger:st});gsap.fromTo('.route .rd',{left:'0%',opacity:1},{left:'100%',opacity:1,ease:'none',scrollTrigger:st})}
+$$('.evolve .ln').forEach(el=>revealChars(el,el,{start:'top 88%'}));
+/* 06 collection pinned */
+{const cs=n=>chars($('.ct.t'+n+' .ln',document));const t=[0,1,2,3].map(n=>$$('.ct.t'+n+' .ln').map(l=>chars(l)));t.flat().forEach(c=>gsap.set(c,{yPercent:115}));
+ gsap.set('.ct',{visibility:'visible'});gsap.set('#s6 .p2,#s6 .p3',{autoAlpha:0});
+ const tl=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:'#s6',start:'top top',end:'+=520%',pin:true,scrub:.6}});
+ const show=(n)=>t[n].forEach((c,i)=>tl.to(c,{yPercent:0,stagger:.025,duration:.7,ease:'power3.out'},i?'<.15':'>'));const hide=(n)=>tl.to(t[n].flat(),{yPercent:-115,stagger:.01,duration:.5});
+ show(0);tl.to({}, {duration:.7});hide(0);
+ show(1);tl.to({}, {duration:.7});hide(1);
+ tl.to('#s6 .mist',{opacity:.85,duration:.5}).to('#s6 .p2',{autoAlpha:1,duration:.01}).to('#s6 .mist',{opacity:0,duration:.6});show(2);tl.to({}, {duration:.7});hide(2);
+ tl.to('#s6 .mist',{opacity:.85,duration:.5}).to('#s6 .p3',{autoAlpha:1,duration:.01}).to('#s6 .mist',{opacity:0,duration:.6});show(3);tl.to({}, {duration:.7});hide(3);
+ tl.to('#s6 .ph',{clipPath:'inset(7vh 27vw 52vh 27vw)',duration:1.4},'win').to('#s6 .ph img',{scale:1,duration:1.4},'win').to('.cend',{autoAlpha:1,duration:.8},'win+.7').to({}, {duration:1});}
+/* 07 more time */
+revealChars($('#more'),'#more',{start:'top 85%'});
+/* header theme + note */
+const topEl=$('#top'),noteEl=$('#note');
+{const th=()=>{const L=[...$$('[data-theme]')].reverse().find(s=>{const r=s.getBoundingClientRect();return r.top<=60&&r.bottom>60});if(L)topEl.classList.toggle('ink',L.dataset.theme==='light')};addEventListener('scroll',th,{passive:true});th();ScrollTrigger.addEventListener('refresh',th)}
+{const secs=$$('[data-note]');let cur=null;const upd=()=>{const m=innerHeight*.5;for(const x of [...secs].reverse()){const r=x.getBoundingClientRect();if(r.top<=m&&r.bottom>m){if(cur!==x){cur=x;const [a,b]=x.dataset.note.split('|');noteEl.innerHTML='<b>'+a+'</b>'+b}break}}};addEventListener('scroll',upd,{passive:true});upd()}
+window.addEventListener('load',()=>ScrollTrigger.refresh());
+</script></body></html>

@@ -8,8 +8,8 @@
 
 ## Тексты (не менялись)
 - Participants названы «Prospective Members» (Home) и «Prospective Residents» (Members).
-- «Your next chapter begins with a conversation.» повторяется на Home 06 и Consultation.
-- «Enjoy your estate. Leave the management to us.» повторяется на Home 05 и Gia 01.
+- «Your next chapter begins with a conversation.» повторяется на Home 08 и Consultation.
+- «Enjoy your estate. Leave the management to us.» повторяется на Home 07 и Gia 01.
 - Описания трёх резиденций есть только на Collection.
 - Сокращённые оговорки о рисках показать юристу.
 
