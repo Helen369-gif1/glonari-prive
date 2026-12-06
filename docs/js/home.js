@@ -1,7 +1,7 @@
-// Home 02–05. Every finished layout lives in CSS; GSAP only plays towards it (never from a hidden base).
+// Home 02–08. Every finished layout lives in CSS; GSAP only plays towards it (never from a hidden base).
 // No GSAP, reduced motion, narrow or short screens: the finished screens, no pin, no letter splitting.
 const NO_MOTION = '(prefers-reduced-motion: no-preference)';
-const HEADS = '.two h2, .quiet h2, .many h2, .evolve h3';
+const HEADS = '.two h2, .quiet h2, .many h2, .evolve h3, .gia h2, .more';
 const heads = [...document.querySelectorAll(HEADS)];
 if (window.gsap && window.ScrollTrigger && heads.length) {
   gsap.registerPlugin(ScrollTrigger);
@@ -11,11 +11,15 @@ if (window.gsap && window.ScrollTrigger && heads.length) {
   const split = el => {
     const text = el.textContent.replace(/\s+/g, ' ').trim();
     const html = el.innerHTML;
-    el.setAttribute('aria-label', text);
-    el.querySelectorAll('.ln').forEach(line => {
+    const isHead = /^H[1-6]$/.test(el.tagName);
+    const found = [...el.querySelectorAll('.ln')];
+    const lines = found.length ? found : [el];
+    if (isHead) el.setAttribute('aria-label', text);
+    lines.forEach(line => {
       const t = line.textContent;
       line.textContent = '';
-      t.trim().split(' ').forEach((w, i, a) => {
+      if (!isHead && line === el) { const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = t; line.appendChild(sr); }
+      t.replace(/\s+/g, ' ').trim().split(' ').forEach((w, i, a) => {
         const word = document.createElement('span');
         word.className = 'chw';
         word.setAttribute('aria-hidden', 'true');
@@ -24,7 +28,7 @@ if (window.gsap && window.ScrollTrigger && heads.length) {
         if (i < a.length - 1) line.appendChild(document.createTextNode(' '));
       });
     });
-    return { lines: [...el.querySelectorAll('.ln')].map(l => [...l.querySelectorAll('.chc')]), restore: () => { el.innerHTML = html; el.removeAttribute('aria-label'); } };
+    return { lines: lines.map(l => [...l.querySelectorAll('.chc')]), restore: () => { el.innerHTML = html; el.removeAttribute('aria-label'); } };
   };
 
   const mm = gsap.matchMedia();
@@ -38,7 +42,7 @@ if (window.gsap && window.ScrollTrigger && heads.length) {
       sp.lines.forEach((chars, i) => {
         gsap.fromTo(chars, { yPercent: 115 }, {
           yPercent: 0, duration: 0.9, ease: 'power3.out', stagger: 0.035, delay: h.matches('.evolve h3') ? 0 : i * 0.12,
-          scrollTrigger: { trigger: chars[0].closest('.ln'), start: 'top 88%', toggleActions: 'play none none reverse' },
+          scrollTrigger: { trigger: chars[0].closest('.ln') || h, start: 'top 88%', toggleActions: 'play none none reverse' },
         });
       });
     });
@@ -174,93 +178,50 @@ if (window.gsap && window.ScrollTrigger && heads.length) {
     return () => { gsap.set('[data-in], .route', { clearProps: 'all' }); };
   });
 
+  // 06: pinned scene. The photo always fills the stage; the next one comes through a warm haze; the names rise letter by letter;
+  // at the end the photo narrows into a window and the closing text appears under it on flat Obsidian.
+  mm.add(NO_MOTION + ' and (min-width: 901px) and (min-height: 640px)', () => {
+    const stage = document.getElementById('coll-stage');
+    root.classList.add('has-coll');
+    const sp = [0, 1, 2, 3].map(n => split(stage.querySelector('.t' + n)));
+    const t = sp.map(x => x.lines);
+    const photos = stage.querySelectorAll('.ph'), imgs = stage.querySelectorAll('.ph img');
+    const cend = stage.querySelector('.cend');
+    t.flat(2).forEach(c => gsap.set(c, { yPercent: 115 }));
+    gsap.set(imgs, { scale: 1.1 });
+    gsap.set('.ph.p2, .ph.p3', { autoAlpha: 0 });
+    gsap.set(cend, { autoAlpha: 0 });
+    const tl = gsap.timeline({
+      defaults: { ease: 'power2.inOut' },
+      scrollTrigger: { trigger: stage, start: () => 'top ' + navH() + 'px', end: () => '+=' + Math.round(stage.offsetHeight * 5.2), pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 },
+    });
+    const show = n => t[n].forEach((c, i) => tl.to(c, { yPercent: 0, stagger: 0.025, duration: 0.7, ease: 'power3.out' }, i ? '<.15' : '>'));
+    const hide = n => tl.to(t[n].flat(), { yPercent: -115, stagger: 0.01, duration: 0.5 });
+    const haze = p => tl.to('.mist', { opacity: 0.85, duration: 0.5 }).to(p, { autoAlpha: 1, duration: 0.01 }).to('.mist', { opacity: 0, duration: 0.6 });
+    show(0); tl.to({}, { duration: 0.7 }); hide(0);
+    show(1); tl.to({}, { duration: 0.7 }); hide(1);
+    haze('.ph.p2'); show(2); tl.to({}, { duration: 0.7 }); hide(2);
+    haze('.ph.p3'); show(3); tl.to({}, { duration: 0.7 }); hide(3);
+    tl.to(photos, { clipPath: 'inset(7% 27% 52% 27%)', duration: 1.4 }, 'win')
+      .to(imgs, { scale: 1, duration: 1.4 }, 'win')
+      .to(cend, { autoAlpha: 1, duration: 0.8 }, 'win+.7')
+      .to({}, { duration: 1 });
+    return () => {
+      root.classList.remove('has-coll');
+      sp.forEach(x => x.restore());
+      gsap.set([photos, imgs, cend, '.mist'], { clearProps: 'all' });
+    };
+  });
+
+  // 08: the photo moves slower than the text, which rises into place (wide layout only)
+  mm.add(NO_MOTION + ' and (min-width: 901px) and (min-aspect-ratio: 1/1)', () => {
+    const inv = document.querySelector('.inv');
+    gsap.fromTo('.inv-photo', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: inv, start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.fromTo('.inv-in', { y: 90 }, { y: 0, ease: 'none', scrollTrigger: { trigger: inv, start: 'top bottom', end: 'top 20%', scrub: true } });
+    return () => gsap.set('.inv-photo, .inv-in', { clearProps: 'all' });
+  });
+
   // pinned scenes change the page height: measure again once everything is loaded
   addEventListener('load', () => ScrollTrigger.refresh());
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
-}
-
-// Home 04: one pinned scene, the photo always fills the screen. All motion is tied to scroll (scrub) and plays back upwards.
-// The static layout lives in CSS; without GSAP, with reduced motion or on very short screens: three photos in a row, then the dark block.
-if (window.gsap && window.ScrollTrigger && document.querySelector('.coll-stage')) {
-  gsap.registerPlugin(ScrollTrigger);
-  ScrollTrigger.config({ ignoreMobileResize: true });
-  const mm4 = gsap.matchMedia();
-  mm4.add('(min-height: 480px) and (prefers-reduced-motion: no-preference)', () => {
-    const root = document.documentElement;
-    const stage = document.querySelector('.coll-stage');
-    const slides = [...stage.querySelectorAll('.slide')];
-    const media = slides.map(f => f.querySelector('.slide-media'));
-    const pics = slides.map(f => f.querySelector('picture'));
-    const imgs = slides.map(f => f.querySelector('img'));
-    const link = stage.querySelector('.coll-link');
-    const note = stage.querySelector('.coll-note');
-    const [t1, t2] = stage.querySelectorAll('.s1 .t');
-    const t3 = stage.querySelector('.s2 .t'), t4 = stage.querySelector('.s3 .t');
-    const TOTAL = 12.7;
-
-    root.classList.add('has-coll');
-    const tl = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: stage, start: 'top top', end: () => '+=' + Math.round(innerHeight * 0.4 * TOTAL),
-        pin: true, scrub: 1.6, invalidateOnRefresh: true, anticipatePin: 1,
-      },
-    });
-    const show = (el, at, dur = 0.8) => tl.fromTo(el, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: dur, ease: 'power2.out' }, at);
-    const hide = (el, at, dur = 0.6) => tl.fromTo(el, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -16, duration: dur, ease: 'power1.in' }, at);
-
-    // every photo slowly comes closer the whole way
-    imgs.forEach(img => tl.fromTo(img, { scale: 1 }, { scale: 1.1, duration: TOTAL }, 0));
-
-    show(t1, 0); hide(t1, 1.5);
-    show(t2, 2.0); hide(t2, 3.4);
-    // next photo opens as a window from the centre; the old one dims
-    const open = (i, at) => {
-      tl.fromTo(slides[i], { clipPath: 'inset(50% 50% 50% 50%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.8, ease: 'sine.inOut' }, at)
-        .fromTo(pics[i], { scale: 1.12 }, { scale: 1, duration: 2.2, ease: 'sine.out' }, at)
-        .fromTo(media[i - 1], { filter: 'brightness(1)' }, { filter: 'brightness(0.55)', duration: 1.8, ease: 'sine.inOut' }, at);
-    };
-    open(1, 3.7);
-    show(t3, 5.0); hide(t3, 6.4);
-    open(2, 6.6);
-    tl.fromTo([slides[0], slides[1]], { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.01 }, 8.5);
-    show(t4, 8.0); hide(t4, 9.4);
-    // the last photo rises and narrows into a frame at the top, Midnight opens below
-    const frame = () => {
-      const W = stage.offsetWidth, H = stage.offsetHeight;
-      const hh = parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 84;
-      const top = hh + 20, h = H * 0.33;
-      return { top, left: W * 0.25, right: W * 0.25, bottom: H - top - h };
-    };
-    tl.fromTo(media[2], { top: 0, left: 0, right: 0, bottom: 0 },
-      { top: () => frame().top, left: () => frame().left, right: () => frame().right, bottom: () => frame().bottom, duration: 1.6, ease: 'sine.inOut' }, 9.6);
-    tl.fromTo(link, { autoAlpha: 0, y: 22, '--u': '0%' }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 11.0);
-    tl.fromTo(link, { '--u': '0%' }, { '--u': '100%', duration: 0.5 }, 11.5);
-    tl.fromTo(note, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 11.9);
-    tl.to({}, { duration: 0.3 }, 12.4);
-
-    return () => {
-      root.classList.remove('has-coll');
-      gsap.set([...media, ...pics, ...imgs, ...slides, t1, t2, t3, t4, link, note], { clearProps: 'all' });
-    };
-  });
-  // two pins in a row: recompute once everything has loaded
-  addEventListener('load', () => ScrollTrigger.refresh());
-  document.fonts?.ready.then(() => ScrollTrigger.refresh());
-}
-
-// Home 05: the heading appears letter by letter once, when the screen comes into view (no scrub). Words never break; a screen reader gets the whole line.
-if (window.gsap && window.ScrollTrigger && document.querySelector('.gia h2')) {
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    const h = document.querySelector('.gia h2');
-    const text = h.textContent.trim();
-    h.innerHTML = '<span class="sr">' + text + '</span>' + text.split(/\s+/).map(w =>
-      '<span class="w" aria-hidden="true">' + [...w].map(c => '<span class="ch">' + c + '</span>').join('') + '</span>').join(' ');
-    gsap.fromTo(h.querySelectorAll('.ch'), { yPercent: 115 }, {
-      yPercent: 0, duration: 0.6, ease: 'power3.out', stagger: { amount: 0.45 },
-      scrollTrigger: { trigger: h, start: 'top 80%', once: true },
-    });
-    return () => { h.textContent = text; };
-  });
 }
