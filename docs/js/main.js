@@ -23,6 +23,7 @@ const setGia = open => {
   giaButton.setAttribute('aria-expanded', open);
 };
 giaButton.addEventListener('click', () => setGia(gia.hidden));
+document.querySelectorAll('[data-gia-open]').forEach(b => b.addEventListener('click', () => setGia(true)));
 
 addEventListener('keydown', e => {
   if (e.key === 'Escape') { setMenu(false); setGia(false); }

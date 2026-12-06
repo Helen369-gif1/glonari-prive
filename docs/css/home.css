@@ -133,7 +133,7 @@
 @media (max-width:480px){.coll-link{font-size:clamp(30px,9vw,42px)}}
 
 /* 05 Gia & Estate Management — same near-black Obsidian as the end of 04, no seam. The gap above is this section's padding-top (after a pinned scene: the larger norm) */
-.gia{background:var(--obsidian);color:var(--champagne);padding-block:var(--section-y);border-bottom:1px solid #ffffff24}
+.gia{background:var(--obsidian);color:var(--champagne);padding-block:var(--section-y)}
 .has-coll .gia{padding-top:clamp(120px,16vw,240px)}
 .gia-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);align-items:start}
 .gia-grid>*{min-width:0}
@@ -150,4 +150,28 @@
   .gia-line{display:block;margin-bottom:20px}
   .gia-text{margin-top:40px}
   .gia-btn{margin-top:32px}
+}
+
+/* 06 Private Invitation — full photo, text in the sky on the right; calm, no motion */
+.invite{position:relative;display:flex;min-height:100svh;color:var(--champagne);background:var(--obsidian);isolation:isolate;overflow:hidden}
+.invite-photo{position:absolute;inset:0;z-index:-2}
+.invite-photo picture,.invite-photo img{display:block;width:100%;height:100%}
+.invite-photo img{object-fit:cover;object-position:left bottom}
+.invite::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to left,rgba(11,16,22,.66),rgba(11,16,22,.54) 48%,transparent 68%)}
+.invite-in{width:100%;padding:17svh var(--page-pad) var(--section-y) 55%}
+.invite h2{font-size:clamp(34px,3.9vw,64px);line-height:1.14}
+.invite h2 span{display:block}
+.invite p{max-width:30em;margin-top:32px;font-size:22px;line-height:1.55}
+.invite-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.invite .btn.outline:focus-visible,.invite .btn:focus-visible{outline-color:var(--champagne)}
+@media (max-width:900px),(max-aspect-ratio:3/2){
+  .invite{display:block;min-height:0}
+  .invite-photo{position:relative;inset:auto;z-index:auto;aspect-ratio:4/5}
+  .invite-photo img{object-position:18% 50%}
+  .invite::after{display:none}
+  .invite-in{padding:var(--section-y) var(--page-pad);border-bottom:1px solid #ffffff24}
+  .invite h2{font-size:clamp(32px,8.6vw,48px)}
+  .invite p{font-size:18px;margin-top:24px}
+  .invite-actions{flex-direction:column;align-items:stretch;max-width:480px;margin-top:32px}
+  .invite-actions .btn{width:100%}
 }
