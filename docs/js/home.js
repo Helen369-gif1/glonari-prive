@@ -28,7 +28,7 @@ if (window.gsap && window.ScrollTrigger && document.querySelector('.philo-stage'
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: stage, start: 'top top', end: () => '+=' + Math.round(innerHeight * 1.2),
-        pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1,
+        pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
       },
     });
     tl.fromTo(L, { x: () => half() }, { x: 0, duration: 0.6, ease: 'power2.inOut' }, 0)
@@ -39,4 +39,56 @@ if (window.gsap && window.ScrollTrigger && document.querySelector('.philo-stage'
       .to({}, { duration: 0.1 });
     return () => { root.classList.remove('has-scenes'); };
   });
+}
+
+// Home 04: pinned scene, three residence photos swap under a curtain wipe.
+// Final/static layout lives in CSS; without GSAP, with reduced motion or on narrow/short screens: three photos in a row.
+if (window.gsap && window.ScrollTrigger && document.querySelector('.coll-stage')) {
+  gsap.registerPlugin(ScrollTrigger);
+  const mm4 = gsap.matchMedia();
+  mm4.add('(min-width: 901px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)', () => {
+    const root = document.documentElement;
+    root.classList.add('has-coll');
+    const photos = [...document.querySelectorAll('.coll .res')];
+    const names = [...document.querySelectorAll('.coll-names button')];
+    let cur = -1;
+    const setActive = i => {
+      if (i === cur) return;
+      cur = i;
+      names.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    };
+    setActive(0);
+    // timeline units: hold .35 | wipe .8 | hold .4 | wipe .8 | hold .35  (total 2.7 over ~2.1 screen heights)
+    const TOTAL = 2.7, MID = [0.175, 1.35, 2.525], SWITCH = [0.75 / TOTAL, 1.95 / TOTAL];
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: '.coll-stage', start: 'top top', end: () => '+=' + Math.round(innerHeight * 2.1),
+        pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
+        onUpdate: self => setActive(self.progress < SWITCH[0] ? 0 : self.progress < SWITCH[1] ? 1 : 2),
+      },
+    });
+    const img = i => photos[i].querySelector('img');
+    const wipe = (i, at) => {
+      tl.fromTo(photos[i], { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'power2.inOut' }, at)
+        .fromTo(img(i), { scale: 1.18, yPercent: 6 }, { scale: 1, yPercent: 0, duration: 0.8, ease: 'power2.out' }, at)
+        .fromTo(img(i - 1), { scale: 1 }, { scale: 1.06, duration: 0.8, ease: 'power1.in' }, at);
+    };
+    wipe(1, 0.35);
+    wipe(2, 1.55);
+    tl.to({}, { duration: 0.35 }, 2.35);
+    const st = tl.scrollTrigger;
+    const handlers = names.map((b, i) => {
+      const h = () => scrollTo({ top: st.start + (MID[i] / TOTAL) * (st.end - st.start), behavior: 'smooth' });
+      b.addEventListener('click', h);
+      return h;
+    });
+    return () => {
+      names.forEach((b, i) => b.removeEventListener('click', handlers[i]));
+      root.classList.remove('has-coll');
+    };
+  });
+  // two pins in a row: recompute once everything has loaded
+  addEventListener('load', () => ScrollTrigger.refresh());
+  document.fonts?.ready.then(() => ScrollTrigger.refresh());
 }
