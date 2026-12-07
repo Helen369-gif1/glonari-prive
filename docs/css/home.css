@@ -90,9 +90,11 @@
 .has-cards .card{position:absolute;inset:0;display:block}
 .has-cards .card>*{position:absolute;margin:0}
 .has-cards .card-a .ey{left:6%;top:20%}
-.has-cards .card-a .ph{left:35%;top:12%;width:25%;height:56%;aspect-ratio:auto}
-.has-cards .card-a .tx{left:66%;top:32%;width:26%}
-.has-cards .card-a .tt{left:6%;top:58%;z-index:3;font-size:clamp(46px,7vw,112px)}
+.has-cards .card-a{--txl:min(75%,calc(100% - var(--page-pad) - 234px));--pw:min(.528 * (100svh - var(--header-h)), 32vw)}
+.has-cards .card-a .ph{top:6%;width:auto;max-width:32%;height:min(66%,40vw);aspect-ratio:4/5;left:min(43.5%,calc(var(--txl) - 20px - var(--pw)))}
+.has-cards .card-a .ph img{width:100%;height:100%;object-fit:cover}
+.has-cards .card-a .tx{left:var(--txl);right:var(--page-pad);top:32%;width:auto}
+.has-cards .card-a .tt{left:6%;top:62%;z-index:3;font-size:clamp(46px,7vw,112px)}
 .has-cards .card-a .tt .ln:last-child{padding-left:5vw}
 .has-cards .card-b .tt{left:6%;top:12%;z-index:3;font-size:clamp(40px,5.2vw,84px)}
 .has-cards .card-b .tt .ln:last-child{padding-left:8vw}
