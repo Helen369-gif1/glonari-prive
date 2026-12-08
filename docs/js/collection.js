@@ -3,6 +3,19 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+// hero video: reduced motion or data saver, only the poster is shown
+{
+  const v = $('#hv');
+  const saver = navigator.connection && navigator.connection.saveData;
+  if (v && (saver || matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    v.pause();
+    v.removeAttribute('autoplay');
+    $$('source', v).forEach(s => s.remove());
+    v.preload = 'none';
+    v.load();
+  }
+}
+
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   const NO_MOTION = '(prefers-reduced-motion: no-preference)';
@@ -34,14 +47,14 @@ if (window.gsap && window.ScrollTrigger) {
 
     // 01 hero: the arch opens from the bottom
     gsap.set('#arch .in', { clipPath: 'inset(100% 0 0 0)' });
-    gsap.set('#arch .in img', { scale: 1.25 });
+    gsap.set('#arch .in video', { scale: 1.25 });
     gsap.set(['#hs', '#hb'], { autoAlpha: 0, y: 24 });
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     tl.to('#arch .in', { clipPath: 'inset(0% 0 0 0)', duration: 1.5, ease: 'power2.inOut' }, 0)
-      .to('#arch .in img', { scale: 1, duration: 2.2 }, 0);
+      .to('#arch .in video', { scale: 1, duration: 2.2 }, 0);
     lines['h-hero'].forEach((c, i) => tl.to(c, { yPercent: 0, duration: .9, stagger: .03 }, .4 + i * .16));
     tl.to(['#hs', '#hb'], { autoAlpha: 1, y: 0, duration: .8, stagger: .12 }, '-=.4');
-    gsap.fromTo('#arch .in img', { yPercent: 0 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.fromTo('#arch .in video', { yPercent: 0 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
     // 02 narrow/short: heading only
     mm.add('(max-width: 900px), (max-height: 639px)', () => rise('h-coll', '#h-coll', 'top 85%'));

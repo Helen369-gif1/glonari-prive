@@ -2,6 +2,7 @@
 Last updated: 2026-12-05
 
 ## 2026-12-08
+- Collection доработана: в hero подключено видео collection-01 (2,7 МБ, постер при reduced motion и saveData); заголовок панели 02 уменьшен до 5.4vw, не вылезает за край; нижний отступ сноски = --section-y. Копии в masters/retired/collection.before-video.*. Ждёт проверки.
 - Collection построена (docs/collection.html, css/collection.css, js/collection.js): 4 экрана, закреплённый горизонтальный ход на 02. Фото residence-* ваши, остальные временные. Копия заглушки в masters/retired/collection.before-collection-page.html. SITE-STRUCTURE и MATERIALS обновлены. Ждёт проверки.
 - Members построена (docs/members.html, css/members.css, js/members.js): 5 экранов, лента, видео в hero, закреплённая сцена 04, угловая карточка. Фото: 3 ваших + временные. Копия старой страницы в masters/retired/members.before-members-page.html. SITE-STRUCTURE и MATERIALS обновлены. Ждёт проверки.
 
