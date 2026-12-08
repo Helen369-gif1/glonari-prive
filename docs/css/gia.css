@@ -46,11 +46,10 @@
 /* 03 The Estate Experience — sticky photo stack, giant numeral, six services */
 .exp{background:var(--surface);padding:calc(var(--gap-scene) + 40px) var(--page-pad) var(--section-y)}
 .exp .stage{grid-column:1/6;position:sticky;top:calc(var(--header-h) + 3vh);height:calc(100svh - var(--header-h) - 6vh);align-self:start}
-.exp .ph{position:absolute;inset:0;overflow:hidden;background:#d8cdbb}
+.exp .ph{position:absolute;inset:0;z-index:1;overflow:hidden;background:var(--surface)}
 .exp .ph picture{position:absolute;inset:0}
-.exp .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
-.exp .ph img.on{clip-path:inset(0 0 0 0)}.exp .ph img.prev{clip-path:inset(0 0 0 0)}
-.exp .ph picture:has(img.on){z-index:2}.exp .ph picture:has(img.prev){z-index:1}
+.exp .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0)}
+.exp .ph picture:first-child img{clip-path:inset(0)}
 .exp .cnt{position:absolute;left:0;top:-2.2em;font:500 12px/1 var(--sans);letter-spacing:.2em;color:var(--ink-2)}
 .exp .nums{position:absolute;z-index:3;right:-9vw;bottom:-3vh;height:1.05em;width:1.6em;font:400 clamp(110px,16vw,260px)/1.05 var(--display);color:var(--rose);overflow:hidden;pointer-events:none}
 .exp .nums span{position:absolute;inset:0;transform:translateY(105%);transition:transform .8s cubic-bezier(.7,0,.2,1)}
@@ -65,7 +64,7 @@
 .exp .it p{margin-top:16px;max-width:24em;font-size:clamp(17px,1.4vw,20px);color:var(--ink-2)}
 .exp .fine{margin-top:clamp(40px,6vh,72px);max-width:34em;font:italic 400 clamp(18px,1.6vw,24px)/1.4 var(--accent);color:var(--ink-2);border-top:1px solid var(--ink);padding-top:20px}
 @media(max-width:900px){.exp .stage{display:none}.exp .list{grid-column:1/13}.exp .it{min-height:0;opacity:1;padding:28px 0 40px}.exp .it picture{display:block;margin-bottom:24px}.exp .it img{width:100%;aspect-ratio:4/5;object-fit:cover}.exp h2 .l2{padding-left:0}}
-@media(prefers-reduced-motion:reduce){.exp .ph img,.exp .nums span,.exp .it{transition:none}}
+@media(prefers-reduced-motion:reduce){.exp .nums span,.exp .it{transition:none}}
 
 /* 04 Invitation — quiet type */
 .inv{background:var(--bg);padding:calc(var(--section-y)*1.1) var(--page-pad) calc(var(--section-y)*1.3)}

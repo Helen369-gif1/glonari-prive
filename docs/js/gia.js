@@ -24,10 +24,13 @@ if (!RM) {
 // 03 active service from scroll position (works without GSAP and under reduced motion)
 if (matchMedia('(min-width: 901px)').matches) {
   const its = $$('#its .it'), ph = $$('.exp .ph img'), nm = $$('.exp .nums span'), cn = $('#cnt');
-  let cur = 0;
+  let cur = 0, z = 1, raf = 0;
   const set = i => {
     if (i === cur) return;
-    ph.forEach((p, k) => { p.classList.remove('prev'); if (k === cur) p.classList.add('prev'); p.classList.toggle('on', k === i); });
+    // the new photo opens on top of the old one; the old one is never removed, so no empty frame can show
+    ph[i].parentNode.style.zIndex = ++z;
+    ph[i].animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)' }],
+      { duration: RM ? 0 : 1000, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
     nm.forEach((n, k) => n.classList.toggle('on', k === i));
     its.forEach((x, k) => x.classList.toggle('on', k === i));
     cn.textContent = '0' + (i + 1) + ' / 06';
@@ -39,7 +42,7 @@ if (matchMedia('(min-width: 901px)').matches) {
     its.forEach((x, i) => { if (x.getBoundingClientRect().top <= m) k = i; });
     set(k);
   };
-  addEventListener('scroll', upd, { passive: true });
+  addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(upd); }, { passive: true });
   addEventListener('resize', upd);
   upd();
 }
@@ -112,4 +115,12 @@ if (window.gsap && window.ScrollTrigger && !RM) {
   rise('h-inv', '#h-inv');
   fade('.inv .r');
   addEventListener('load', () => ScrollTrigger.refresh());
+
+  // smooth inertial scroll, driven by the GSAP ticker so pinned/scrubbed parts stay in sync
+  if (window.Lenis) {
+    const lenis = new Lenis({ duration: 1.1, easing: t => 1 - Math.pow(1 - t, 3) });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
 }
