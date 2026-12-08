@@ -44,7 +44,7 @@ h1,h2,h3{font-weight:400}
 .hero{position:relative;min-height:100svh;background:var(--bg);overflow:hidden;padding:calc(var(--hh) + clamp(24px,4vh,48px)) var(--pad) clamp(32px,5vh,56px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px);align-items:end}
 .arch{grid-column:1/6;grid-row:1;align-self:stretch;position:relative;min-height:calc(100svh - var(--hh) - clamp(56px,9vh,104px))}
 .arch .in{position:absolute;inset:0;border-radius:999px 999px 0 0;overflow:hidden;background:#cdbfa8}
-.arch .in img{width:100%;height:100%;object-fit:cover}
+.arch .in video,.arch .in img{width:100%;height:100%;object-fit:cover}
 .arch:before{content:"";position:absolute;inset:-14px -14px 0 -14px;border:1px solid var(--rose);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
 .hero .tx{grid-column:6/13;grid-row:1;padding-left:clamp(0px,2vw,32px);align-self:end}
 .hero h1{font-size:clamp(38px,6.1vw,104px)}.hero h1 .ln+.ln{margin-top:.02em}.hero h1 .l3{padding-left:3.2vw}.hero h1 .l4{padding-left:6.4vw}
@@ -128,8 +128,8 @@ h1,h2,h3{font-weight:400}
 <div id="note"><b>Прототип</b><span>Листайте вниз: эффекты привязаны к прокрутке.</span></div>
 
 <main>
-<section class="hero" id="s1" aria-labelledby="h-hero" data-theme="light" data-note="01 Hero|Светлый экран. Высокое фото в форме арки слева (тонкая розовая арка-контур сдвинута наружу), справа огромный заголовок в четыре строки ступенями. Арка открывается снизу вверх. Фото временное.">
-  <div class="arch" id="arch"><div class="in"><img src="img/coll-coastal-1600.jpg" alt="" fetchpriority="high"></div></div>
+<section class="hero" id="s1" aria-labelledby="h-hero" data-theme="light" data-note="01 Hero|Светлый экран. Высокое фото в форме арки слева (тонкая розовая арка-контур сдвинута наружу), справа огромный заголовок в четыре строки ступенями. Арка открывается снизу вверх. Вместо фото видео-луп.">
+  <div class="arch" id="arch"><div class="in"><video id="hv" muted loop playsinline autoplay preload="auto" poster="img/collection-01-poster.jpg" aria-hidden="true"><source src="img/collection-01.mp4" type="video/mp4"></video></div></div>
   <div class="tx">
     <h1 class="cn" id="h-hero" data-split><span class="ln">Exceptional</span><span class="ln l2">places.</span><span class="ln pf l3">Exceptional</span><span class="ln pf l4">possibilities.</span></h1>
     <p class="sub pf" id="hs">A curated vision for extraordinary residential experiences.</p>
@@ -168,7 +168,7 @@ h1,h2,h3{font-weight:400}
   </div>
 </section>
 
-<section class="inv" id="s4" aria-labelledby="h-inv" data-theme="dark" data-note="04 Private Invitation|Полное фото: оно раскрывается из арки на весь экран. Крупная фраза внизу слева, текст и кнопка справа. Фото временное.">
+<section class="inv" id="s4" aria-labelledby="h-inv" data-theme="dark" data-note="04 Private Invitation|Полное фото: оно раскрывается из арки на весь экран. Крупная фраза внизу слева, текст и кнопка справа. Вместо фото видео-луп.">
   <div class="bg" id="ibg"><img src="img/home-06-1600.jpg" alt=""></div>
   <div class="tx">
     <h2 class="cn" id="h-inv" data-split><span class="ln">Find a place</span><span class="ln pf">that feels like you.</span></h2>
@@ -194,12 +194,12 @@ function split(h){h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').
 const lines={};$$('[data-split]').forEach(h=>{lines[h.id]=split(h);gsap.set(lines[h.id].flat(),{yPercent:115})});
 const rise=(id,trig,start='top 82%')=>lines[id].forEach((cs,i)=>gsap.to(cs,{yPercent:0,duration:.9,ease:'power3.out',stagger:.03,delay:i*.12,scrollTrigger:{trigger:trig,start,toggleActions:'play none none reverse'}}));
 /* 01 hero: the arch opens from the bottom */
-{gsap.set('#arch .in',{clipPath:'inset(100% 0 0 0)'});gsap.set('#arch .in img',{scale:1.25});gsap.set('#arch',{'--o':0});gsap.set(['#hs','#hb'],{autoAlpha:0,y:24});
+{gsap.set('#arch .in',{clipPath:'inset(100% 0 0 0)'});gsap.set('#arch .in video',{scale:1.25});gsap.set('#arch',{'--o':0});gsap.set(['#hs','#hb'],{autoAlpha:0,y:24});
  const tl=gsap.timeline({defaults:{ease:'power3.out'}});
- tl.to('#arch .in',{clipPath:'inset(0% 0 0 0)',duration:1.5,ease:'power2.inOut'},0).to('#arch .in img',{scale:1,duration:2.2},0);
+ tl.to('#arch .in',{clipPath:'inset(0% 0 0 0)',duration:1.5,ease:'power2.inOut'},0).to('#arch .in video',{scale:1,duration:2.2},0);
  lines['h-hero'].forEach((c,i)=>tl.to(c,{yPercent:0,duration:.9,stagger:.03},.4+i*.16));
  tl.to(['#hs','#hb'],{autoAlpha:1,y:0,duration:.8,stagger:.12},'-=.4');
- gsap.to('#arch .in img',{yPercent:6,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}})}
+ gsap.to('#arch .in video',{yPercent:6,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}})}
 /* 02 the collection: pinned, horizontal */
 gsap.matchMedia().add('(min-width:901px) and (min-height:640px)',()=>{
  rise('h-coll','#pin','top 70%');
@@ -214,6 +214,8 @@ gsap.matchMedia().add('(min-width:901px) and (min-height:640px)',()=>{
    gsap.fromTo($('.d',p),{y:50},{y:-40,ease:'none',scrollTrigger:{trigger:p,containerAnimation:tw,start:'left right',end:'right left',scrub:true}})});
 });
 gsap.matchMedia().add('(max-width:900px),(max-height:639px)',()=>{rise('h-coll','#h-coll','top 85%')});
+/* hero video: poster only for reduced motion / save-data */
+{const v=$('#hv');if(v&&(matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData))){v.removeAttribute('autoplay');v.pause()}}
 /* 03 pick: poster headline, rule draws */
 rise('h-pick','#h-pick');
 gsap.fromTo('#rl',{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:'#rl',start:'top 92%',end:'top 55%',scrub:true}});
