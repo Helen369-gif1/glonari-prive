@@ -1,6 +1,9 @@
 # Glonari Privé — Project Status
 Last updated: 2026-12-05
 
+## 2026-12-09
+- Gia & Estate Management построена (docs/gia.html, css/gia.css, js/gia.js) по prototype/gia/index.html: 01 тёмный с высоким фото, 02 строка ввода с печатью фраз, пауза-видео, 03 sticky-фото с номерами и 6 услугами, 04 приглашение. Фото gia-01 и gia-03-* из assets-src, видео gia-02-pause. SITE-STRUCTURE и MATERIALS обновлены. Копия заглушки в masters/retired/gia.before-gia-page.html. Ждёт проверки.
+
 ## 2026-12-08
 - Collection доработана: в hero подключено видео collection-01 (2,7 МБ, постер при reduced motion и saveData); заголовок панели 02 уменьшен до 5.4vw, не вылезает за край; нижний отступ сноски = --section-y. Копии в masters/retired/collection.before-video.*. Ждёт проверки.
 - Collection построена (docs/collection.html, css/collection.css, js/collection.js): 4 экрана, закреплённый горизонтальный ход на 02. Фото residence-* ваши, остальные временные. Копия заглушки в masters/retired/collection.before-collection-page.html. SITE-STRUCTURE и MATERIALS обновлены. Ждёт проверки.

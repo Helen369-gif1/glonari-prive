@@ -22,6 +22,13 @@
 - Фото residence-retreat 1600 весит 199 КБ WebP / 197 КБ JPG только при сильном сжатии (q38/q32): лучше прислать исходник с меньшим шумом.
 - У фото экрана 04 alt пустой (декоративное).
 
+## Gia & Estate Management (2026-12-09)
+- Фото gia-03-* 1122×1402 (в MATERIALS указано 1600×2000): мелкий исходник не увеличивал, на экране 03 (фото 29vw) хватает; для экранов шире 1900px желательны 1600×2000.
+- Видео gia-02-pause 1920×1080 весит 4,8 МБ (лимит 6 МБ); постер gia-02-pause-poster 197 КБ WebP / 266 КБ JPG.
+- Кнопки «Talk with Gia» и «Start a Conversation» открывают панель-макет Gia (сервера нет).
+- Тёмный экран один (01), закреплённых сцен нет; sticky-фото только на 03.
+- Alt у фото экрана 03 мои описания по кадрам, проверьте.
+
 ## Тексты (не менялись)
 - Participants названы «Prospective Members» (Home) и «Prospective Residents» (Members).
 - «Your next chapter begins with a conversation.» повторяется на Home 08 и Consultation.

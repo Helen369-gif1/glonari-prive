@@ -70,17 +70,18 @@
 
 | Файл | Экран | Что на фото | Размер |
 |---|---|---|---|
-| gia-01 | 01 Hero | Вечерний дом, тёплые окна | 1600×2000, вертикальное |
-| gia-03-staff | 03 Estate Experience | Household Staff | 1600×2000, вертикальное |
-| gia-03-maintenance | 03 | Maintenance | 1600×2000, вертикальное |
-| gia-03-contractors | 03 | Contractors | 1600×2000, вертикальное |
-| gia-03-systems | 03 | Property Systems | 1600×2000, вертикальное |
-| gia-03-admin | 03 | Estate Administration | 1600×2000, вертикальное |
-| gia-03-preferences | 03 | Personal Preferences | 1600×2000, вертикальное |
+| gia-01 | 01 Hero | Вечерний дом, тёплые окна (высокое фото справа, 29vw) | 1600×2000, вертикальное; есть 2244×2804 |
+| gia-03-staff | 03 Estate Experience | Household Staff | 1600×2000, вертикальное; есть 1122×1402 |
+| gia-03-maintenance | 03 | Maintenance | 1600×2000, вертикальное; есть 1122×1402 |
+| gia-03-contractors | 03 | Contractors | 1600×2000, вертикальное; есть 1122×1402 |
+| gia-03-systems | 03 | Property Systems | 1600×2000, вертикальное; есть 1122×1402 |
+| gia-03-admin | 03 | Estate Administration | 1600×2000, вертикальное; есть 1122×1402 |
+| gia-03-preferences | 03 | Personal Preferences | 1600×2000, вертикальное; есть 1122×1402 |
+| gia-02-pause | пауза между 02 и 03 | Видео без текста + постер | видео 1920×1080, 8 с, MP4, до 6 МБ; есть (4,8 МБ) |
 
 ## Остальное
 
 - Видео не обязательно. По желанию для Home 01: 1920×1080, 8–12 секунд, MP4, без звука.
-- Без фото: Owners 03–05, Members 05, Collection 03, Gia 02 и 04, Consultation. Чертёж дома и схему долей нарисую сама.
+- Без фото: Owners 03–05, Members 05, Collection 03, Gia 04, Consultation. Чертёж дома и схему долей нарисую сама.
 - Пока ваших фото нет, ставлю временные из reference/prototype-package.
 - Логотип: позже, лучше в векторе (SVG, AI или PDF).
