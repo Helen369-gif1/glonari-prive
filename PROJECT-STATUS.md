@@ -2,6 +2,7 @@
 Last updated: 2026-12-05
 
 ## 2026-12-09
+- Consultation построена (docs/consultation.html, css/consultation.css, js/consultation.js) по prototype/consultation/index.html: 01 тёмный кадр с фото consultation-01, 02 форма-макет (радио-варианты крупным шрифтом, поля одной линией), поддержка ?interest=. Копия заглушки в masters/retired/consultation.before-consultation-page.html. SITE-STRUCTURE обновлён. Ждёт проверки.
 - Gia & Estate Management построена (docs/gia.html, css/gia.css, js/gia.js) по prototype/gia/index.html: 01 тёмный с высоким фото, 02 строка ввода с печатью фраз, пауза-видео, 03 sticky-фото с номерами и 6 услугами, 04 приглашение. Фото gia-01 и gia-03-* из assets-src, видео gia-02-pause. SITE-STRUCTURE и MATERIALS обновлены. Копия заглушки в masters/retired/gia.before-gia-page.html. Ждёт проверки.
 
 ## 2026-12-08

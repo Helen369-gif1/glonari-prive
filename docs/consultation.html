@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#0B1016">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/consultation.css">
 </head>
 <body>
 <!-- partial:header -->
@@ -31,8 +32,30 @@
 <!-- /partial:header -->
 <div class="progress" aria-hidden="true"><i></i></div>
 <main id="main">
-  <section class="page-open container">
-    <h1>Your next chapter begins with a conversation.</h1>
+  <section class="hero" id="s1" aria-labelledby="h-hero">
+    <div class="bg" id="hbg"><picture><source type="image/webp" srcset="assets/img/consultation-01-800.webp 800w, assets/img/consultation-01-1600.webp 1600w, assets/img/consultation-01-2560.webp 2560w" sizes="100vw"><img src="assets/img/consultation-01-1600.jpg" srcset="assets/img/consultation-01-800.jpg 800w, assets/img/consultation-01-1600.jpg 1600w, assets/img/consultation-01-2560.jpg 2560w" sizes="100vw" width="2560" height="1441" alt="A stone and timber house at nightfall, its windows glowing beside a still lake" fetchpriority="high"></picture></div>
+    <div class="tx">
+      <h1 class="cn" id="h-hero"><span class="ln l1">Your next chapter</span><span class="ln pf l2">begins with a conversation.</span></h1>
+      <div class="r" id="hr"><p>Explore your property, your residence and your financial objectives in a confidential discussion.</p></div>
+    </div>
+  </section>
+
+  <section class="form" id="s2" aria-label="Consultation request">
+    <form class="grid" id="cform" action="#">
+      <fieldset class="opts"><legend>I am interested in:</legend>
+        <label class="opt"><input type="radio" name="interest" value="reposition" checked><span class="n">01</span><span class="t">Repositioning a property</span></label>
+        <label class="opt"><input type="radio" name="interest" value="residence"><span class="n">02</span><span class="t">Experiencing a residence</span></label>
+        <label class="opt"><input type="radio" name="interest" value="general"><span class="n">03</span><span class="t">General program information</span></label>
+      </fieldset>
+      <div class="fields">
+        <label class="fld"><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
+        <label class="fld"><span>Email Address</span><input type="email" name="email" autocomplete="email" required></label>
+        <label class="fld"><span>Preferred Location or Property Details (Optional)</span><input type="text" name="location"></label>
+        <label class="fld"><span>Message (Optional)</span><textarea name="message"></textarea></label>
+        <label class="agree"><input type="checkbox" name="consent" required><span>I agree to be contacted regarding my inquiry and acknowledge the Privacy Policy.</span></label>
+        <button class="btn" type="submit">Request a Private Consultation</button>
+      </div>
+    </form>
   </section>
 </main>
 <!-- partial:footer -->
@@ -66,5 +89,8 @@
 </aside>
 <!-- /partial:footer -->
 <script src="js/main.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="js/consultation.js" defer></script>
 </body>
 </html>
