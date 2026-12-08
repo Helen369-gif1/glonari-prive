@@ -43,7 +43,7 @@ h1,h2,h3{font-weight:400}
 /* 01 Hero — headline crosses from the cream field onto the photo and changes colour at the edge */
 .hero{position:relative;min-height:100svh;background:var(--bg);overflow:hidden}
 .hero .ph{position:absolute;top:0;right:0;bottom:0;width:58%;background:#cdbfa8;overflow:hidden}
-.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:35% 50%}
+.hero .ph .m{width:100%;height:100%;object-fit:cover;object-position:50% 90%;display:block}
 .hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0B101644 0%,#0B101633 40%,#0B101666 100%)}
 .hero .k{position:absolute;left:var(--pad);top:calc(var(--hh) + clamp(28px,5vh,56px));z-index:3}
 .ttl{position:absolute;left:0;right:0;top:calc(var(--hh) + clamp(120px,22vh,230px));padding-left:var(--pad);z-index:2;pointer-events:none}
@@ -142,9 +142,9 @@ h1,h2,h3{font-weight:400}
 <a class="tag" id="tag" href="#">Request a Private Consultation</a>
 
 <main>
-<section class="hero" id="s1" aria-labelledby="h-hero" data-theme="light" data-note="01 Hero|Заголовок огромный и переходит с кремового поля на фото: там, где он пересекает край фото, он меняет цвет с чёрного на белый. Фото открывается справа.">
+<section class="hero" id="s1" aria-labelledby="h-hero" data-theme="light" data-note="01 Hero|Заголовок огромный и переходит с кремового поля на фото: там, где он пересекает край фото, он меняет цвет с чёрного на белый. Вместо фото видео (8 секунд, без звука, по кругу), оно открывается справа.">
   <p class="k">For Prospective Residents</p>
-  <div class="ph" id="hph"><img src="img/coll-urban-1600.jpg" alt="" fetchpriority="high"></div>
+  <div class="ph" id="hph"><video class="m" autoplay muted loop playsinline preload="auto" poster="img/members-01-poster.jpg" aria-hidden="true"><source src="img/members-01.mp4" type="video/mp4"></video></div>
   <div class="ttl ink"><h1 class="cn" id="h-hero" data-split><span class="ln">Own Your Wealth.</span><span class="ln pf l2">Experience Your Home.</span></h1></div>
   <div class="ttl wh" aria-hidden="true"><h1 class="cn" id="h-hero2" data-split><span class="ln">Own Your Wealth.</span><span class="ln pf l2">Experience Your Home.</span></h1></div>
   <div class="lede"><p class="sub pf" id="hs">An exceptional place to live. An intelligent way to invest.</p><a class="btn" href="#" id="hb">Explore the Member Experience</a></div>
@@ -215,18 +215,19 @@ function noteWatch(){const secs=$$('[data-note]');let cur=null;const upd=()=>{co
 noteWatch();
 /* corner tag hides over the dark invitation and footer */
 {const tag=$('#tag');const upd=()=>{const dark=[$('#s5'),$('.foot')].some(e=>{const r=e.getBoundingClientRect();return r.top<innerHeight-40&&r.bottom>0});tag.classList.toggle('off',dark)};addEventListener('scroll',upd,{passive:true});upd()}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){const v=$('#hph .m');v.removeAttribute('autoplay');v.pause()}
 if(!window.gsap||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 gsap.registerPlugin(ScrollTrigger);
 function split(h){h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());return $$('.ln',h).map(ln=>{const t=ln.textContent;ln.textContent='';ln.setAttribute('aria-hidden','true');t.split(' ').forEach((wd,i,a)=>{const w=document.createElement('span');w.className='w';[...wd].forEach(ch=>{const c=document.createElement('span');c.className='c';c.textContent=ch;w.appendChild(c)});ln.appendChild(w);if(i<a.length-1)ln.appendChild(document.createTextNode(' '))});return $$('.c',ln)})}
 const lines={};$$('[data-split]').forEach(h=>{lines[h.id]=split(h);gsap.set(lines[h.id].flat(),{yPercent:115})});
 const rise=(id,trig,start='top 82%')=>lines[id].forEach((cs,i)=>gsap.to(cs,{yPercent:0,duration:.9,ease:'power3.out',stagger:.03,delay:i*.12,scrollTrigger:{trigger:trig,start,toggleActions:'play none none reverse'}}));
 /* 01 hero: both copies of the headline (ink and white) play in sync */
-{gsap.set('#hph',{clipPath:'inset(0 0 0 100%)'});gsap.set('#hph img',{scale:1.2});gsap.set(['#hs','#hb'],{autoAlpha:0,y:24});
+{gsap.set('#hph',{clipPath:'inset(0 0 0 100%)'});gsap.set('#hph .m',{scale:1.2});gsap.set(['#hs','#hb'],{autoAlpha:0,y:24});
  const tl=gsap.timeline({defaults:{ease:'power3.out'}});
- tl.to('#hph',{clipPath:'inset(0 0 0 0%)',duration:1.4,ease:'power2.inOut'},0).to('#hph img',{scale:1,duration:2,ease:'power2.out'},0);
+ tl.to('#hph',{clipPath:'inset(0 0 0 0%)',duration:1.4,ease:'power2.inOut'},0).to('#hph .m',{scale:1,duration:2,ease:'power2.out'},0);
  ['h-hero','h-hero2'].forEach(id=>lines[id].forEach((c,i)=>tl.to(c,{yPercent:0,duration:.9,stagger:.035},.35+i*.16)));
  tl.to(['#hs','#hb'],{autoAlpha:1,y:0,duration:.8,stagger:.12},'-=.5');
- gsap.to('#hph img',{yPercent:6,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}})}
+ gsap.to('#hph .m',{yPercent:6,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}})}
 /* 02 beyond */
 rise('h-beyond','#h-beyond');
 gsap.fromTo('.beyond .big img',{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:'.big',start:'top bottom',end:'bottom top',scrub:true}});

@@ -1,6 +1,9 @@
 # Glonari Privé — Project Status
 Last updated: 2026-12-05
 
+## 2026-12-08
+- Members построена (docs/members.html, css/members.css, js/members.js): 5 экранов, лента, видео в hero, закреплённая сцена 04, угловая карточка. Фото: 3 ваших + временные. Копия старой страницы в masters/retired/members.before-members-page.html. SITE-STRUCTURE и MATERIALS обновлены. Ждёт проверки.
+
 ## 2026-12-07
 - Owners построена (docs/owners.html, css/owners.css, js/owners.js): 5 экранов, пауза-фото с облаками, пин на 03. Фото owners-01…05 из assets-src, WebP+JPG. Копия старой страницы в masters/retired/owners.before-owners-page.html. Ждёт проверки.
 - Home 06–08 и подвал построены (06 закреплённая сцена с дымкой и окном, 07 в одной тёмной полосе с 06, 08 заходит на 07 прямым краем; подвал переделан в partials и синхронизирован на все 6 страниц). Все 8 экранов Home готовы, общий проход на 1440/1024/768/375 сделан (отступы, консоль, горизонтальная прокрутка, reduced motion, вес). Копии в masters/retired/*before-0608*. Ждёт проверки.
