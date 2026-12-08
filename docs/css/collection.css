@@ -1,0 +1,117 @@
+/* The Private Estates Collection. Every finished layout lives here; collection.js only plays towards it. */
+.pf{font-family:var(--accent);font-style:italic;font-weight:400;line-height:1.1;text-transform:none}
+.cn{font-family:var(--display);font-weight:400;line-height:1.04}
+.ln{display:block;white-space:nowrap}
+.chw{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:top;padding:0 .14em .18em 0;margin:0 -.14em -.18em 0}
+.pf .chw{padding:0 .22em .32em 0;margin:0 -.22em -.32em 0}
+.chc{display:inline-block;will-change:transform}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px)}
+.grid>*{min-width:0}
+
+/* 01 Hero — light; arch-topped photo on the left, four-line headline on the right */
+.hero{position:relative;min-height:100svh;background:var(--bg);overflow:hidden;padding:calc(var(--header-h) + clamp(24px,4vh,48px)) var(--page-pad) clamp(32px,5vh,56px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px);align-items:end}
+.arch{grid-column:1/6;grid-row:1;align-self:stretch;position:relative;min-height:calc(100svh - var(--header-h) - clamp(56px,9vh,104px))}
+.arch .in{position:absolute;inset:0;border-radius:999px 999px 0 0;overflow:hidden;background:#cdbfa8}
+.arch .in picture,.arch .in img{display:block;width:100%;height:100%;object-fit:cover}
+.arch::before{content:"";position:absolute;inset:-14px -14px 0 -14px;border:1px solid var(--rose);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
+.hero .tx{grid-column:6/13;grid-row:1;padding-left:clamp(0px,2vw,32px);align-self:end}
+.hero h1{font-size:clamp(38px,6.1vw,104px)}
+.hero h1 .ln+.ln{margin-top:.02em}
+.hero h1 .l3{padding-left:3.2vw}
+.hero h1 .l4{padding-left:6.4vw}
+.hero h1 .pf{font-size:.96em}
+.hero .sub{margin-top:clamp(28px,3vw,44px);font-size:clamp(20px,1.9vw,28px);color:var(--ink-2);max-width:22em}
+.hero .btn{margin-top:clamp(24px,2.6vw,36px)}
+@media(max-width:900px){
+  .hero{display:block;min-height:0;padding-top:calc(var(--header-h) + 36px)}
+  .arch{min-height:0;aspect-ratio:3/4;margin:0 14px 40px}
+  .hero h1 .ln{white-space:normal}
+  .hero h1 .l3,.hero h1 .l4{padding-left:0}
+  .hero h1{font-size:clamp(38px,11vw,72px)}
+}
+
+/* 02 The Collection — dark; pinned, the page travels sideways */
+.coll{background:var(--obsidian);color:var(--champagne);position:relative}
+.pin{position:relative;height:calc(100svh - var(--header-h));overflow:hidden}
+.track{display:flex;height:100%;width:max-content;will-change:transform}
+.pn{flex:none;width:100vw;height:100%;position:relative}
+.pn .ph{position:absolute;overflow:hidden;background:var(--midnight)}
+.pn .ph picture,.pn .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.pn .tt{position:absolute;z-index:3}
+.pn h3{font:400 clamp(32px,5.2vw,92px)/.98 var(--display);letter-spacing:.02em;text-shadow:0 2px 28px #0B1016aa}
+.pn h3 .cap{display:block}
+.pn .st{margin-top:.5em;font:italic 400 clamp(20px,2.1vw,34px)/1.15 var(--accent);color:var(--rose-soft)}
+.pn .ds{position:absolute;z-index:3;font-size:clamp(16px,1.35vw,20px);line-height:1.6;color:var(--platinum);max-width:19em}
+.pn .no{position:absolute;z-index:2;font:400 clamp(120px,22vw,340px)/.8 var(--display);color:#ffffff12;letter-spacing:-.02em;pointer-events:none}
+.p0{display:flex;align-items:center;padding:0 var(--page-pad)}
+.p0 h2{font-size:clamp(40px,7.2vw,124px);max-width:11em}
+.p0 h2 .ln+.ln{padding-left:6vw;color:var(--rose-soft)}
+.p0 .ar{position:absolute;right:var(--page-pad);bottom:clamp(40px,8vh,88px);display:flex;align-items:center;gap:16px;font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--platinum)}
+.p0 .ar::after{content:"";width:96px;height:1px;background:var(--rose)}
+/* 1 coastal: wide photo left, title crossing its lower edge, small detail on the right */
+.p1 .m{left:var(--page-pad);top:9vh;width:56vw;height:64vh}
+.p1 .tt{left:calc(var(--page-pad) + 20vw);bottom:6vh}
+.p1 .d{left:72vw;top:52vh;width:13vw;aspect-ratio:3/4;z-index:2}
+.p1 .ds{left:68vw;top:14vh}
+.p1 .no{right:3vw;top:1vh}
+/* 2 urban: tall arch, title to the right, detail bottom-left */
+.p2 .m{left:20vw;top:8vh;width:26vw;height:78vh;border-radius:999px 999px 0 0}
+.p2 .tt{left:52vw;top:11vh}
+.p2 .ds{left:52vw;top:52vh}
+.p2 .d{left:7vw;top:54vh;width:11vw;aspect-ratio:3/4;z-index:2}
+.p2 .no{left:var(--page-pad);top:2vh}
+/* 3 retreat: photo bleeds off the right edge, title crosses its left edge */
+.p3 .m{left:34vw;top:10vh;width:66vw;height:70vh}
+.p3 .tt{left:var(--page-pad);top:11vh}
+.p3 .ds{left:var(--page-pad);top:50vh}
+.p3 .d{left:calc(var(--page-pad) + 3vw);bottom:7vh;width:11vw;aspect-ratio:3/4;z-index:2}
+.p3 .no{right:var(--page-pad);bottom:-4vh}
+.hud{position:absolute;left:var(--page-pad);right:var(--page-pad);bottom:0;z-index:6;display:flex;align-items:center;gap:20px;padding-bottom:14px;pointer-events:none}
+.hud .cnt{font:400 14px/1 var(--display);letter-spacing:.2em;color:var(--champagne);min-width:5.2em;opacity:0;transition:opacity .3s}
+.hud .bar{flex:1;height:1px;background:#ffffff33;position:relative}
+.hud .bar i{position:absolute;inset:0;background:var(--rose);transform:scaleX(0);transform-origin:0 50%}
+.coll .disc{padding:clamp(28px,3vw,44px) var(--page-pad) clamp(48px,6vw,88px);font-size:16px;font-style:italic;color:#aab2bc;max-width:56em}
+/* no pin: narrow, short, or reduced motion — three residences in a column */
+@media(max-width:900px),(max-height:639px),(prefers-reduced-motion:reduce){
+  .pin{height:auto;overflow:visible}
+  .track{display:block;width:auto}
+  .hud{display:none}
+  .pn{width:auto;height:auto;padding:var(--section-y) var(--page-pad) 0}
+  .pn .ph,.pn .tt,.pn .ds,.pn .no{position:static}
+  .pn .no,.pn .d,.p0 .ar{display:none}
+  .pn .m{width:100%;aspect-ratio:3/2;border-radius:0}
+  .p2 .m{border-radius:999px 999px 0 0;aspect-ratio:3/4;width:80%;margin:0 auto}
+  .pn h3{margin-top:28px;font-size:clamp(34px,10vw,64px)}
+  .pn .st{display:block;margin-top:10px}
+  .pn .ds{margin-top:18px;max-width:none}
+  .p0{display:block}
+  .p0 h2 .ln{white-space:normal}
+  .p0 h2 .ln+.ln{padding-left:0}
+  .coll .disc{padding-top:48px}
+}
+
+/* 03 A Residence of Your Choosing — light poster, no photo */
+.pick{padding:var(--section-y) var(--page-pad) 0;overflow-x:clip}
+.pick h2{grid-column:1/13}
+.pick .l1{font-size:clamp(24px,4.2vw,72px);letter-spacing:.02em}
+.pick .l2{font-size:clamp(30px,5.6vw,96px);padding-left:7vw;line-height:1.1}
+.pick .l3{font-size:clamp(64px,19vw,330px);line-height:.95;color:var(--rose);padding-left:1vw}
+.pick .l3 .chw{padding-right:.1em}
+.pick .l4{font-size:clamp(24px,4.2vw,72px);letter-spacing:.02em;text-align:right;margin-top:-.15em}
+.pick .rule{grid-column:1/13;height:1px;background:var(--ink);transform-origin:left;margin-top:clamp(36px,4vw,64px)}
+.pick .p{grid-column:1/6;margin-top:clamp(24px,2.6vw,40px);font-size:clamp(18px,1.55vw,22px);color:var(--ink-2)}
+.pick .cta{grid-column:9/13;align-self:end;justify-self:end}
+@media(max-width:900px){.pick .p,.pick .cta{grid-column:1/13}.pick .cta{justify-self:start;margin-top:28px}.pick .l2{padding-left:0}.pick .l4{text-align:left}}
+
+/* 04 Private Invitation — full photo, the arch opens to the full frame */
+.inv{position:relative;margin-top:var(--section-y);min-height:100svh;overflow:hidden;color:#fff;display:flex;align-items:flex-end;background:var(--obsidian)}
+.inv .bg{position:absolute;inset:0}
+.inv .bg picture,.inv .bg img{display:block;width:100%;height:100%;object-fit:cover}
+.inv::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0B101600 25%,#0B1016ee 100%),linear-gradient(90deg,#0B1016aa 0%,#0B101600 60%)}
+.inv .tx{position:relative;z-index:2;width:100%;padding:0 var(--page-pad) clamp(48px,8vh,96px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px);align-items:end}
+.inv h2{grid-column:1/9;font-size:clamp(36px,6.4vw,108px)}
+.inv h2 .ln+.ln{padding-left:5vw}
+.inv .r{grid-column:9/13;padding-bottom:.6em}
+.inv .r p{font-size:clamp(17px,1.4vw,20px);color:#ffffffd9}
+.inv .r .btn{margin-top:28px}
+@media(max-width:900px){.inv{min-height:92svh}.inv h2,.inv .r{grid-column:1/13}.inv h2 .ln{white-space:normal}.inv h2 .ln+.ln{padding-left:0}.inv .r{margin-top:28px}}
