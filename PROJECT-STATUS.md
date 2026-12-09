@@ -2,6 +2,7 @@
 Last updated: 2026-12-05
 
 ## 2026-12-09
+- Home обновлена по новому прототипу: hero (подзаголовок, две колонки «фраза + кнопка» → owners/members), новый 01b «How it works» (заходит на hero на 14vh, дымка на hero), 02 без перекрытия (верх 0.6 --section-y), новый 02b «Plain answers» перед «Quiet Constraint». Тексты перенесены в Glonari_Prive_Website_Copy_Final_EN.md, SITE-STRUCTURE и OPEN-QUESTIONS обновлены. Копии в masters/retired/*before-howitworks*. Ждёт проверки.
 - Consultation построена (docs/consultation.html, css/consultation.css, js/consultation.js) по prototype/consultation/index.html: 01 тёмный кадр с фото consultation-01, 02 форма-макет (радио-варианты крупным шрифтом, поля одной линией), поддержка ?interest=. Копия заглушки в masters/retired/consultation.before-consultation-page.html. SITE-STRUCTURE обновлён. Ждёт проверки.
 - Gia & Estate Management построена (docs/gia.html, css/gia.css, js/gia.js) по prototype/gia/index.html: 01 тёмный с высоким фото, 02 строка ввода с печатью фраз, пауза-видео, 03 sticky-фото с номерами и 6 услугами, 04 приглашение. Фото gia-01 и gia-03-* из assets-src, видео gia-02-pause. SITE-STRUCTURE и MATERIALS обновлены. Копия заглушки в masters/retired/gia.before-gia-page.html. Ждёт проверки.
 

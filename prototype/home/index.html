@@ -29,11 +29,33 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 .hero .mist{position:absolute;inset:0;background:linear-gradient(to top,#E9B995,#EED3B8 60%,#E4C3A6);opacity:0}
 .hero .inner{position:absolute;left:var(--pad);right:var(--pad);bottom:22vh}
 .hero h1{font-size:clamp(52px,8.6vw,136px);margin-top:26px}.hero .sub{font-size:20px;max-width:30em;margin-top:30px;color:var(--plat)}
-.hero .acts{display:flex;gap:14px;margin-top:38px}.hero .btn.out{color:var(--cham);border-color:#F3EFE699}
+.hero .acts{display:flex;gap:clamp(28px,5vw,80px);margin-top:38px;align-items:flex-end}.hero .opt p{font-size:16px;line-height:1.5;color:var(--plat);max-width:17em;margin-bottom:16px}.hero .sub{font-size:clamp(20px,1.8vw,26px)!important;max-width:24em!important}@media(max-width:700px){.hero .acts{flex-direction:column;align-items:flex-start;gap:22px}}.hero .btn.out{color:var(--cham);border-color:#F3EFE699}
 .flow{position:relative;z-index:2}
 .panel{background:var(--bg);margin-top:-14vh;padding-top:calc(14vh + var(--y))}
+/* 01b steps */
+.steps{padding-top:calc(14vh + var(--y)*.55);padding-bottom:calc(var(--y)*.55)}
+.st3{list-style:none;margin-top:clamp(28px,3.6vw,56px)}
+.st3 li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(20px,2.2vw,32px) 0 clamp(24px,3vw,44px)}
+.st3 li:nth-child(2){margin-left:6vw}.st3 li:nth-child(3){margin-left:12vw}.st3 .ln{white-space:normal}.st3 p{min-width:0}
+.st3 .ru{position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink);transform-origin:left}
+.st3 .no{font-size:clamp(64px,8vw,132px);line-height:.8;color:var(--rose)}
+.st3 p{font-size:clamp(24px,3vw,50px);line-height:1.08}.st3 p .pf{color:var(--rose);margin-top:.12em}
+.st3 .ph{overflow:hidden;aspect-ratio:4/3;background:#d8cdbb;width:clamp(150px,22vw,330px)}
+.st3 li:nth-child(2) .ph{width:clamp(130px,17vw,260px)}.st3 li:nth-child(3) .ph{width:clamp(140px,19vw,290px)}
+.st3 .ph img{width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.st3 li:nth-child(n){margin-left:0}.st3 .ln{white-space:normal}.st3 li{grid-template-columns:1fr}.st3 .no{margin-bottom:12px}.st3 .ph{width:100%!important;margin-top:20px}}
+/* 02b plain answers */
+.plain{background:var(--bg);padding-top:calc(var(--y)*.8)}
+.pl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px);margin-top:clamp(28px,3.6vw,56px);align-items:start}
+.pf-ph{grid-column:1/5;position:sticky;top:104px;aspect-ratio:4/5;overflow:hidden;background:#d8cdbb}.pf-ph img{width:100%;height:100%;object-fit:cover}
+.qas{grid-column:6/13;border-bottom:1px solid var(--ink)}
+.qa{border-top:1px solid var(--ink);padding:clamp(22px,2.6vw,36px) 0}
+.qa h3{font-size:clamp(24px,2.6vw,42px);line-height:1.1}
+.qa p{margin-top:12px;font-size:clamp(17px,1.4vw,20px);color:var(--ink2);max-width:30em}
+.plain .all{margin-top:clamp(24px,2.6vw,40px);margin-left:calc(5/12*100% + 2vw)}
+@media(max-width:900px){.pf-ph{grid-column:1/13;position:relative;top:0;aspect-ratio:4/3;margin-bottom:28px}.qas{grid-column:1/13}.plain .all{margin-left:0}}
 /* 02 */
-.two h2{font-size:clamp(46px,8vw,128px);margin-top:48px}.two .l2{padding-left:11vw}.two .l3{padding-left:3vw}
+.two{padding-top:calc(var(--y)*.6)}.two h2{font-size:clamp(46px,8vw,128px);margin-top:48px}.two .l2{padding-left:11vw}.two .l3{padding-left:3vw}
 .two .sub{font-size:clamp(26px,2.6vw,38px);max-width:14em;margin:56px 0 0 auto;width:34vw;color:var(--ink2)}
 .cards{position:relative;height:100vh;background:var(--bg);overflow:hidden;margin-top:var(--y)}
 .card{position:absolute;inset:0;visibility:hidden}
@@ -110,12 +132,21 @@ footer .disc{margin-top:40px;font-size:16px;color:var(--plat);max-width:60em}
   <img src="img/home-01-1344.jpg" alt=""><div class="shade"></div><div class="mist"></div>
   <div class="inner"><div class="k" style="color:var(--rose-soft)">The Private Estates Collection</div>
     <h1 class="cn" id="h1"><span class="ln" data-drift="-70">Exceptional Living.</span><span class="ln pf" data-drift="90" style="padding-left:7vw">Intelligent Wealth.</span></h1>
-    <p class="sub">A different relationship with exceptional real estate, your lifestyle and your wealth.</p>
-    <div class="acts"><a class="btn fill">Reposition Your Wealth</a><a class="btn out">Experience Your Home</a></div></div>
+    <p class="sub">Live in an exceptional home without tying your wealth to it.</p>
+    <div class="acts"><div class="opt"><p>Own a property? Exchange it for company shares (GPA).</p><a class="btn fill">I Own a Property</a></div><div class="opt"><p>Looking for a residence? Live in one under a separate agreement.</p><a class="btn out">I Want to Live in One</a></div></div></div>
 </section>
 
 <div class="flow">
-<section class="panel arch two pad" id="s2" data-theme="light" data-note="02 Two Opportunities|Заголовок лесенкой: строки въезжают и после остановки продолжают медленно смещаться (Lenval). Ниже закреплённая сцена: фото раскрывается из щели, затем сменяется второй композицией (ERA).">
+<section class="panel steps pad" id="s1b" data-theme="light" data-note="01b How it works|Три шага лесенкой: линии прорисовываются, фразы появляются по буквам. Новый экран по замечанию критика.">
+  <div class="k">How it works</div>
+  <ol class="st3">
+    <li><i class="ru"></i><span class="no cn">01</span><p class="cn"><span class="ln">You contribute</span><span class="ln">your property.</span></p><div class="ph"><img src="img/home-02-owner-1122.jpg" alt=""></div></li>
+    <li><i class="ru"></i><span class="no cn">02</span><p class="cn"><span class="ln">You receive</span><span class="ln">GPA shares.</span></p><div class="ph"><img src="img/home-03-1122.jpg" alt=""></div></li>
+    <li><i class="ru"></i><span class="no cn">03</span><p class="cn"><span class="ln">You choose where to live,</span><span class="ln pf">under a separate Home agreement.</span></p><div class="ph"><img src="img/home-02-member-1448.jpg" alt=""></div></li>
+  </ol>
+</section>
+
+<section class="two pad" id="s2" data-theme="light" data-note="02 Two Opportunities|Заголовок лесенкой: строки въезжают и после остановки продолжают медленно смещаться (Lenval). Ниже закреплённая сцена: фото раскрывается из щели, затем сменяется второй композицией (ERA).">
   <div class="k">Two Opportunities</div>
   <h2 class="cn" id="h2a"><span class="ln" data-drift="-50">One program.</span><span class="ln pf l2" data-drift="40">Two distinct</span><span class="ln l3" data-drift="-30">opportunities.</span></h2>
   <p class="sub pf" data-par="-40">The freedom to think differently about real estate.</p>
@@ -134,6 +165,17 @@ footer .disc{margin-top:40px;font-size:16px;color:var(--plat);max-width:60em}
     <div class="ph"><img src="img/home-02-member-1448.jpg" alt=""></div>
     <div class="tx"><p>Enjoy an exceptional residence through a separate Home agreement while investing your capital differently.</p><a class="btn" style="margin-top:26px">The Member Experience</a></div>
   </div>
+</section>
+
+<section class="plain pad" id="s2b" data-theme="light" data-note="02b Plain answers|Четыре ответа крупно, без карточек: вопрос слева, ответ справа, тонкие линии. Тексты из базы знаний.">
+  <div class="k">Plain answers</div>
+  <div class="pl"><div class="pf-ph"><img src="img/coll-urban-1600.jpg" alt=""></div><div class="qas">
+    <div class="qa"><h3 class="cn">One person or two?</h3><p>Two relationships. You can take part in one or both, where approved. One does not automatically grant the rights of the other.</p></div>
+    <div class="qa"><h3 class="cn">Is GPA the same as owning the home?</h3><p>No. GPA is corporate equity, not title to the home.</p></div>
+    <div class="qa"><h3 class="cn">What does living cost?</h3><p>Example: on a $20M residence the reference Home fee is 10% a year, about $166,667 a month. The actual fee is set in your Home agreement.</p></div>
+    <div class="qa"><h3 class="cn">When can money from shares be received?</h3><p>After a 12-month holding period, eligible shares may be sold in part to eligible buyers. A buyer and a price are not assured.</p></div>
+  </div></div>
+  <a class="btn all" href="#">All questions</a>
 </section>
 
 <section class="quiet pad" id="s3" data-theme="light" data-note="03 The Quiet Constraint|Две строки уезжают в разные стороны, линия прорисовывается до точки («один адрес»), слова вопроса проявляются по одному, финальные строки смещаются навстречу друг другу.">
@@ -199,8 +241,8 @@ footer .disc{margin-top:40px;font-size:16px;color:var(--plat);max-width:60em}
  <p class="disc"><b>General Website Disclosure.</b> Participation is subject to property qualification, investor eligibility, applicable law and definitive agreements. GPA represents corporate equity and involves investment risk. Property imagery may be illustrative. Residential availability, investment performance and liquidity are not guaranteed.</p><p class="disc" style="margin-top:16px">© 2026 Glonari Properties. All rights reserved.</p></footer>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -219,6 +261,12 @@ gsap.timeline({scrollTrigger:{trigger:'.flow',start:'top 62%',end:'top 15%',scru
 
 const inv=$('#s8');gsap.fromTo('#s8 img',{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:inv,start:'top bottom',end:'bottom top',scrub:true}});
 gsap.from('#s8 .in',{y:90,ease:'none',scrollTrigger:{trigger:inv,start:'top bottom',end:'top 20%',scrub:true}});
+/* 01b steps */
+{$$('.st3 li').forEach(li=>{const ru=$('.ru',li);gsap.fromTo(ru,{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:li,start:'top 88%',end:'top 55%',scrub:true}});$$('.cn .ln',li).forEach((l,i)=>revealChars(l,li,{start:'top 80%',to:{delay:i*.12}}));gsap.from($('.no',li),{opacity:0,y:30,duration:.9,ease:'power3.out',scrollTrigger:{trigger:li,start:'top 80%',toggleActions:'play none none reverse'}})})}
+/* 02b plain answers */
+$$('.st3 .ph').forEach(p=>{gsap.set(p,{clipPath:'inset(100% 0 0 0)'});gsap.to(p,{clipPath:'inset(0% 0 0 0)',duration:1.1,ease:'power2.inOut',scrollTrigger:{trigger:p,start:'top 88%',toggleActions:'play none none reverse'}});gsap.fromTo($('img',p),{scale:1.2},{scale:1,ease:'none',scrollTrigger:{trigger:p,start:'top bottom',end:'bottom top',scrub:true}})});
+{const p=$('.pf-ph');gsap.set(p,{clipPath:'inset(100% 0 0 0)'});gsap.to(p,{clipPath:'inset(0% 0 0 0)',duration:1.1,ease:'power2.inOut',scrollTrigger:{trigger:p,start:'top 85%',toggleActions:'play none none reverse'}})}
+$$('.qa').forEach(q=>gsap.from(q.children,{opacity:0,y:28,duration:.9,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:q,start:'top 88%',toggleActions:'play none none reverse'}}));
 /* 02 cards pinned */
 {const A=$('.cA'),B=$('.cB'),cnt=$('#cnt');const ca=chars($('.cA .tt .ln',A)),cb=chars($('.cB .tt .ln',B));const ca2=chars($$('.cA .tt .ln',A)[1]),cb2=chars($$('.cB .tt .ln',B)[1]);
  gsap.set([ca,ca2,cb,cb2],{yPercent:115});gsap.set('.cA .ph',{clipPath:'inset(0 50% 0 50%)'});gsap.set('.cB .ph',{clipPath:'inset(50% 0 50% 0)'});gsap.set([A,B],{visibility:'visible'});gsap.set([A.querySelectorAll('.ey,.tx'),B.querySelectorAll('.ey,.tx')],{autoAlpha:0,y:24});gsap.set('.cA .ph img',{scale:1.25});gsap.set('.cB .ph img',{scale:1.25});gsap.set(B,{autoAlpha:0});

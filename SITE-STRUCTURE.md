@@ -1,6 +1,6 @@
 # Glonari Privé — Site Structure
 
-6 страниц, 27 экранов (Home — 8). Тексты: `Glonari_Prive_Website_Copy_Final_EN.md`. Прототип Home: «Glonari Privé — Home, scroll prototype» (8 экранов, утверждён 2026-12-06); остальные страницы — «прототип структуры». Построены: Home, Owners, Members, Collection.
+6 страниц, 29 экранов (Home — 10). Тексты: `Glonari_Prive_Website_Copy_Final_EN.md`. Прототип Home: «Glonari Privé — Home, scroll prototype» (8 экранов, утверждён 2026-12-06); остальные страницы — «прототип структуры». Построены: Home, Owners, Members, Collection.
 
 ## Меню и общие элементы
 - Меню: Home · Property Owners · Members · The Collection · Gia & Estate Management
@@ -18,8 +18,9 @@
 | Consultation | Как связаться? | отправка формы |
 
 ## Ссылки кнопок
-- Reposition Your Wealth, The Owner Opportunity, Discover the Owner Opportunity → owners.html
-- Experience Your Home, The Member Experience, Explore the Member Experience → members.html
+- I Own a Property, Reposition Your Wealth, The Owner Opportunity, Discover the Owner Opportunity → owners.html
+- I Want to Live in One, Experience Your Home, The Member Experience, Explore the Member Experience → members.html
+- All questions → faq.html (страницы нет, ссылка-заглушка)
 - Explore the Collection → collection.html
 - Meet Gia & Explore Estate Management, Explore Estate Management → gia.html
 - Request a Property Evaluation, Introduce a Residence, Request a Private Consultation → consultation.html (интерес выбран заранее)
@@ -28,12 +29,14 @@
 - Privacy Policy, Terms of Use, Investment Disclosures → пока без страниц
 
 ## 1. Home — `docs/index.html`
-Экранов: 8 + подвал. Тёмных зон: 2 (экран 04; непрерывный блок 06 → 07 → 08 и подвал). Закреплённых сцен: 3 (02, 04, 06). Эталон: `prototype/home/index.html` и `prototype/Glonari_Prive_Home_prototype.pdf`.
+Экранов: 10 (01, 01b, 02, 02b, 03–08) + подвал. Тёмных зон: 2 (экран 04; непрерывный блок 06 → 07 → 08 и подвал). Закреплённых сцен: 3 (02, 04, 06). Эталон: `prototype/home/index.html` (обновлён 2026-12-09: добавлены 01b и 02b, изменён 01) и `prototype/Glonari_Prive_Home_prototype.pdf`.
 
 | № | Экран | Фон | Композиция | Референс | Движение |
 |---|---|---|---|---|---|
-| 01 | Hero | photo | Видео-луп на весь экран (кадр как запасной). Метка «The Private Estates Collection», заголовок в две строки (Cinzel и Playfair italic со сдвигом), подзаголовок, две кнопки внизу слева. | ERA: крупная фраза поверх фото | Строки заголовка расходятся в стороны, фото светлеет до тёплой дымки, поверх поднимается светлая панель с прямым краем (в прототипе). В сайте экран 01 утверждён и не меняется; стык с экраном 02 решается на стороне 02 |
-| 02 | Two Opportunities | light | Заголовок лесенкой в три строки, подзаголовок справа. Ниже закреплённая сцена из двух композиций: владелец (фото, заголовок поверх, текст справа) и участник (заголовок сверху, широкое фото, узкий текст). Счётчик 01 / 02. | Lenval: лесенка; ERA: раскрытие фото | Строки въезжают и после остановки медленно смещаются. Фото раскрывается из щели, заголовок по буквам, композиции сменяются по прокрутке |
+| 01 | Hero | photo | Видео-луп на весь экран (кадр как запасной). Метка «The Private Estates Collection», заголовок в две строки (Cinzel и Playfair italic со сдвигом), подзаголовок «Live in an exceptional home without tying your wealth to it.», под ним две колонки: фраза и кнопка («I Own a Property» → owners.html, «I Want to Live in One» → members.html). На ≤700px колонки столбцом. Низ экрана 22vh свободен: на 14vh его перекрывает 01b. | ERA: крупная фраза поверх фото | Заголовок по строкам из маски. По прокрутке hero светлеет до тёплой дымки и текст уходит вверх, пока поверх встаёт светлая панель 01b (reduced motion: без дымки). ≥901px и ≥760px по высоте hero закреплён под панелью, иначе просто прокручивается |
+| 01b | How it works | light | Первый экран `.flow`, прямым краем заходит на hero на 14vh. Метка, три шага лесенкой (сдвиги 0 / 6vw / 12vw): номер Cinzel розовым, фраза Cinzel (третья строка Playfair italic розовым), фото 4:3 справа разной ширины. Над каждым шагом линия 1px. ≤900px: шаги столбцом без сдвигов, фото на всю ширину. Фото home-01b-contribute / -shares / -live (alt пустой). | Lenval: сдвиги; ERA: линия-маршрут | Линия шага рисуется по прокрутке (scrub), номер поднимается, фразы по буквам, фото открывается снизу. Reduced motion: всё готово |
+| 02 | Two Opportunities | light | Заголовок лесенкой в три строки, подзаголовок справа. Ниже закреплённая сцена из двух композиций: владелец (фото, заголовок поверх, текст справа) и участник (заголовок сверху, широкое фото, узкий текст). Счётчик 01 / 02. Верхний отступ 0.6 `--section-y` (с нижним 0.4 у 01b даёт один `--section-y`); hero не перекрывает. | Lenval: лесенка; ERA: раскрытие фото | Строки въезжают и после остановки медленно смещаются. Фото раскрывается из щели, заголовок по буквам, композиции сменяются по прокрутке |
+| 02b | Plain answers | light | После закреплённой сцены (отступ `clamp(120px,16vw,240px)`). Метка, слева sticky-видео 4:5 (колонки 1–4, home-02b-answers, без звука, постер-фото как запасной, alt пустой) с розовой линией «Г» вдоль правого края и под ним, справа четыре вопроса с ответами между линиями 1px (колонки 6–12), кнопка «All questions» → faq.html (страницы пока нет). ≤900px: фото 4:3 сверху, ответы столбцом. | Lenval: две колонки и тонкие линии | Видео открывается снизу и играет только в зоне видимости; линия рисуется вниз и вбок; вопрос и ответ каждого блока проявляются по очереди. Reduced motion и saveData: только постер, всё готово |
 | 03 | The Quiet Constraint | light | Заголовок двумя строками с разным сдвигом, тонкая линия, на конце точка («один адрес»). Абзац слева ниже, вопрос справа крупно. Внизу огромные «Keep the life.» и «Reposition the wealth.» по разным краям. | Lenval: смещённые строки и воздух | Линия прорисовывается, слова вопроса проявляются по одному, финальные строки разъезжаются в стороны |
 | 04 | Where you live. Where you invest. | dark | Закреплённая сцена: две створки, светлая и тёмная, расходятся и открывают фото на весь экран с фразой по центру. Дальше светлый разворот: крупная фраза слева, абзац и кнопка справа ниже. | Lenval и ERA: раскрытие | Створки расходятся, слова фразы поднимаются по одному |
 | 05 | One Life. Many Homes. | light | Огромный заголовок лесенкой, под ним Playfair-строка. Три вертикальных фото на разной высоте (третье выходит к краю), подписи. Тонкая прямая линия-маршрут. Итог по центру: «Life evolves.» / «Your home can evolve with it.» и кнопка. | Lenval: фото на разной высоте; ERA: линия-маршрут | Фото движутся с разной скоростью, линия прорисовывается, строки по буквам |

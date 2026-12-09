@@ -14,11 +14,23 @@ Exceptional Living. Intelligent Wealth.
 
 ### Exceptional Living. Intelligent Wealth.
 
-A different relationship with exceptional real estate, your lifestyle and your wealth.
+Live in an exceptional home without tying your wealth to it.
 
-**CTA:** Reposition Your Wealth
+Own a property? Exchange it for company shares (GPA).
 
-**CTA:** Experience Your Home
+**CTA:** I Own a Property
+
+Looking for a residence? Live in one under a separate agreement.
+
+**CTA:** I Want to Live in One
+
+## Screen 01b — How it works
+
+**How it works**
+
+1. You contribute your property.
+2. You receive GPA shares.
+3. You choose where to live, under a separate Home agreement.
 
 ## Screen 02 — Two Opportunities
 
@@ -37,6 +49,28 @@ Explore a qualifying property contribution in exchange for GPA equity, and a dif
 Enjoy an exceptional residence through a separate Home agreement while investing your capital differently.
 
 **CTA:** The Member Experience
+
+## Screen 02b — Plain answers
+
+**Plain answers**
+
+**One person or two?**
+
+Two relationships. You can take part in one or both, where approved. One does not automatically grant the rights of the other.
+
+**Is GPA the same as owning the home?**
+
+No. GPA is corporate equity, not title to the home.
+
+**What does living cost?**
+
+Example: on a $20M residence the reference Home fee is 10% a year, about $166,667 a month. The actual fee is set in your Home agreement.
+
+**When can money from shares be received?**
+
+After a 12-month holding period, eligible shares may be sold in part to eligible buyers. A buyer and a price are not assured.
+
+**CTA:** All questions
 
 ## Screen 03 — The Quiet Constraint
 

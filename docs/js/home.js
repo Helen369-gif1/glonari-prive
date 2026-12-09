@@ -1,7 +1,7 @@
 // Home 02–08. Every finished layout lives in CSS; GSAP only plays towards it (never from a hidden base).
 // No GSAP, reduced motion, narrow or short screens: the finished screens, no pin, no letter splitting.
 const NO_MOTION = '(prefers-reduced-motion: no-preference)';
-const HEADS = '.two h2, .quiet h2, .many h2, .evolve h3, .gia h2, .more';
+const HEADS = '.st3 h3, .two h2, .quiet h2, .many h2, .evolve h3, .gia h2, .more';
 const heads = [...document.querySelectorAll(HEADS)];
 if (window.gsap && window.ScrollTrigger && heads.length) {
   gsap.registerPlugin(ScrollTrigger);
@@ -54,6 +54,41 @@ if (window.gsap && window.ScrollTrigger && heads.length) {
       gsap.fromTo(el, { x: -d * 0.6 }, { x: d, ease: 'none', scrollTrigger: { trigger: el.closest('h2'), start: 'top bottom', end: 'bottom top', scrub: true } });
     });
     return () => gsap.set('[data-drift]', { clearProps: 'all' });
+  });
+
+  // 01: the hero melts into a warm haze while the light panel of 01b slides over it
+  mm.add(NO_MOTION, () => {
+    gsap.timeline({ scrollTrigger: { trigger: '.flow', start: 'top 62%', end: 'top 15%', scrub: true } })
+      .fromTo('.hero-mist', { opacity: 0 }, { opacity: 0.7, ease: 'none' }, 0)
+      .fromTo('.hero-in', { opacity: 1, y: 0 }, { opacity: 0, y: -40, ease: 'none' }, 0);
+    return () => gsap.set('.hero-mist, .hero-in', { clearProps: 'all' });
+  });
+
+  // 01b: each step's line draws with the scroll, the number rises, the photo opens from the bottom edge
+  mm.add(NO_MOTION, () => {
+    document.querySelectorAll('.st3 li').forEach(li => {
+      gsap.fromTo(li.querySelector('.ru'), { '--rp': 0 }, { '--rp': 1, ease: 'none', scrollTrigger: { trigger: li, start: 'top 88%', end: 'top 55%', scrub: true } });
+      gsap.fromTo(li.querySelector('.no'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: li, start: 'top 80%', toggleActions: 'play none none reverse' } });
+      const ph = li.querySelector('.ph'), img = ph.querySelector('img');
+      gsap.fromTo(ph, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power2.inOut', scrollTrigger: { trigger: ph, start: 'top 88%', toggleActions: 'play none none reverse' } });
+      gsap.fromTo(img, { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: ph, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+    return () => gsap.set('.st3 .ru, .st3 .no, .st3 .ph, .st3 .ph img', { clearProps: 'all' });
+  });
+
+  // 02b: every time the screen comes into view (from below or from above) the photo opens from the bottom edge, the rose line is drawn down and sideways,
+  // and every answer shows its question and then its text, one after the other; once the screen is fully out of view it is reset for the next visit
+  mm.add(NO_MOTION, () => {
+    const ph = document.querySelector('.pl-ph'), rule = document.querySelector('.pl-rule');
+    const again = (trigger, start) => ({ trigger, start, end: 'bottom top', toggleActions: 'restart reset restart reset' });
+    gsap.timeline({ scrollTrigger: again('.pl', 'top 80%') })
+      .fromTo(ph, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power2.inOut' })
+      .fromTo(rule, { '--rv': 0, '--rh': 0 }, { '--rv': 1, duration: 1.4, ease: 'power2.inOut' }, 0.5)
+      .fromTo(rule, { '--rh': 0 }, { '--rh': 1, duration: 0.8, ease: 'power2.out' }, '>-0.1');
+    document.querySelectorAll('.qa').forEach(q => {
+      gsap.fromTo(q.children, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out', scrollTrigger: again(q, 'top 88%') });
+    });
+    return () => gsap.set('.pl-ph, .pl-rule, .qa, .qa > *', { clearProps: 'all' });
   });
 
   // 02: pinned stage, two compositions, counter 01 / 02
@@ -222,6 +257,24 @@ if (window.gsap && window.ScrollTrigger && heads.length) {
   });
 
   // pinned scenes change the page height: measure again once everything is loaded
-  addEventListener('load', () => ScrollTrigger.refresh());
-  document.fonts?.ready.then(() => ScrollTrigger.refresh());
+  // triggers are made in code order, not page order: sort them by position so the pinned scenes above push the later ones down correctly
+  const settle = () => { ScrollTrigger.sort(); ScrollTrigger.refresh(); };
+  addEventListener('load', settle);
+  document.fonts?.ready.then(settle);
+}
+
+// 02b video: loaded and played only while on screen; the poster photo under it stays if the video is off, fails or motion is reduced
+{
+  const v = document.querySelector('.pl-ph video');
+  const calm = matchMedia('(prefers-reduced-motion: no-preference)');
+  if (v && !(navigator.connection && navigator.connection.saveData)) {
+    v.addEventListener('playing', () => v.classList.add('is-playing'));
+    v.addEventListener('error', () => v.classList.remove('is-playing'));
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting && calm.matches) {
+        if (!v.getAttribute('src')) v.src = v.dataset.src;
+        v.play().catch(() => {});
+      } else v.pause();
+    }), { rootMargin: '200px' }).observe(v.parentElement);
+  }
 }
