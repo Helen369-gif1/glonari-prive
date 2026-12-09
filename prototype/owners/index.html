@@ -49,13 +49,14 @@ h1,h2,h3{font-weight:400}
 /* 02 Cost of Waiting — dark */
 .cost{background:var(--obs);color:var(--cham);padding:var(--y) var(--pad)}
 .cost{overflow-x:clip}
+.cost h2,.cost .p1,.cost .say{padding-left:clamp(28px,4vw,72px)}
 .cost .ph{grid-column:1/5;grid-row:2/5;align-self:start;aspect-ratio:3/4;overflow:hidden;background:#142332;margin-top:clamp(48px,5vw,80px)}.cost .ph img{width:100%;height:116%;object-fit:cover}
 .cost h2{grid-column:5/13;grid-row:1;font-size:clamp(30px,4.6vw,76px)}.cost h2 .ln{white-space:normal}
 .cost .p1{grid-column:5/12;grid-row:2;margin-top:clamp(48px,5vw,80px);font-size:clamp(20px,1.9vw,27px);line-height:1.5;text-indent:3.2em}
 .cost .say{grid-column:5/13;grid-row:3;margin-top:clamp(72px,8vw,128px);font-size:clamp(26px,3.5vw,56px)}
 .cost .say .ln{white-space:normal}.cost .say .ln+.ln{color:var(--rose-soft);margin-top:.18em;padding-left:1.4em}
 .cost .p3{grid-column:7/13;grid-row:4;margin-top:clamp(56px,6vw,96px);padding-top:28px;border-top:1px solid #ffffff24;font-size:18px;color:var(--plat)}
-@media(max-width:900px){.cost .ph{grid-column:1/9;grid-row:auto;margin:48px 0 0}.cost h2,.cost .p1,.cost .say,.cost .p3{grid-column:1/13;grid-row:auto}.cost .say .ln+.ln{padding-left:0}.cost .p1{text-indent:0}}
+@media(max-width:900px){.cost h2,.cost .p1,.cost .say{padding-left:0}.cost .ph{grid-column:1/9;grid-row:auto;margin:48px 0 0}.cost h2,.cost .p1,.cost .say,.cost .p3{grid-column:1/13;grid-row:auto}.cost .say .ln+.ln{padding-left:0}.cost .p1{text-indent:0}}
 
 /* 03 Different Form of Ownership — light, pinned stage */
 .form{background:var(--bg);overflow-x:clip}
@@ -115,6 +116,51 @@ h1,h2,h3{font-weight:400}
 .foot-links{display:flex;gap:10px 28px;flex-wrap:wrap}.foot-links a{text-decoration:none}.foot-docs{display:flex;gap:10px 28px;flex-wrap:wrap}
 .foot-legal{margin-top:40px;max-width:60em}.foot-legal h2{font:600 16px Mont;color:var(--cham)}.foot-legal p{margin-top:8px;font-size:16px}.foot-legal small{display:block;margin-top:16px;font-size:16px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* 03a suit */
+.suit{overflow-x:clip;background:var(--obs);color:var(--cham);padding:var(--y) var(--pad)}
+.suit .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px);align-items:center}
+.suit .ph{grid-column:1/7;aspect-ratio:4/5;overflow:hidden;background:#142332}.suit .ph img{width:100%;height:100%;object-fit:cover}
+.suit .tx{grid-column:7/13;padding-left:clamp(28px,4.5vw,88px)}
+.k2{font:500 12px/1 Mont;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-soft);margin-bottom:clamp(16px,2vw,28px)}
+.suit h2{font-size:clamp(34px,4.1vw,68px)}.suit h2 .ln+.ln{padding-left:6vw}.suit h2 .pf{color:var(--cham)}
+.suit .lead{margin-top:clamp(20px,2.4vw,36px);font-size:clamp(16px,1.3vw,19px);color:var(--plat);max-width:30em}
+.suit .cri{margin-top:clamp(24px,3vw,44px);font:500 12px/1 Mont;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-soft)}
+.crit{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(16px,2vw,28px);margin-top:14px}
+.crit li{border-top:1px solid #F3EFE62e;padding:14px 0 clamp(14px,1.6vw,22px);font:600 clamp(16px,1.4vw,20px)/1.2 Mont}.crit li b{display:block;font:400 13px/1 Mont;letter-spacing:.1em;color:var(--rose-soft);margin-bottom:10px}
+.suit .fn{margin-top:6px;font-size:clamp(14px,1.1vw,16px);color:var(--plat)}
+.suit .debt{margin-top:clamp(18px,2vw,28px);font-size:clamp(18px,1.6vw,24px);line-height:1.35;color:var(--rose-soft)}
+@media(max-width:900px){.suit .ph{grid-column:1/13;aspect-ratio:4/3}.suit .tx{grid-column:1/13;margin-top:32px;padding-left:0}.suit h2 .ln+.ln{padding-left:0}}
+/* 03b val */
+.val{background:var(--bg);padding:calc(var(--y)*.9) var(--pad) calc(var(--y)*.6)}
+.val .grid{display:block}
+.val h2{font-size:clamp(36px,6.4vw,104px)}.val h2 .ln+.ln{padding-left:10vw}.val h2 .pf{color:var(--ink)}
+.val .ex{margin-top:clamp(28px,3.4vw,48px);font:500 12px/1 Mont;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);display:flex;align-items:center;gap:18px}.val .ex:before{content:"";width:72px;height:1px;background:var(--rose)}
+.eq{display:flex;align-items:flex-start;justify-content:space-between;margin-top:clamp(20px,2.4vw,36px);border-top:1px solid var(--ink);padding-top:clamp(20px,2.6vw,40px)}
+.eq .t b{display:block;font:400 clamp(44px,6.4vw,112px)/1 Cinzel;white-space:nowrap}.eq .t small{display:block;margin-top:12px;font:500 12px/1.3 Mont;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.eq .t:last-child b{color:var(--rose)}
+.eq .op{font:italic 400 clamp(30px,4vw,68px)/1 Playfair;color:var(--rose);padding-top:.35em}
+.band{position:relative;margin-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,72px)}
+.bph{overflow:hidden;aspect-ratio:21/9;background:#d8cdbb}.bph img{width:100%;height:100%;object-fit:cover}
+.band .bcard{position:absolute;left:clamp(0px,3vw,48px);bottom:0;width:min(34em,64%);background:var(--surface);border:1px solid var(--line);padding:clamp(20px,2.4vw,36px);font-size:clamp(16px,1.3vw,19px);color:var(--ink2)}
+@media(max-width:900px){.eq{display:grid;grid-template-columns:1fr;gap:22px}.eq .op{display:none}.eq .t b{font-size:clamp(40px,12vw,64px)}.bph{aspect-ratio:4/3}.band .bcard{position:relative;width:100%;margin-top:-28px;left:0}.band{padding-bottom:0}}
+/* 03c aft */
+.aft{background:var(--bg);padding:calc(var(--y)*.6) var(--pad) var(--y)}
+.aft .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px);align-items:start}
+.aft .l{grid-column:1/9;padding-right:clamp(24px,3.5vw,56px)}.aft .ph{grid-column:9/13;aspect-ratio:4/5;overflow:hidden;background:#d8cdbb;margin-top:clamp(20px,6vw,96px)}.aft .ph img{width:100%;height:100%;object-fit:cover}
+.aft h2{font-size:clamp(36px,6.4vw,104px)}.aft h2 .ln+.ln{padding-left:10vw}.aft h2 .pf{color:var(--ink)}
+.aft .lead{margin-top:clamp(20px,2.4vw,36px);max-width:27em;font-size:clamp(17px,1.4vw,20px);color:var(--ink2)}
+.ring{margin-top:clamp(32px,4vw,56px);background:var(--surface);border:1px solid var(--line);padding:clamp(20px,2.4vw,36px)}
+.ring .rk{font:500 12px/1 Mont;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+.rb{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(24px,5vw,72px);margin-top:clamp(20px,2.4vw,32px)}
+.rg{position:relative;width:clamp(180px,20vw,280px);aspect-ratio:1}.rg svg{width:100%;height:100%;display:block}
+.rg circle{fill:none}.rg .o{stroke:var(--line);stroke-width:3}.rg .i{stroke:var(--line);stroke-width:1}.rg .arc{stroke:var(--rose);stroke-width:7;stroke-dasharray:10 90;stroke-dashoffset:0}
+.rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.rc b{font-size:clamp(40px,4.6vw,68px);line-height:1}.rc small{margin-top:8px;font-size:14px;color:var(--ink2)}
+.rr .rs{font:500 12px/1 Mont;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+.rr .big{display:block;margin-top:10px;font-size:clamp(48px,5.6vw,88px);line-height:1;color:var(--rose)}.rr .big2{display:block;font-size:clamp(40px,4.6vw,72px);line-height:1}
+.rr .sm{margin-top:8px;font-size:15px;color:var(--ink2)}.rr hr{border:0;border-top:1px solid var(--line);margin:clamp(18px,2vw,28px) 0}
+.ring .fn{margin-top:clamp(20px,2.4vw,32px);font:italic 400 clamp(15px,1.2vw,18px)/1.4 Playfair;color:var(--ink2)}
+@media(max-width:900px){.aft .l{padding-right:0}.aft .l,.aft .ph{grid-column:1/13}.aft .ph{aspect-ratio:4/3;margin-top:36px}.aft h2 .ln+.ln{padding-left:0}.rb{grid-template-columns:1fr;justify-items:start}}
 </style></head>
 <body>
 <header class="nav"><div class="nav-in"><a class="brand" href="#"><b>GLONARI</b><span>PRIVÉ</span></a>
@@ -151,6 +197,53 @@ h1,h2,h3{font-weight:400}
     <div class="slices" id="slices" role="img" aria-label=""><i class="sl" style="--i:0"></i><i class="sl" style="--i:1"></i><i class="sl" style="--i:2"></i><i class="sl" style="--i:3"></i><i class="sl" style="--i:4"></i><i class="sl" style="--i:5"></i><i class="sl sold" style="--i:6"></i><i class="sl sold" style="--i:7"></i></div>
     <div class="txs"><p id="t1">Glonari Properties may acquire a qualifying property at an agreed valuation in exchange for GPA, its non-voting Class A shares. You would participate in its portfolio and operating enterprise, rather than retain direct title to the property.</p>
     <p id="t2">Unlike a whole-property sale, divisible equity may allow eligible shareholders to sell part of their holdings while retaining the remainder, subject to transfer restrictions and available buyers. Liquidity and sale prices are not guaranteed.</p></div>
+  </div>
+</section>
+
+<section class="suit" id="s3a" aria-labelledby="h-suit" data-theme="dark" data-note="03a Which properties suit|Тёмный экран: фото слева открывается снизу, справа заголовок, текст и шесть критериев сеткой 2×3 с тонкими линиями. Фото временное.">
+  <div class="grid">
+    <div class="ph" id="sph"><img src="img/coll-retreat-1600.jpg" alt=""></div>
+    <div class="tx">
+      <p class="k2">Property selection</p>
+      <h2 class="cn" id="h-suit" data-split><span class="ln">Which properties</span><span class="ln pf">suit.</span></h2>
+      <p class="lead">Glonari Properties looks for exceptional properties with substantial unencumbered equity, especially homes that may take a long time to sell.</p>
+      <p class="cri">We review</p>
+      <ol class="crit"><li><b>01</b>Location</li><li><b>02</b>Condition</li><li><b>03</b>Title</li><li><b>04</b>Independent valuation</li><li><b>05</b>Operating costs</li><li><b>06</b>Appeal to residents</li></ol>
+      <p class="fn">There is no universal minimum value and no guarantee of acceptance.</p>
+      <p class="debt pf">Debt-free properties are preferred; a property with a mortgage is not automatically eligible.</p>
+    </div>
+  </div>
+</section>
+
+<section class="val" id="s3b" aria-labelledby="h-val" data-theme="light" data-note="03b How your contribution is valued|Огромное уравнение: цифры по очереди, число 200,000 набегает по прокрутке. Ниже широкое фото с текстовой плашкой на углу. Фото временное.">
+  <div class="grid">
+    <h2 class="cn" id="h-val" data-split><span class="ln">How your contribution</span><span class="ln pf">is valued.</span></h2>
+    <p class="ex">Example</p>
+    <div class="eq" id="eq" role="img" aria-label="$20M divided by $100 equals 200,000 shares">
+      <div class="t"><b class="cn">$20M</b><small>Agreed value</small></div><i class="op pf">÷</i>
+      <div class="t"><b class="cn">$100</b><small>Approved issue price</small></div><i class="op pf">=</i>
+      <div class="t"><b class="cn" id="cnum">200,000</b><small>GPA shares</small></div>
+    </div>
+    <div class="band"><div class="bph" id="bph"><img src="img/coll-coastal-1600.jpg" alt=""></div>
+      <div class="bcard"><p>The agreed value comes from evaluation, supported valuation, diligence and negotiation, not simply the listing price. Your GPA shares are the agreed value divided by the approved issue price. Example: a $20M debt-free property at $100 per share is 200,000 shares.</p></div></div>
+  </div>
+</section>
+
+<section class="aft" id="s3c" aria-labelledby="h-aft" data-theme="light" data-note="03c After you receive GPA|Заголовок и текст слева, под ними карточка-пример: кольцо с 10% прорисовывается по прокрутке, цифры $3M и 180,000 справа. Справа фото. Фото временное.">
+  <div class="grid">
+    <div class="l">
+      <h2 class="cn" id="h-aft" data-split><span class="ln">After you</span><span class="ln pf">receive GPA.</span></h2>
+      <p class="lead">The standard holding period is 12 months. Afterwards, shares may be sold in part to eligible buyers, if a buyer exists and transfer is permitted.</p>
+      <div class="ring" id="ring">
+        <p class="rk">Illustrative example</p>
+        <div class="rb">
+          <div class="rg"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" class="o"/><circle cx="100" cy="100" r="82" class="i"/><circle cx="100" cy="100" r="96" class="arc" id="arc" pathLength="100" transform="rotate(-90 100 100)"/></svg><div class="rc"><b class="cn">90%</b><small>Shares retained</small></div></div>
+          <div class="rr"><p class="rs">10% sold</p><b class="cn big">$3M</b><p class="sm">20,000 shares sold, before costs</p><hr><b class="cn big2">180,000</b><p class="sm">Remaining shares</p></div>
+        </div>
+        <p class="fn">Example at an assumed $150 per share. Buyers and prices are not assured.</p>
+      </div>
+    </div>
+    <div class="ph" id="aph"><img src="img/home-05-city-900.jpg" alt=""></div>
   </div>
 </section>
 
@@ -222,6 +315,22 @@ gsap.matchMedia().add('(max-width:900px),(max-height:639px)',()=>{gsap.set('.sl.
 /* vista */
 gsap.fromTo('#vista img',{yPercent:-5,scale:1.12},{yPercent:5,scale:1,ease:'none',scrollTrigger:{trigger:'#vista',start:'top bottom',end:'bottom top',scrub:true}});
 gsap.fromTo('#vista',{clipPath:'inset(10% 7% 10% 7%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:{trigger:'#vista',start:'top 90%',end:'top 15%',scrub:true}});
+
+/* 03a suit */
+rise('h-suit','#h-suit','top 85%');
+{const p=$('#sph');gsap.set(p,{clipPath:'inset(100% 0 0 0)'});gsap.to(p,{clipPath:'inset(0% 0 0 0)',duration:1.2,ease:'power2.inOut',scrollTrigger:{trigger:p,start:'top 85%',toggleActions:'play none none reverse'}});gsap.fromTo('#sph img',{scale:1.18},{scale:1,ease:'none',scrollTrigger:{trigger:p,start:'top bottom',end:'bottom top',scrub:true}})}
+$$('.crit li').forEach((li,i)=>gsap.from(li,{opacity:0,y:18,duration:.7,delay:(i%2)*.08,ease:'power3.out',scrollTrigger:{trigger:li,start:'top 92%',toggleActions:'play none none reverse'}}));
+/* 03b val */
+rise('h-val','#h-val','top 85%');
+{const t=$$('#eq .t,#eq .op');gsap.from(t,{opacity:0,y:36,duration:.9,stagger:.18,ease:'power3.out',scrollTrigger:{trigger:'#eq',start:'top 85%',toggleActions:'play none none reverse'}});
+ const n={v:0},el=$('#cnum');ScrollTrigger.create({trigger:'#eq',start:'top 80%',once:true,onEnter:()=>gsap.to(n,{v:200000,duration:2,ease:'power2.out',onUpdate:()=>{el.textContent=Math.round(n.v).toLocaleString('en-US')}})});
+ const p=$('#bph');gsap.set(p,{clipPath:'inset(0 100% 0 0)'});gsap.to(p,{clipPath:'inset(0 0% 0 0)',duration:1.3,ease:'power2.inOut',scrollTrigger:{trigger:p,start:'top 85%',toggleActions:'play none none reverse'}});gsap.fromTo('#bph img',{scale:1.15},{scale:1,ease:'none',scrollTrigger:{trigger:p,start:'top bottom',end:'bottom top',scrub:true}});
+ gsap.from('.band .bcard',{opacity:0,y:30,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.band .bcard',start:'top 92%',toggleActions:'play none none reverse'}})}
+/* 03c aft */
+rise('h-aft','#h-aft','top 85%');
+{gsap.fromTo('#arc',{strokeDasharray:'0 100'},{strokeDasharray:'10 90',duration:1.6,ease:'power2.out',scrollTrigger:{trigger:'#ring',start:'top 75%',toggleActions:'play none none reverse'}});
+ gsap.from('#ring .rr > *',{opacity:0,y:20,duration:.8,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'#ring',start:'top 75%',toggleActions:'play none none reverse'}});
+ const p=$('#aph');gsap.set(p,{clipPath:'inset(100% 0 0 0)'});gsap.to(p,{clipPath:'inset(0% 0 0 0)',duration:1.2,ease:'power2.inOut',scrollTrigger:{trigger:p,start:'top 88%',toggleActions:'play none none reverse'}})}
 /* 04 intel */
 rise('h-intel','#h-intel');
 $$('.intel .row').forEach(r=>{gsap.fromTo($('.rl',r),{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:r,start:'top 88%',end:'top 55%',scrub:true}});gsap.fromTo([$('dt',r),$('dd',r)],{opacity:.28,y:18},{opacity:1,y:0,ease:'none',stagger:.1,scrollTrigger:{trigger:r,start:'top 85%',end:'top 50%',scrub:true}})});
