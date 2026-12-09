@@ -143,9 +143,13 @@ h2.eyebrow{font-family:var(--sans);font-weight:500;font-size:12px;line-height:1.
 .pl-rule b:last-child{right:-18px;bottom:-26px;height:1.5px;width:clamp(48px,6vw,96px);transform-origin:left;transform:scaleX(var(--rh,1))}
 .pl-ph picture,.pl-ph img{display:block;width:100%;height:100%}
 .pl-ph img{object-fit:cover}
-.qas{grid-column:6/13;border-bottom:1px solid var(--ink)}
-.qa{padding:clamp(22px,2.6vw,36px) 0;border-top:1px solid var(--ink)}
-.qa h3{font-family:var(--display);font-weight:500;font-size:clamp(24px,2.6vw,42px);line-height:1.1}
+.qas{grid-column:6/13;position:relative;border-bottom:1px solid var(--line);counter-reset:qa}
+/* one short rose line opens the list */
+.qas::before{content:"";position:absolute;left:0;top:-1px;width:clamp(48px,6vw,96px);height:1.5px;background:var(--rose)}
+.qa{counter-increment:qa;display:grid;grid-template-columns:clamp(64px,6.4vw,96px) minmax(0,1fr);padding:clamp(22px,2.6vw,36px) 0;border-top:1px solid var(--line)}
+/* decorative number, large enough for the rose accent (large-text contrast) */
+.qa::before{content:counter(qa,decimal-leading-zero);grid-row:1/3;font:italic 400 clamp(32px,3vw,44px)/1 var(--accent);color:var(--rose)}
+.qa h3{font-family:var(--display);font-weight:500;font-size:clamp(22px,2.3vw,36px);line-height:1.12}
 .qa p{margin-top:12px;max-width:30em;font-size:clamp(17px,1.4vw,20px);color:var(--ink-2)}
 .plain .all{margin-top:clamp(24px,2.6vw,40px);margin-left:calc(5 / 12 * 100% + 2vw);color:var(--ink)}
 .plain .btn.outline:hover{background:var(--ink);border-color:var(--ink);color:var(--champagne)}
@@ -154,6 +158,8 @@ h2.eyebrow{font-family:var(--sans);font-weight:500;font-size:12px;line-height:1.
   .pl-ph{aspect-ratio:4/3}
   .pl-rule{display:none}
   .qas{grid-column:1/13}
+  .qa{grid-template-columns:minmax(0,1fr)}
+  .qa::before{grid-row:auto;margin-bottom:14px}
   .plain .all{margin-left:0}
 }
 
