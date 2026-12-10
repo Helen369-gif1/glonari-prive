@@ -1,0 +1,116 @@
+/* Questions. Every finished layout lives here; faq.js only plays towards it. */
+.pf{font-family:var(--accent);font-style:italic;font-weight:400;line-height:1.1;text-transform:none}
+.cn{font-family:var(--display);font-weight:400;line-height:1.04}
+.ln{display:block;white-space:nowrap}
+.chw{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:top;padding:0 .14em .18em 0;margin:0 -.14em -.18em 0}
+.pf .chw{padding:0 .22em .32em 0;margin:0 -.22em -.32em 0}
+.chc{display:inline-block;will-change:transform}
+.k{display:flex;align-items:center;gap:18px;font:500 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.k::before{content:"";width:72px;height:1px;background:var(--rose);flex:none}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px)}
+.grid>*{min-width:0}
+
+/* 01 Hero — light; stepped headline, a tall photo on the right, a search line set as large italic type */
+.fq-hero{background:var(--bg);padding:calc(var(--header-h) + clamp(48px,8vh,96px)) var(--page-pad) var(--section-y);overflow-x:clip}
+.fq-hero .k{grid-column:1/9;grid-row:1}
+.fq-hero h1{grid-column:1/10;grid-row:2;position:relative;z-index:2;margin-top:clamp(24px,4vh,44px);font-size:inherit}
+.fq-hero h1 .l1{font-size:clamp(42px,8.4vw,150px)}
+.fq-hero h1 .l2{font-size:clamp(36px,7vw,124px);color:var(--rose);padding-left:9vw;margin-top:-.02em}
+.fq-ph{grid-column:10/13;grid-row:1/4;align-self:start;aspect-ratio:3/4.2;overflow:hidden;background:#d8cdbb}
+.fq-ph img{width:100%;height:100%;object-fit:cover}
+.fq-search{grid-column:1/9;grid-row:3;margin-top:clamp(48px,6vw,96px)}
+.fq-sl{display:block;font:500 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.fq-sf{position:relative;margin-top:14px;border-bottom:1px solid var(--ink)}
+.fq-sf::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--rose);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease)}
+.fq-sf:focus-within::after{transform:scaleX(1)}
+.fq-search input{width:100%;padding:.12em 1.4em .18em 0;border:0;background:none;outline:none;font:italic 400 clamp(21px,3.6vw,60px)/1.25 var(--accent);color:var(--ink);-webkit-appearance:none;appearance:none}
+.fq-search input::placeholder{color:#5C514580}
+.fq-search input::-webkit-search-cancel-button{display:none}
+.fq-clr{position:absolute;right:0;top:50%;width:36px;height:36px;margin-top:-18px;border:0;background:none;cursor:pointer}
+.fq-clr::before,.fq-clr::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:1px;background:var(--ink);transform:rotate(45deg)}
+.fq-clr::after{transform:rotate(-45deg)}
+.fq-cnt{margin-top:14px;font:500 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+@media(max-width:900px){
+  .fq-hero{padding-top:calc(var(--header-h) + 36px)}
+  .fq-hero h1,.fq-search,.fq-hero .k{grid-column:1/13}
+  .fq-hero h1 .ln{white-space:normal}
+  .fq-hero h1 .l2{padding-left:0}
+  .fq-ph{grid-column:1/13;grid-row:auto;width:60%;margin:40px 0 0 auto;order:4}
+  .fq-search{grid-row:auto}
+}
+
+/* shared accordion — the answer grows open; plus turns into minus */
+.fq-q{display:flex;align-items:baseline;gap:clamp(16px,2vw,28px);width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.fq-qt{flex:1}
+.fq-pm{position:relative;flex:none;width:20px;height:20px;align-self:center}
+.fq-pm::before,.fq-pm::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform .45s var(--ease)}
+.fq-pm::after{transform:rotate(90deg)}
+.fq-q[aria-expanded="true"] .fq-pm::after{transform:rotate(0)}
+.fq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.fq-a>div{overflow:hidden}
+[data-q].open .fq-a{grid-template-rows:1fr}
+.fq-a p{max-width:40em;padding-top:16px;font-size:clamp(16px,1.25vw,18px);line-height:1.65}
+mark{background:none;color:var(--rose);box-shadow:inset 0 -1px 0 var(--rose)}
+@media(prefers-reduced-motion:reduce){.fq-a,.fq-pm::before,.fq-pm::after,.fq-sf::after{transition:none}}
+
+/* 02 Most asked — dark; eight questions in two staggered columns, large rose numerals */
+.fq-top{background:var(--obsidian);color:var(--champagne);padding:var(--section-y) var(--page-pad)}
+.fq-top h2{grid-column:1/13}
+.fq-top h2 .l1{font-size:clamp(40px,7.4vw,132px)}
+.fq-top h2 .l2{font-size:clamp(38px,7vw,124px);color:var(--rose-soft);padding-left:16vw;margin-top:-.04em}
+.fq-tl{grid-column:1/13;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,6vw,112px);margin-top:clamp(48px,6vw,96px)}
+.fq-ti{border-top:1px solid #ffffff33;padding:clamp(22px,2.4vw,34px) 0 clamp(26px,2.8vw,40px)}
+.fq-ti:nth-child(even){transform:translateY(clamp(40px,5vw,80px))}
+.fq-ti:nth-last-child(-n+2){border-bottom:1px solid #ffffff33}
+.fq-ti .fq-q{font:italic 400 clamp(22px,2.2vw,34px)/1.2 var(--accent);color:var(--champagne)}
+.fq-ti .fq-n{flex:none;width:1.9em;font-size:clamp(20px,1.7vw,26px);font-style:normal;color:var(--rose-soft)}
+.fq-ti .fq-pm{color:var(--rose-soft)}
+.fq-ti .fq-a p{padding-left:calc(clamp(20px,1.7vw,26px)*1.9 + clamp(16px,2vw,28px));color:var(--platinum)}
+@media(max-width:900px){
+  .fq-top h2 .ln{white-space:normal}
+  .fq-top h2 .l2{padding-left:0}
+  .fq-tl{grid-template-columns:1fr}
+  .fq-ti:nth-child(even){transform:none}
+  .fq-ti:nth-last-child(2){border-bottom:0}
+  .fq-ti .fq-a p{padding-left:0}
+}
+
+/* 03 All questions — sticky topic index on the left, topics on the right */
+.fq-main{background:var(--surface);padding:calc(var(--section-y) + clamp(40px,5vw,80px)) var(--page-pad) var(--section-y)}
+.fq-main .grid{align-items:start}
+.fq-idx{grid-column:1/4;position:sticky;top:calc(var(--header-h) + 40px)}
+.fq-il{font:500 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);padding-bottom:16px;border-bottom:1px solid var(--ink)}
+.fq-idx ol{list-style:none}
+.fq-idx a{position:relative;display:grid;grid-template-columns:2.2em 1fr auto;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);font:400 clamp(15px,1.2vw,18px)/1.3 var(--display);text-decoration:none;color:var(--ink-2);transition:color .3s var(--ease)}
+.fq-idx a::before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--rose);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
+.fq-idx a:hover,.fq-idx a.on{color:var(--ink)}
+.fq-idx a.on::before{transform:scaleX(1)}
+.fq-idx a.on .fq-ix{color:var(--rose)}
+.fq-ix,.fq-ic{font:500 11px/1 var(--sans);letter-spacing:.14em;color:var(--ink-2)}
+.fq-idx a.off{opacity:.35;pointer-events:none}
+.fq-list{grid-column:5/13}
+.fq-topic{scroll-margin-top:calc(var(--header-h) + 24px)}
+.fq-topic+.fq-topic{margin-top:clamp(80px,9vw,140px)}
+.fq-th{position:relative;display:flex;align-items:flex-end;gap:clamp(16px,2vw,28px);padding-bottom:clamp(18px,2vw,26px);border-bottom:1px solid var(--ink)}
+.fq-tn{font-size:clamp(60px,8vw,136px);line-height:.8;color:var(--rose)}
+.fq-th h2{flex:1;font-size:clamp(28px,3.4vw,56px);line-height:1}
+.fq-tc{font:500 12px/1 var(--sans);letter-spacing:.16em;color:var(--ink-2);padding-bottom:.4em}
+.fq-it{border-bottom:1px solid var(--line)}
+.fq-it .fq-q{padding:clamp(20px,2vw,28px) 0;font:500 clamp(17px,1.45vw,21px)/1.4 var(--sans);color:var(--ink);transition:color .3s var(--ease)}
+.fq-it .fq-q:hover,.fq-it .fq-q[aria-expanded="true"]{color:var(--rose)}
+.fq-it .fq-a p{padding:0 0 clamp(24px,2.6vw,36px);color:var(--ink-2)}
+.fq-none{padding-top:24px;font:italic 400 clamp(22px,2.2vw,32px)/1.3 var(--accent);color:var(--ink-2)}
+.fq-topic[hidden],[data-q][hidden]{display:none}
+@media(max-width:900px){
+  .fq-main{padding-top:var(--section-y)}
+  .fq-idx{position:static;grid-column:1/13;margin-bottom:56px}
+  .fq-list{grid-column:1/13}
+}
+
+/* 04 End — quiet type, as on other pages */
+.fq-end{background:var(--bg);padding:calc(var(--section-y)*1.1) var(--page-pad) calc(var(--section-y)*1.3)}
+.fq-end h2{grid-column:1/13}
+.fq-end h2 .l1{font-size:clamp(46px,12vw,216px);line-height:.95}
+.fq-end h2 .l2{font-size:clamp(28px,5.6vw,100px);color:var(--rose);text-align:right;margin-top:-.04em}
+.fq-end .r{grid-column:7/13;display:flex;flex-wrap:wrap;gap:16px;margin-top:clamp(40px,6vw,88px);border-top:1px solid var(--ink);padding-top:28px}
+@media(max-width:900px){.fq-end h2 .ln{white-space:normal}.fq-end h2 .l2{text-align:left}.fq-end .r{grid-column:1/13}}
