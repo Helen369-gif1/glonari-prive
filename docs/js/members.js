@@ -108,7 +108,10 @@ if (window.gsap && window.ScrollTrigger) {
     // 03g pause: no entrance; the film is simply there, drifts slightly upward with the scroll, and plays a single time (no loop, no replay)
     scrub('.gap video', { yPercent: 6 }, { yPercent: -6 }, '.gap');
     const vid = $('#gvid');
-    ScrollTrigger.create({ trigger: '#s3g', start: 'top 85%', once: true, onEnter: () => { vid.currentTime = 0; const p = vid.play(); if (p) p.catch(() => {}); } });
+    // every time the screen is entered (from above or below) it plays once from the start; on leaving it is rewound
+    const playOnce = () => { vid.currentTime = 0; const p = vid.play(); if (p) p.catch(() => {}); };
+    const rewind = () => { vid.pause(); vid.currentTime = 0; };
+    ScrollTrigger.create({ trigger: '#s3g', start: 'top 85%', end: 'bottom 15%', onEnter: playOnce, onEnterBack: playOnce, onLeave: rewind, onLeaveBack: rewind });
 
     // 03a numbers: one trigger, one movement
     rise('h-num', '#h-num', 'top 82%');
