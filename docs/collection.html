@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#0B1016">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/gia-widget.css?v=4">
   <link rel="stylesheet" href="css/collection.css">
 </head>
 <body>
@@ -22,10 +23,10 @@
       <li><a href="members.html">Members</a></li>
       <li><a href="collection.html">The Collection</a></li>
       <li><a href="gia.html">Gia &amp; Estate Management</a></li>
-      <li><a class="menu-cta" href="consultation.html">Private Consultation</a></li>
+      <li class="menu-private"><a href="access.html">Private Access</a></li>
       </ul>
     </nav>
-    <a class="btn" href="consultation.html">Private Consultation</a>
+    <div class="navright"><a class="private" href="access.html">Private Access</a><button class="tiny-gia" type="button" data-gia-open>Meet Gia</button></div>
     <button class="burger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"></button>
   </div>
 </header>
@@ -117,13 +118,18 @@
   </div>
 </footer>
 
-<button id="gia-launch" type="button" aria-controls="gia-panel" aria-expanded="false">Talk with Gia</button>
-<aside id="gia-panel" aria-label="Gia" hidden>
-  <h2>Meet Gia</h2>
-  <p>Your intelligent Privé guide.</p>
+<button id="gia-launch" type="button" aria-controls="gia-panel" aria-expanded="false" aria-label="Open Gia, your Privé guide"><picture><source type="image/webp" srcset="assets/img/gia-avatar-128.webp 1x, assets/img/gia-avatar-256.webp 2x"><img src="assets/img/gia-avatar-256.jpg" width="49" height="49" alt=""></picture><span class="gw-name">Gia<small>YOUR PRIVÉ GUIDE</small></span><b aria-hidden="true">✦</b></button>
+<aside id="gia-panel" aria-label="Gia assistant" hidden>
+  <div class="gw-head"><picture><source type="image/webp" srcset="assets/img/gia-avatar-128.webp 1x, assets/img/gia-avatar-256.webp 2x"><img src="assets/img/gia-avatar-256.jpg" width="52" height="52" alt="Gia"></picture><div><strong>Gia™</strong><small>YOUR PRIVÉ GUIDE · PREVIEW</small></div><button id="gia-close" type="button" aria-label="Minimize Gia">—</button></div>
+  <div id="gia-messages" class="gw-msgs" aria-live="polite"></div>
+  <div class="gw-actions"><button type="button" data-question="Explain Privé">Explain Privé</button><button type="button" data-question="Show the financial experience">Financial experience</button><button type="button" data-question="Explore residences">Explore residences</button></div>
+  <form id="gia-form" class="gw-form"><label class="sr" for="gia-input">Ask Gia a question</label><input id="gia-input" placeholder="Ask about this page…" autocomplete="off" maxlength="300"><button type="submit" aria-label="Send question">↑</button></form>
+  <div class="gw-note">Text demo · Live voice/video and personal records require integration.</div>
 </aside>
 <!-- /partial:footer -->
 <script src="js/main.js" defer></script>
+<script src="js/data/public-knowledge.js" defer></script>
+<script src="js/gia-widget.js?v=2" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="js/collection.js" defer></script>

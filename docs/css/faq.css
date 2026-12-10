@@ -114,3 +114,8 @@ mark{background:none;color:var(--rose);box-shadow:inset 0 -1px 0 var(--rose)}
 .fq-end h2 .l2{font-size:clamp(28px,5.6vw,100px);color:var(--rose);text-align:right;margin-top:-.04em}
 .fq-end .r{grid-column:7/13;display:flex;flex-wrap:wrap;gap:16px;margin-top:clamp(40px,6vw,88px);border-top:1px solid var(--ink);padding-top:28px}
 @media(max-width:900px){.fq-end h2 .ln{white-space:normal}.fq-end h2 .l2{text-align:left}.fq-end .r{grid-column:1/13}}
+
+/* question brought here by Gia: thin rose line on the left for 2 s */
+[data-q]{position:relative}
+[data-q]::before{content:"";position:absolute;left:-14px;top:0;bottom:0;width:1px;background:var(--rose);opacity:0;transition:opacity .4s var(--ease)}
+[data-q].fq-hit::before{opacity:1}

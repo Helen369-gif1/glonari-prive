@@ -63,3 +63,11 @@
 - Фото 01b: home-01b-contribute, home-01b-shares, home-01b-live из assets-src/photos (2026-12-09), PNG 1448×1086 не увеличивались. В 02b вместо фото видео home-02b-answers (исходник 1536×1536, 34,7 МБ, 10 с) обрезано до 4:5 и сжато до 720×900, 1,6 МБ; постер 137 КБ WebP / 163 КБ JPG из первого кадра. Alt пустой (декоративные), опишите, если нужны описания.
 - Подписи к кнопкам hero заменили прежние («Reposition Your Wealth», «Experience Your Home» на первом экране) и прежний подзаголовок «A different relationship…» (убран из файла текстов).
 - Отступ 01b → 02: нижний 0.4 + верхний 0.6 от `--section-y` = один `--section-y` (в прототипе 0.55 + 0.6 = 1.15).
+## Gia-виджет и Private Access (2026-12-10)
+- Подписи «Private Access», «Meet Gia», «Request assistance», подписи панели и все реплики Gia взяты из source/app.js и index.html (Website Package v1.0), в файле текстов их нет: подтвердите.
+- Фото hero на access.html: consultation-01 оставлено по решению владельца (фото страницы, на которую вела убранная кнопка).
+- Ссылка «Open Members ↗» для ответа про Financial Experience ведёт на members.html#s3n: отдельной финансовой страницы нет (решение владельца 2026-12-10).
+- База Gia приведена к FAQ (2026-12-10): убраны FIN-006, FIN-009, GC-001..003, ADM-006, OWN-WEB-001; в FIN-001 и CORE-003 те же правки, что на FAQ. Остальное дословно.
+- В ответах Gia остаются фразы прототипа «This prototype…», «design preview»: оставил дословно, решите, нужна ли правка для публикации.
+- Заголовок ссылки для finance: «Members» (в source «Financial Experience»); «Estate Management» → «Meet Gia».
+- Перед публикацией заменить формулировки preview («This prototype…», «design preview», «text design preview») после одобрения юристом.

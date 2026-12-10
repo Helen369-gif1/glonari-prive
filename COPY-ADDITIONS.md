@@ -45,3 +45,9 @@
 Исключены: GC-001..003 (Global Connections), ADM-006 (Partner), FIN-006 и FIN-009 (внутренняя методика). В FIN-001 убрать ссылку на «меморандум от 8 ноября 2026», в CORE-003 убрать про Global Connections и Partners.
 Ответы дословно из базы (файл `public-knowledge.js` положите в `assets-src/`). Пометка status («Proposed», «Framework») на сайт не выводится. OWN-WEB-001 помечен в базе «approval required», показывать только после одобрения.
 Нужна юридическая проверка перед публикацией: все цифры, LIQ-004 (кредит под GPA) и весь блок про ликвидность.
+
+## Private Access и виджет Gia (2026-12-10)
+Источник: Website Package v1.0, prototype/app.js / index.html (prototype/gia-widget/source/). Тексты дословно.
+- Шапка: «Private Access», «Meet Gia».
+- access.html: «Private access» / «Your Privé experience.» / «A separate, authorized environment for participants and selected professionals.» / «PRIVATE ACCESS · PREVIEW» / «Access is reserved for verified participants.» / «Founding invitations, partner resources, member workspaces and individual documents will be available only after secure authentication and permission checks. This prototype does not authenticate or accept credentials.» / «Request assistance» / «Talk with Gia». Закрывающий блок: «A private invitation» / «Your next chapter begins with a conversation.» / «Explore your property, your residence and your financial objectives in a confidential discussion.» / «Request a private consultation» / «Talk with Gia».
+- Панель Gia: «Gia™», «YOUR PRIVÉ GUIDE», «YOUR PRIVÉ GUIDE · PREVIEW», «Explain Privé», «Financial experience», «Explore residences», «Ask about this page…», «Text demo · Live voice/video and personal records require integration.», приветствие, ответы и «Open <title> ↗» — как в source/app.js (answer, openGia, appendMsg).

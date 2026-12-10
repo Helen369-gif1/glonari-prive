@@ -1,0 +1,45 @@
+/* Private Access (service page, not in the menu). Content from prototype/gia-widget/source/app.js ROUTES.access */
+.pf{font-family:var(--accent);font-style:italic;font-weight:400;line-height:1.1;text-transform:none}
+.cn{font-family:var(--display);font-weight:400;line-height:1.04}
+.ln{display:block;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px)}
+.grid>*{min-width:0}
+.k{display:flex;align-items:center;gap:18px;font:500 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.k::before{content:"";width:72px;height:1px;background:var(--rose);flex:none}
+.acts{display:flex;flex-wrap:wrap;gap:16px}
+
+/* 01 Hero: photo arrival, headline at the bottom left */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:var(--obsidian);color:var(--champagne);overflow:hidden;padding:calc(var(--header-h) + 48px) var(--page-pad) clamp(40px,7vh,88px)}
+.hero .bg{position:absolute;inset:0}
+.hero .bg picture{display:block;width:100%;height:100%}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0B1016e6 0%,#0B101600 62%),linear-gradient(90deg,#0B1016a8 0%,#0B101600 62%)}
+.hero .tx{position:relative;z-index:1;width:100%}
+.hero .k{color:var(--rose-soft)}
+.hero h1{margin-top:28px}
+.hero h1 .l1{font-size:clamp(40px,8vw,144px)}
+.hero h1 .l2{font-size:clamp(30px,6.2vw,112px);color:var(--rose-soft);padding-left:8vw}
+.hero .sub{max-width:28em;margin:clamp(28px,4vh,48px) 0 0 auto;font-size:clamp(17px,1.4vw,20px);color:#F3EFE6e0}
+@media(max-width:900px){.hero{min-height:92svh}.hero h1 .ln{white-space:normal}.hero h1 .l2{padding-left:0}.hero .sub{margin-left:0}}
+
+/* 02 Locked panel: obsidian, one 1px rose frame */
+.lock{background:var(--obsidian);color:var(--champagne);padding:var(--section-y) var(--page-pad)}
+.frame{border:1px solid var(--rose);padding:clamp(32px,5vw,80px)}
+.locked{grid-column:1/13;font:500 12px/1.4 var(--sans);letter-spacing:.2em;color:var(--rose-soft)}
+.lock h2{grid-column:1/8;margin-top:24px;font-size:clamp(30px,4.2vw,68px)}
+.lock .body{grid-column:7/13;margin-top:clamp(40px,5vw,72px);padding-top:28px;border-top:1px solid #ffffff24}
+.lock .body p{font-size:clamp(17px,1.4vw,20px);color:var(--platinum)}
+.lock .acts{margin-top:clamp(28px,3vw,40px)}
+.lock .btn.outline:hover{color:var(--obsidian)}
+@media(max-width:900px){.lock h2,.lock .body{grid-column:1/13}}
+
+/* 03 Invitation, light: ladder headline left, text and buttons lower right */
+.inv{padding:var(--section-y) var(--page-pad)}
+.inv .k{grid-column:1/13;color:var(--ink-2)}
+.inv h2{grid-column:1/13;margin-top:28px}
+.inv h2 .l1{font-size:clamp(40px,7vw,128px)}
+.inv h2 .l2{font-size:clamp(28px,5vw,92px);color:var(--rose);padding-left:12vw}
+.inv .r{grid-column:7/13;margin-top:clamp(40px,6vw,88px);padding-top:28px;border-top:1px solid var(--ink)}
+.inv .r p{font-size:clamp(17px,1.4vw,20px);color:var(--ink-2)}
+.inv .acts{margin-top:clamp(24px,3vw,36px)}
+@media(max-width:900px){.inv h2 .ln{white-space:normal}.inv h2 .l2{padding-left:0}.inv .r{grid-column:1/13}}

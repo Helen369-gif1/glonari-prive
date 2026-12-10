@@ -16,18 +16,9 @@ const setMenu = open => {
 };
 burger.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
 
-const gia = document.getElementById('gia-panel');
-const giaButton = document.getElementById('gia-launch');
-const setGia = open => {
-  gia.hidden = !open;
-  giaButton.setAttribute('aria-expanded', open);
-};
-giaButton.addEventListener('click', () => setGia(gia.hidden));
-document.querySelectorAll('[data-gia-open]').forEach(b => b.addEventListener('click', () => setGia(true)));
-
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') { setMenu(false); setGia(false); }
+  if (e.key === 'Escape') { setMenu(false); }
 });
 
 const here = location.pathname.split('/').pop() || 'index.html';
-document.querySelector(`.menu a[href="${here}"]`)?.setAttribute('aria-current', 'page');
+document.querySelector(`.menu a[href="${here}"], .private[href="${here}"]`)?.setAttribute('aria-current', 'page');

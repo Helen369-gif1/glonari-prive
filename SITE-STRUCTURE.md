@@ -4,8 +4,8 @@
 
 ## Меню и общие элементы
 - Меню: Home · Property Owners · Members · The Collection · Gia & Estate Management
-- Главная кнопка: Private Consultation
-- Помощник Gia (макет), подвал с General Website Disclosure на каждой странице
+- В шапке справа: ссылка «Private Access» → access.html и кнопка «Meet Gia» (открывает панель). Кнопки «Private Consultation» в шапке нет (2026-12-10); на consultation.html ведут кнопки внутри страниц и ответы Gia. На мобильном «Private Access» — последний пункт меню.
+- Помощник Gia (макет): плавающая пилюля и панель 365px на всех страницах; ответ = текст + ссылка, на «show/open/go to/take me/explore» Gia сама ведёт на страницу, панель и разговор сохраняются (sessionStorage); ответы из базы знаний ведут на faq.html#q-xxx-nnn, подвал с General Website Disclosure на каждой странице
 
 ## Путь посетителя
 | Страница | Вопрос посетителя | Следующий шаг |
@@ -102,3 +102,14 @@
 |---|---|---|---|---|---|
 | 01 | Hero | photo | Фото consultation-01 на весь экран (object-position 50% 40%), градиент снизу и слева. Заголовок внизу слева: «Your next chapter» (Cinzel) и «begins with a conversation.» (Playfair italic, сдвиг 8vw). Абзац справа внизу (колонки 8–12). На мобильном всё столбцом слева. | ERA: крупная фраза поверх фото | Фото раскрывается из щели (1.6 с), заголовок по буквам, лёгкий параллакс |
 | 02 | Consultation Request | light | Сетка 12 колонок. Слева три варианта «I am interested in:» крупным Cinzel с номерами 01–03 и линией сверху; выбранный Playfair italic розовым. Справа (колонки 8–12) четыре поля одной нижней линией, согласие и кнопка. Без рамок и фоновых блоков. На мобильном варианты, затем поля. | Lenval: две колонки | Выбранный вариант меняет шрифт и цвет; форма-макет (отправки нет) |
+
+## 7. Private Access — `docs/access.html` (служебная, в меню и подвале нет)
+Маршрут #access из прототипа Website Package v1.0 (prototype/gia-widget/source/app.js, макет design/desktop-access.png). Экранов: 3. Тёмных: 1 (02) плюс подвал. Закреплённых: 0.
+
+| № | Экран | Фон | Композиция | Движение |
+|---|---|---|---|---|
+| 01 | Hero | photo | Фото на весь экран (consultation-01, временно общее с Consultation), метка «Private access», заголовок «Your Privé / experience.» (Cinzel + Playfair italic со сдвигом), подзаголовок справа внизу. | Нет |
+| 02 | Locked panel | dark | Obsidian, одна рамка 1px rose; «PRIVATE ACCESS · PREVIEW», h2 слева, справа под линией текст и две кнопки («Request assistance» → consultation.html, «Talk with Gia»). | Нет |
+| 03 | Invitation | light | «Your next chapter / begins with a conversation.» лесенкой, справа под линией текст и две кнопки. | Нет |
+
+Целевые якоря Gia: collection → collection.html#s2; finance → members.html#s3n («A $20M residence, by the numbers.», отдельной финансовой страницы нет); wealth → faq.html#t-fin.

@@ -7,6 +7,25 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const toggle = (b, open = b.getAttribute('aria-expanded') !== 'true') => { b.setAttribute('aria-expanded', open); b.closest('[data-q]').classList.toggle('open', open); };
 $$('.fq-q').forEach(b => b.addEventListener('click', () => toggle(b)));
 
+// #q-... in the address (or from Gia on this page): open that question, scroll to it, mark it for 2 s
+{
+  let t;
+  const goQ = () => {
+    const b = /^#q-/.test(location.hash) && document.getElementById(location.hash.slice(1));
+    const it = b && b.closest('[data-q]');
+    if (!it) return;
+    it.hidden = false;
+    toggle(b, true);
+    it.classList.add('fq-hit');
+    clearTimeout(t);
+    t = setTimeout(() => it.classList.remove('fq-hit'), 2000);
+    const go = () => scrollTo({ top: Math.max(0, it.getBoundingClientRect().top + scrollY - innerHeight * .3), behavior: RM ? 'auto' : 'smooth' });
+    if (document.readyState === 'complete') setTimeout(go, 250); else addEventListener('load', () => setTimeout(go, 400), { once: true });
+  };
+  goQ();
+  addEventListener('hashchange', goQ);
+}
+
 // search: questions and answers, words highlighted, empty topics hidden
 {
   const inp = $('#fq-in'), clr = $('#fq-clr'), cnt = $('#fq-cnt'), none = $('#fq-none');
