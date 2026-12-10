@@ -70,31 +70,28 @@ h1,h2,h3{font-weight:400}
 .beyond .nt{grid-column:9/13;grid-row:4;align-self:end;font-size:16px;font-style:italic;color:var(--ink2)}
 @media(max-width:900px){.beyond h2,.beyond .big,.beyond .tall,.beyond .card,.beyond .p2,.beyond .say,.beyond .nt{grid-column:1/13;grid-row:auto}.beyond h2 .ln{white-space:normal}.beyond h2 .ln+.ln{padding-left:0}.beyond .tall{width:48%;margin:-48px 0 0 auto}.beyond .card{margin:-40px 16px 0 0}.beyond .card p{text-indent:0}.beyond .p2{margin-top:36px}.beyond .say{margin-top:48px}.beyond .nt{margin-top:28px}}
 
-/* gallery rail — horizontal drift, photos at different heights, numbered */
-.rail{padding:calc(var(--y)*.5) 0 var(--y);overflow:hidden;background:var(--bg)}
-.rail .track{display:flex;align-items:flex-start;gap:clamp(20px,2.4vw,36px);padding-left:var(--pad);width:max-content;will-change:transform}
-.rail figure{flex:none}.rail figure:nth-child(2){margin-top:clamp(40px,6vw,96px)}.rail figure:nth-child(3){margin-top:clamp(16px,2vw,32px)}
-.rail .ph{overflow:hidden;background:#cdbfa8}.rail .ph img{width:100%;height:100%;object-fit:cover}
-.rail figure:nth-child(1) .ph{width:min(30vw,420px);aspect-ratio:3/4}.rail figure:nth-child(2) .ph{width:min(40vw,580px);aspect-ratio:4/3}.rail figure:nth-child(3) .ph{width:min(26vw,380px);aspect-ratio:3/4}
-.rail .n{display:flex;align-items:center;gap:14px;margin-top:14px;font:400 15px/1 Cinzel;letter-spacing:.2em;color:var(--ink2)}.rail .n:after{content:"";width:48px;height:1px;background:var(--rose)}
-@media(max-width:900px){.rail .track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-right:var(--pad)}.rail figure{scroll-snap-align:start}.rail figure:nth-child(1) .ph{width:62vw}.rail figure:nth-child(2) .ph{width:78vw}.rail figure:nth-child(3) .ph{width:56vw}}
-
-/* 03 Capital Flexibility — split screen: photo stays, dark column scrolls */
-.cap{display:grid;grid-template-columns:5fr 7fr;background:var(--obs);color:var(--cham);overflow-x:clip}
-.cap .cl{position:sticky;top:var(--hh);height:calc(100svh - var(--hh));align-self:start;overflow:hidden;background:#142332}
-.cap .cl img{width:100%;height:100%;object-fit:cover}
-.cap .cl{border-right:1px solid var(--rose)}
-.cap .cr{padding:var(--y) var(--pad) var(--y) clamp(32px,4.4vw,72px);min-height:130svh;position:relative}
-.cap h2{font-size:clamp(30px,4.8vw,80px);position:relative;z-index:2}.cap h2 .ln+.ln{padding-left:7vw;color:var(--rose-soft);margin-top:.06em}
-.pl{position:relative;height:30px;margin:clamp(44px,5vw,72px) 0 0}
-.pl i{position:absolute;left:0;right:0;height:1px;background:#ffffff55;transform-origin:0 50%}
-.pl i:first-child{top:0}.pl i:last-child{bottom:0;background:var(--rose)}
-.cap .s1{margin-top:clamp(40px,5vw,72px);font-size:clamp(22px,2.1vw,31px);line-height:1.45;max-width:20em}
-.cap .s2{margin-top:clamp(40px,5vw,72px);max-width:34em;margin-left:auto}
-.cap .s2 p{padding:22px 0;border-top:1px solid #ffffff24;font-size:17px;color:var(--plat)}.cap .s2 p:first-child{border-top:0;padding-top:4px}
-.cap .s2 .dis{font-size:16px;color:#aab2bc}
-@media(max-width:900px){.cap{display:block}.cap .cl{position:relative;top:auto;height:62svh}.cap .cl{border-right:0;border-bottom:1px solid var(--rose)}.cap .cr{padding:var(--y) var(--pad);min-height:0}.cap h2 .ln{white-space:normal}.cap h2 .ln+.ln{padding-left:0}}
-
+/* 03 Capital Flexibility — a narrow photo strip stays on the left, the dark field carries the text */
+.cap{display:grid;grid-template-columns:clamp(84px,8.4vw,150px) minmax(0,1fr);background:var(--obs);color:var(--cham);overflow-x:clip}
+.cap .cl{position:relative;border-right:1px solid var(--rose);background:#142332}
+.cap .cl .sk{position:sticky;top:var(--hh);height:calc(100svh - var(--hh));overflow:hidden}
+.cap .cl img{width:100%;height:100%;object-fit:cover;object-position:38% 50%}
+.cap .cr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px);align-content:start;padding:clamp(72px,9vw,140px) var(--pad) clamp(80px,10vw,160px) clamp(32px,5vw,88px)}
+.cap .cr>*{min-width:0}
+.cap .k2{grid-column:1/13;margin-bottom:clamp(16px,2vw,28px)}
+.cap h2{grid-column:1/13;font-size:clamp(30px,4.7vw,82px);position:relative;z-index:2}.cap h2 .ln{white-space:normal}.cap h2 .ln+.ln{padding-left:9vw;color:var(--rose-soft);margin-top:.06em}
+.cap .pl{grid-column:1/7;position:relative;height:30px;margin:clamp(36px,4.4vw,64px) 0 0}
+.cap .pl i{position:absolute;left:0;right:0;height:1px;background:#ffffff55;transform-origin:0 50%}
+.cap .pl i:first-child{top:0}.cap .pl i:last-child{bottom:0;background:var(--rose)}
+.cap .s1{grid-column:1/7;margin-top:clamp(24px,3vw,40px);font-size:clamp(20px,1.85vw,30px);line-height:1.5}
+.cap .cf{position:relative;padding-top:20px;font-size:clamp(15px,1.2vw,18px);line-height:1.65;color:var(--plat)}
+.cap .cf:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:#ffffff40}
+.cap .cf b{display:block;margin-bottom:14px;font:400 clamp(30px,2.8vw,46px)/1 Cinzel;color:var(--rose-soft)}
+.cap .t1{grid-column:8/12;grid-row:4/6;align-self:start;margin-top:clamp(64px,7vw,112px)}
+.cap .t2{grid-column:3/7;grid-row:6;margin-top:clamp(48px,5vw,88px)}
+.cap .dis{grid-column:8/13;grid-row:7;margin-top:clamp(40px,4vw,72px);padding-left:clamp(18px,2vw,28px);border-left:1px solid var(--rose);font:italic 400 clamp(16px,1.4vw,21px)/1.55 Playfair;color:#b9c0c9}
+@media(max-width:1100px){.cap .pl,.cap .s1{grid-column:1/10}.cap .t1{grid-column:1/7;grid-row:auto;margin-top:clamp(48px,6vw,72px)}.cap .t2{grid-column:7/13;grid-row:auto;margin-top:clamp(96px,11vw,140px)}.cap .dis{grid-column:4/13;grid-row:auto}}
+@media(max-width:760px){.cap{display:block}.cap .cl{border-right:0;border-bottom:1px solid var(--rose)}.cap .cl .sk{position:relative;top:auto;height:clamp(120px,22svh,200px)}.cap .cr{padding:clamp(56px,12vw,88px) var(--pad) clamp(64px,14vw,104px)}.cap h2 .ln+.ln{padding-left:0}.cap .pl,.cap .s1,.cap .t1,.cap .t2,.cap .dis{grid-column:1/13;grid-row:auto}.cap .t1,.cap .t2{margin-top:36px}.cap .dis{margin-top:44px}}
+/* 03g */
 /* 04 How It Works — pinned, full-bleed photos, giant numerals, cream card */
 .how{background:var(--obs)}
 .how .stage{position:relative;height:calc(100svh - var(--hh));overflow:hidden;color:#fff;background:var(--obs)}
@@ -133,6 +130,102 @@ h1,h2,h3{font-weight:400}
 .foot-row{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-top:64px;padding-top:28px;border-top:1px solid #ffffff24;font:500 12px/1.6 Mont;letter-spacing:.14em;text-transform:uppercase}
 .foot-links{display:flex;gap:10px 28px;flex-wrap:wrap}.foot-links a{text-decoration:none}.foot-docs{display:flex;gap:10px 28px;flex-wrap:wrap}
 .foot-legal{margin-top:40px;max-width:60em}.foot-legal h2{font:600 16px Mont;color:var(--cham)}.foot-legal p{margin-top:8px;font-size:16px}.foot-legal small{display:block;margin-top:16px;font-size:16px}
+
+/* 03a numbers */
+.numsec{background:var(--bg);padding:clamp(64px,7vw,104px) var(--pad) clamp(40px,4.4vw,64px);overflow-x:clip}
+.numsec .grid{align-items:end;row-gap:0}.numsec{padding-bottom:clamp(48px,5vw,72px)}
+.k2{font:500 12px/1 Mont;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-soft);margin-bottom:clamp(16px,2vw,28px)}
+.numsec .kk{grid-column:1/13;color:var(--rose)}
+.numsec h2{grid-column:1/13;font-size:clamp(34px,5.4vw,88px)}.numsec h2 .ln+.ln{padding-left:8vw;color:var(--ink)}
+.ledger{grid-column:1/13;margin-top:clamp(28px,3.4vw,48px);border-top:1px solid var(--ink)}
+.lr{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:end;padding:clamp(16px,1.8vw,24px) 0 clamp(14px,1.6vw,22px);border-bottom:1px solid var(--line)}
+.lb{font:500 12px/1.4 Mont;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}.lb.gp{color:var(--rose)}
+.vl{text-align:right}.vl b{display:block;font-size:clamp(26px,3vw,48px);line-height:1.1}.vl b.gp{color:var(--rose)}.vl small{display:block;margin-top:4px;font-size:14px;color:var(--ink2)}
+.lr .tr{grid-column:1/-1;position:relative;height:10px;margin-top:14px;background:var(--line)}
+.bar{position:absolute;left:0;top:0;height:10px;width:var(--w);background:var(--ink);transform-origin:0 50%}.b-gpa{background:var(--rose)}.b-con{background:var(--ink2)}
+.lr .sm{grid-column:1/-1;margin-top:10px;font-size:14px;color:var(--ink2)}
+.numsec .note{grid-column:1/13;margin-top:clamp(20px,2.4vw,32px);font-size:clamp(18px,1.7vw,25px);color:var(--ink2)}
+@media(max-width:900px){.numsec .kk,.numsec h2{grid-column:1/13}.numsec h2 .ln+.ln{padding-left:0}.numsec h2 .ln{white-space:normal}.numsec .note{grid-column:1/13}}
+/* photo pause after the dark split */
+.gap{position:relative;height:clamp(320px,64svh,680px);overflow:hidden;background:var(--obs)}
+.gap img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
+/* 04a fee */
+.fee{background:var(--surface);border-top:1px solid var(--line);padding:clamp(56px,6vw,88px) var(--pad) var(--y);overflow-x:clip}
+.fee .grid{align-items:start}
+.fee h2{grid-column:1/13;font-size:clamp(34px,5vw,84px)}.fee h2 .ln+.ln{padding-left:6vw;color:var(--ink)}
+.fee .ph{grid-column:1/7;margin-top:clamp(28px,3.4vw,48px);aspect-ratio:4/5;overflow:hidden;background:#d8cdbb}.fee .ph img{width:100%;height:100%;object-fit:cover}
+.fee .fr{grid-column:8/13;margin-top:clamp(28px,3.4vw,48px)}
+.fee .lead{font-size:clamp(17px,1.5vw,22px);line-height:1.5;color:var(--ink2);max-width:24em}
+.fl2{list-style:none;margin-top:clamp(20px,2.4vw,32px);border-top:1px solid var(--line)}
+.fl2 li{display:flex;gap:18px;align-items:baseline;padding:clamp(14px,1.6vw,22px) 0;border-bottom:1px solid var(--line);font:600 clamp(16px,1.4vw,20px)/1.3 Mont}.fl2 li b{font:400 14px/1 Mont;color:var(--rose);letter-spacing:.06em}
+.fb{grid-column:1/13;margin-top:clamp(28px,3.4vw,48px);border-top:1px solid var(--ink);padding-top:clamp(20px,2.4vw,32px)}
+.fee .cap2{font:500 12px/1 Mont;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
+.opt{list-style:none;display:flex;flex-wrap:wrap;gap:12px clamp(28px,5vw,80px);margin-top:20px}.opt li{display:flex;align-items:center;gap:12px;font:400 clamp(18px,1.8vw,26px)/1.2 Cinzel}.opt i{width:20px;height:20px;border:1px solid var(--ink2);border-radius:50%;flex:none}
+.warn{margin-top:clamp(24px,3vw,40px);font-size:clamp(22px,2.6vw,40px);line-height:1.2;color:var(--rose)}
+@media(max-width:900px){.fee h2 .ln+.ln{padding-left:0}.fee .ph{grid-column:1/13;aspect-ratio:4/3}.fee .fr{grid-column:1/13}}
+/* 04b own */
+.own{background:var(--obs);color:var(--cham);padding:var(--y) var(--pad);overflow-x:clip}
+.own h2{grid-column:1/13;font-size:clamp(34px,5.4vw,88px);padding-bottom:0}.own h2 .ln+.ln{padding-left:8vw;color:var(--rose-soft)}
+.own .ph{grid-column:1/13;margin-top:clamp(48px,6vw,88px);aspect-ratio:21/6;overflow:hidden;background:#142332}.own .ph img{width:100%;height:100%;object-fit:cover}
+.br{grid-column:1/13;position:relative;height:clamp(64px,7vw,104px)}
+.br i{position:absolute;background:var(--rose)}
+.br .v0{left:25%;top:0;width:1px;height:50%;transform-origin:50% 0}.br .hb{left:0;right:50%;top:50%;height:1px;transform-origin:0 50%}.br .d1{left:0;top:50%;width:1px;bottom:0;transform-origin:50% 0}.br .d2{left:50%;top:50%;width:1px;bottom:0;transform-origin:50% 0}
+.two{grid-column:1/13;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(16px,2vw,28px)}
+.oc{padding:clamp(24px,2.6vw,40px) 0 clamp(48px,6vw,88px)}
+.ol{font:500 12px/1 Mont;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-soft)}
+.oc h3{margin-top:clamp(18px,2vw,28px);font-size:clamp(28px,3.6vw,58px);line-height:1.1}.oc p:last-child{margin-top:clamp(14px,1.6vw,22px);font-size:clamp(16px,1.35vw,20px);line-height:1.5;color:var(--plat);max-width:20em}
+.sepr{grid-column:1/13;position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(16px,2vw,28px);align-items:baseline;padding-top:clamp(40px,5vw,72px)}
+.sepr .rl{position:absolute;left:0;right:0;top:0;height:1px;background:var(--rose);transform-origin:0 50%}
+.sepr h3{font-size:clamp(28px,3.6vw,58px);color:var(--rose-soft)}.sepr p{font-size:clamp(16px,1.35vw,20px);color:var(--cham)}
+@media(max-width:900px){.own .ph{aspect-ratio:4/3}.own h2 .ln+.ln{padding-left:0}.br{display:none}.two,.sepr{grid-template-columns:1fr;row-gap:8px}.two{margin-top:12px}.oc{padding-bottom:20px}}
+/* 04h locations: horizontal story on large screens, vertical otherwise */
+.loc{background:var(--bg);border-top:1px solid var(--line);padding:var(--y) var(--pad);overflow-x:clip}
+.loc .sc{margin-bottom:clamp(56px,10vw,96px)}.loc .sc:last-child{margin-bottom:0}
+.loc h2{font-size:clamp(34px,5.4vw,88px)}.loc h2 .ln+.ln{padding-left:6vw}.loc h2 .ln{white-space:normal}
+.loc .fg{margin-top:28px;overflow:hidden;background:#d8cdbb;aspect-ratio:4/3}.loc .fg img{width:100%;height:100%;object-fit:cover}
+.loc .f1b,.loc .f2b,.loc .f3b,.loc .f4b{display:none}
+.pl-n{margin-top:14px;position:relative;font-size:clamp(38px,11vw,64px)}.pl-n .ln+.ln{padding-left:6vw}
+.loc .no{display:block;margin-top:14px;font:400 15px/1 Cinzel;letter-spacing:.2em;color:var(--ink2)}
+.hp{display:none}
+@media (min-width:901px) and (min-height:640px) and (prefers-reduced-motion:no-preference){
+ .loc{padding:0;border-top:1px solid var(--line)}
+ .hv{position:relative;height:calc(100svh - var(--hh));overflow:hidden}
+ .ht{position:relative;height:100%;width:256vw;will-change:transform}
+ .loc .sc{position:static;margin:0}
+ .loc .fg{position:absolute;margin:0;aspect-ratio:auto;z-index:1}.loc .fg img{width:118%;max-width:none;height:100%}
+ .loc .s0 .k2{position:absolute;left:var(--pad);top:26vh;margin:0}
+ .loc .s0 h2{position:absolute;left:var(--pad);top:calc(26vh + 36px);font-size:clamp(34px,5vw,84px);z-index:3}.loc .s0 h2 .ln+.ln{padding-left:5vw}
+ .loc .f0{left:57vw;top:10vh;width:13vw;height:34vh}
+ .loc .f1{left:66vw;top:16vh;width:26vw;height:54vh}
+ .loc .f1b{display:block;left:98vw;top:60vh;width:11vw;height:28vh}
+ .loc .s1 .pl-n{position:absolute;left:60vw;top:56vh;font-size:clamp(64px,11vw,190px);z-index:3}
+ .loc .s1 .no{position:absolute;left:94vw;top:18vh}
+ .loc .f2{left:116vw;top:34vh;width:26vw;height:54vh}
+ .loc .f2b{display:block;left:146vw;top:12vh;width:11vw;height:28vh}
+ .loc .s2 .pl-n{position:absolute;left:104vw;top:8vh;font-size:clamp(64px,11vw,190px);z-index:3}
+ .loc .s2 .no{position:absolute;left:104vw;top:3vh}
+ .loc .f3{left:160vw;top:16vh;width:26vw;height:54vh}
+ .loc .f3b{display:block;left:192vw;top:60vh;width:11vw;height:28vh}
+ .loc .s3 .pl-n{position:absolute;left:148vw;top:56vh;font-size:clamp(64px,11vw,190px);z-index:3}
+ .loc .s3 .no{position:absolute;left:188vw;top:18vh}
+ .loc .f4{left:210vw;top:34vh;width:26vw;height:54vh}
+ .loc .f4b{display:block;left:240vw;top:12vh;width:11vw;height:28vh}
+ .loc .s4 .pl-n{position:absolute;left:198vw;top:8vh;font-size:clamp(64px,11vw,190px);z-index:3}
+ .loc .s4 .no{position:absolute;left:198vw;top:3vh}
+ .pl-n .ln+.ln{padding-left:6vw}
+ .hp{display:block;position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(20px,4vh,40px);height:1px;background:var(--line);z-index:5}.hp:after{content:"";position:absolute;inset:0;background:var(--rose);transform:scaleX(var(--p,0));transform-origin:0 50%}
+}
+/* 04c leave */
+.leave{background:var(--bg);padding:var(--y) var(--pad) calc(var(--y)*.9);overflow-x:clip}
+.leave .ph{grid-column:1/13;aspect-ratio:21/8;overflow:hidden;background:#d8cdbb}.leave .ph img{width:100%;height:100%;object-fit:cover}
+.leave h2{grid-column:1/8;margin-top:clamp(40px,5vw,72px);font-size:clamp(34px,5.4vw,88px)}.leave h2 .ln+.ln{padding-left:8vw;color:var(--ink)}
+.lq{grid-column:1/8;margin-top:clamp(32px,4vw,56px)}
+.lq .big{font-size:clamp(20px,1.9vw,28px);line-height:1.45;max-width:24em}
+.path{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(36px,4.4vw,64px);padding-top:30px}
+.path .pl2{position:absolute;left:0;right:0;top:6px;height:1px;background:var(--ink);transform-origin:0 50%}
+.path span{position:relative;font:500 12px/1.3 Mont;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}.path span:before{content:"";position:absolute;left:0;top:-30px;width:13px;height:13px;border:1px solid var(--ink);border-radius:50%;background:var(--bg)}
+.lnote{grid-column:9/13;grid-row:2/4;align-self:center;padding:clamp(24px,3vw,44px);border-left:1px solid var(--rose);background:var(--surface);font:italic 400 clamp(20px,2vw,30px)/1.35 Playfair;color:var(--ink)}
+@media(max-width:900px){.leave .ph{aspect-ratio:4/3}.leave h2,.lq,.lnote{grid-column:1/13;grid-row:auto}.leave h2 .ln+.ln{padding-left:0}.lnote{margin-top:36px}.path{grid-template-columns:1fr;row-gap:22px}.path .pl2{top:6px;bottom:auto;left:6px;width:1px;height:calc(100% - 20px);right:auto}.path span{padding-left:34px}.path span:before{left:0;top:2px}}
 </style></head>
 <body>
 <header class="nav"><div class="nav-in"><a class="brand" href="#"><b>GLONARI</b><span>PRIVÉ</span></a>
@@ -162,24 +255,49 @@ h1,h2,h3{font-weight:400}
   </div>
 </section>
 
-<section class="rail" id="rail" aria-label="Residences" data-theme="light" data-note="Лента фото|Горизонтальная лента: при прокрутке страницы фото плывут вбок, они на разной высоте, под каждым номер. Без текста. Фото временные.">
-  <div class="track" id="track">
-    <figure><div class="ph"><img src="img/home-05-city-900.jpg" alt=""></div><figcaption class="n">001</figcaption></figure>
-    <figure><div class="ph"><img src="img/coll-urban-1600.jpg" alt=""></div><figcaption class="n">002</figcaption></figure>
-    <figure><div class="ph"><img src="img/home-05-retreat-900.jpg" alt=""></div><figcaption class="n">003</figcaption></figure>
-  </div>
-</section>
-
-<section class="cap" id="s3" aria-labelledby="h-cap" data-theme="dark" data-note="03 Capital Flexibility|Экран делится пополам: фото слева стоит на месте, тёмная колонка справа прокручивается. Граница между фото и колонкой чёткая, тонкая розовая линия. Две линии рядом не соединяются.">
-  <div class="cl"><img src="img/coll-coastal-1600.jpg" alt=""></div>
+<section class="cap" id="s3" aria-labelledby="h-cap" data-theme="dark" data-note="03 Capital Flexibility|Фото слева сужено до узкой полосы и стоит на месте, остальное поле тёмное. Текст разложен по тёмной части вразбивку: вводный абзац слева, 01 справа ниже, 02 ближе к центру, оговорка справа внизу. Граница полосы — тонкая розовая линия.">
+  <div class="cl"><div class="sk"><img src="img/coll-coastal-1600.jpg" alt=""></div></div>
   <div class="cr">
+    <p class="k2">03 — Capital Flexibility</p>
     <h2 class="cn" id="h-cap" data-split><span class="ln">The same exceptional residence.</span><span class="ln pf">A different capital decision.</span></h2>
     <div class="pl" aria-hidden="true"><i></i><i></i></div>
     <p class="s1">Rather than committing the full purchase price to one property, an eligible member may establish a qualifying GPA investment and enjoy the residence through a separate Home agreement.</p>
-    <div class="s2">
-      <p>Choose how you allocate your capital while keeping your investment and residential relationship separate. Ending a Home agreement does not automatically redeem or sell your GPA holdings.</p>
-      <p>GPA qualification and Home fees vary by property. Lower initial capital does not necessarily mean lower ongoing costs. Residential fees remain payable regardless of investment performance.</p>
-      <p class="dis">GPA is corporate equity, not cash or direct title to an individual property. Investment values may rise or fall, and capital may be lost.</p>
+    <p class="cf t1"><b>01</b>Choose how you allocate your capital while keeping your investment and residential relationship separate. Ending a Home agreement does not automatically redeem or sell your GPA holdings.</p>
+    <p class="cf t2"><b>02</b>GPA qualification and Home fees vary by property. Lower initial capital does not necessarily mean lower ongoing costs. Residential fees remain payable regardless of investment performance.</p>
+    <p class="dis">GPA is corporate equity, not cash or direct title to an individual property. Investment values may rise or fall, and capital may be lost.</p>
+  </div>
+</section>
+
+<section class="gap" id="s3g" aria-hidden="true" data-theme="dark" data-note="Фото-пауза после тёмного экрана|Большое фото на всю ширину, сверху плавный переход из тёмного. Без текста. Фото временное.">
+  <img src="img/home-01-1344.jpg" alt="">
+</section>
+
+<section class="numsec" id="s3n" aria-labelledby="h-num" data-theme="light" data-note="03a A $20M residence, by the numbers|Светлый экран одной композицией: заголовок и фото сверху, ниже сразу цифры на общей шкале. Всё появляется одним движением, без пустых экранов. Подпись «Illustrative example» из вашего эскиза.">
+  <div class="grid">
+    <p class="k2 kk">Illustrative example</p>
+    <h2 class="cn" id="h-num" data-split><span class="ln">A $20M residence,</span><span class="ln pf">by the numbers.</span></h2>
+    <div class="ledger" id="ledger">
+      <div class="lr"><p class="lb">Residence value</p><p class="vl"><b class="cn">$20M</b></p><div class="tr"><i class="bar b-val" style="--w:100%"></i></div></div>
+      <div class="lr"><p class="lb gp">GPA position</p><p class="vl"><b class="cn gp">about $8M</b></p><div class="tr"><i class="bar b-gpa" style="--w:40%"></i></div><small class="sm">Planning range 35–50% of residence value; 40% in this example.</small></div>
+      <div class="lr"><p class="lb">Home fee</p><p class="vl"><b class="cn">10% a year</b><small>About $166,667 a month</small></p><div class="tr"><i class="bar b-fee" style="--w:10%"></i></div></div>
+      <div class="lr"><p class="lb">Conventional ownership</p><p class="vl"><b class="cn">about 3% a year</b><small>About $50,000 a month</small></p><div class="tr"><i class="bar b-con" style="--w:3%"></i></div></div>
+    </div>
+    <p class="note pf">A lower initial capital commitment does not mean lower ongoing fees. Illustration only, not an offer.</p>
+  </div>
+</section>
+
+<section class="fee" id="s4f" aria-labelledby="h-fee" data-theme="light" data-note="05 What the fee covers|Экран по вашему скрину: заголовок сверху, слева фото, справа нумерованный список из шести пунктов с линиями; под ним три варианта и фраза «Do not assume…». Это 5-й экран, которого не было в списке.">
+  <div class="grid">
+    <h2 class="cn" id="h-fee" data-split><span class="ln">What the fee</span><span class="ln pf">covers.</span></h2>
+    <div class="ph" id="fph"><img src="img/home-05-villa-900.jpg" alt=""></div>
+    <div class="fr">
+      <p class="lead">The fee is intended to cover agreed property expenses and management services.</p>
+      <ol class="fl2" id="fl2"><li><b>01</b>Taxes</li><li><b>02</b>Insurance</li><li><b>03</b>Maintenance</li><li><b>04</b>Staff</li><li><b>05</b>Utilities</li><li><b>06</b>Repairs and improvements</li></ol>
+    </div>
+    <div class="fb">
+      <p class="cap2">Each is set in your service schedule as:</p>
+      <ul class="opt" id="opt"><li><i></i>Included</li><li><i></i>Coordinated at extra cost</li><li><i></i>Your responsibility</li></ul>
+      <p class="warn pf" id="warn">Do not assume every expense is included.</p>
     </div>
   </div>
 </section>
@@ -193,6 +311,41 @@ h1,h2,h3{font-weight:400}
     <div class="tick" aria-hidden="true"><i id="tk"></i></div>
   </div>
   <div class="after grid"><p>Gia and human estate professionals are designed to coordinate household staff, contractors, maintenance, equipment and estate administration. You may also explore other qualifying residences as your needs change, subject to availability and new agreements.</p><div class="go"><a class="btn" href="#">Explore Estate Management</a></div></div>
+</section>
+
+<section class="loc" id="s4h" aria-label="Residences, locations" data-theme="light" data-note="06 Residences · Locations|Горизонтальная лента как в референсе ERA: прокрутка вниз двигает ленту вбок, названия Texas и Minnesota огромные и налезают на фото, фото на разной высоте, следующая композиция появляется до ухода предыдущей. На телефоне вертикально.">
+  <div class="hv" id="hv"><div class="ht" id="ht">
+    <div class="sc s0"><p class="k2">Residences · Locations</p><h2 class="cn" id="h-loc" data-split><span class="ln">Distinctive places.</span><span class="ln pf">Different ways to live.</span></h2><figure class="fg f0"><img src="img/home-05-villa-900.jpg" alt=""></figure></div>
+    <div class="sc s1"><figure class="fg f1"><img src="img/coll-coastal-1600.jpg" alt=""></figure><figure class="fg f1b"><img src="img/home-05-retreat-900.jpg" alt=""></figure><h3 class="cn pl-n" id="h-l1" data-split><span class="ln">Texas</span></h3><span class="no">01</span></div>
+    <div class="sc s2"><figure class="fg f2"><img src="img/home-05-city-900.jpg" alt=""></figure><figure class="fg f2b"><img src="img/coll-urban-1600.jpg" alt=""></figure><h3 class="cn pl-n" id="h-l2" data-split><span class="ln">Minnesota</span></h3><span class="no">02</span></div>
+    <div class="sc s3"><figure class="fg f3"><img src="img/home-05-villa-900.jpg" alt=""></figure><figure class="fg f3b"><img src="img/home-03-1122.jpg" alt=""></figure><h3 class="cn pl-n" id="h-l3" data-split><span class="ln">Colorado</span></h3><span class="no">03</span></div>
+    <div class="sc s4"><figure class="fg f4"><img src="img/home-06-1600.jpg" alt=""></figure><figure class="fg f4b"><img src="img/home-05-retreat-900.jpg" alt=""></figure><h3 class="cn pl-n" id="h-l4" data-split><span class="ln">Florida</span></h3><span class="no">04</span></div>
+  </div><i class="hp" id="hp" aria-hidden="true"></i></div>
+</section>
+
+<section class="own" id="s4o" aria-labelledby="h-own" data-theme="dark" data-note="Who owns what|Тёмный экран по вашему эскизу: заголовок, широкое фото, от него линия-скобка расходится на две колонки (владение недвижимостью и права проживания). Ниже тонкая линия и отдельно «Separately» про GPA. Подписи колонок из вашего эскиза.">
+  <div class="grid">
+    <h2 class="cn" id="h-own" data-split><span class="ln">Who owns</span><span class="ln pf">what.</span></h2>
+    <div class="ph" id="oph"><img src="img/coll-urban-1600.jpg" alt=""></div>
+    <div class="br" id="br" aria-hidden="true"><i class="v0"></i><i class="hb"></i><i class="d1"></i><i class="d2"></i></div>
+    <div class="two">
+      <div class="oc"><p class="ol">Property ownership</p><h3 class="cn">Glonari Properties</h3><p>Holds title to the residence.</p></div>
+      <div class="oc"><p class="ol">Residential rights</p><h3 class="cn">You</h3><p>Receive contractual occupancy and included services, not a deed.</p></div>
+    </div>
+    <div class="sepr" id="sepr"><i class="rl"></i><h3 class="pf">Separately.</h3><p>Your GPA is a corporate investment.</p></div>
+  </div>
+</section>
+
+<section class="leave" id="s4l" aria-labelledby="h-lv" data-theme="light" data-note="04c If you move or leave|Светлый экран: широкое фото открывается слева направо. Под ним заголовок, путь из трёх условий прорисовывается линией, справа отдельная заметка в рамке. Заголовок мой.">
+  <div class="grid">
+    <div class="ph" id="lph"><img src="img/home-06-1600.jpg" alt=""></div>
+    <h2 class="cn" id="h-lv" data-split><span class="ln">If you move</span><span class="ln pf">or leave.</span></h2>
+    <div class="lq">
+      <p class="big">A member may explore other qualifying homes, subject to availability, new Home terms and qualification.</p>
+      <div class="path" id="path" aria-hidden="true"><i class="pl2"></i><span>Availability</span><span>New Home terms</span><span>Qualification</span></div>
+    </div>
+    <p class="lnote" id="lnote">Ending a Home agreement does not automatically redeem GPA or guarantee resale.</p>
+  </div>
 </section>
 
 <section class="inv" id="s5" aria-labelledby="h-inv" data-theme="dark" data-note="05 Private Invitation|Тёмная полоса приглашения: только типографика по центру и две кнопки.">
@@ -236,16 +389,37 @@ gsap.matchMedia().add('(min-width:901px)',()=>{
  gsap.fromTo('.beyond .tall',{y:90},{y:-70,ease:'none',scrollTrigger:{trigger:'.beyond',start:'top bottom',end:'bottom top',scrub:true}});
  gsap.fromTo('.beyond .tall img',{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:'.tall',start:'top bottom',end:'bottom top',scrub:true}})});
 gsap.from('#say',{opacity:0,x:-30,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#say',start:'top 88%',toggleActions:'play none none reverse'}});
-/* gallery rail */
-gsap.matchMedia().add('(min-width:901px)',()=>{
- const tr=$('#track');const dist=()=>Math.max(0,tr.scrollWidth-innerWidth+ (innerWidth*.04));
- gsap.fromTo(tr,{x:()=>innerWidth*.12},{x:()=>-dist()*.55,ease:'none',scrollTrigger:{trigger:'#rail',start:'top bottom',end:'bottom top',scrub:true,invalidateOnRefresh:true}})});
 /* 03 split screen */
 rise('h-cap','#h-cap','top 85%');
 {const st={trigger:'.pl',start:'top 88%',end:'top 50%',scrub:true};gsap.fromTo('.pl i:first-child',{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:st});gsap.fromTo('.pl i:last-child',{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{...st,start:'top 80%',end:'top 38%'}});
  gsap.from('.cap .s1',{opacity:0,y:30,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.s1',start:'top 88%',toggleActions:'play none none reverse'}});
- $$('.cap .s2 p').forEach(p=>gsap.from(p,{opacity:0,y:24,duration:.8,ease:'power3.out',scrollTrigger:{trigger:p,start:'top 92%',toggleActions:'play none none reverse'}}));
- gsap.fromTo('.cap .cl img',{scale:1.14},{scale:1,ease:'none',scrollTrigger:{trigger:'.cap',start:'top bottom',end:'bottom bottom',scrub:true}})}
+ $$('.cap .cf,.cap .dis').forEach(p=>gsap.from(p,{opacity:0,y:28,duration:.9,ease:'power3.out',scrollTrigger:{trigger:p,start:'top 92%',toggleActions:'play none none reverse'}}));
+ gsap.fromTo('.cap .cl img',{scale:1.1},{scale:1,ease:'none',scrollTrigger:{trigger:'.cap',start:'top bottom',end:'bottom bottom',scrub:true}})}
+
+/* photo pause */
+gsap.fromTo('.gap img',{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:'.gap',start:'top bottom',end:'bottom top',scrub:true}});
+/* 03a numbers: one trigger, one movement */
+rise('h-num','#h-num','top 82%');
+{const t=gsap.timeline({scrollTrigger:{trigger:'.numsec',start:'top 62%',toggleActions:'play none none reverse'}});
+  t.from('.ledger .bar',{scaleX:0,duration:1.2,stagger:.18,ease:'power3.out'},.2)
+  .from('.ledger .vl,.ledger .lb',{opacity:0,y:16,duration:.7,stagger:.05,ease:'power3.out'},.4)
+  .from('.numsec .note',{opacity:0,y:16,duration:.7,ease:'power3.out'},1)}
+/* 04a fee */
+rise('h-fee','#h-fee','top 85%');
+{gsap.from('#fl2 li',{opacity:0,y:20,duration:.7,stagger:.09,ease:'power3.out',scrollTrigger:{trigger:'#fl2',start:'top 85%',toggleActions:'play none none reverse'}});gsap.from('#opt li',{opacity:0,y:16,duration:.7,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'#opt',start:'top 92%',toggleActions:'play none none reverse'}});
+ gsap.from('#warn',{opacity:0,y:20,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#warn',start:'top 92%',toggleActions:'play none none reverse'}})}
+/* 04b own */
+rise('h-own','#h-own','top 85%');
+{gsap.set('#oph',{clipPath:'inset(0 100% 0 0)'});gsap.to('#oph',{clipPath:'inset(0 0% 0 0)',duration:1.3,ease:'power2.inOut',scrollTrigger:{trigger:'#oph',start:'top 88%',toggleActions:'play none none reverse'}});
+ const t=gsap.timeline({scrollTrigger:{trigger:'#br',start:'top 92%',toggleActions:'play none none reverse'}});
+ t.from('.br .v0',{scaleY:0,duration:.4,ease:'power2.out'}).from('.br .hb',{scaleX:0,duration:.6,ease:'power2.inOut'}).from('.br .d1,.br .d2',{scaleY:0,duration:.4,ease:'power2.out'}).from('.oc',{opacity:0,y:20,duration:.7,stagger:.12,ease:'power3.out'},'-=.2');
+ gsap.from('#sepr .rl',{scaleX:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:'#sepr',start:'top 92%',toggleActions:'play none none reverse'}});
+ gsap.from('#sepr h3,#sepr p',{opacity:0,y:20,duration:.8,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'#sepr',start:'top 90%',toggleActions:'play none none reverse'}})}
+/* 04c leave */
+rise('h-lv','#h-lv','top 85%');
+{gsap.set('#lph',{clipPath:'inset(0 100% 0 0)'});gsap.to('#lph',{clipPath:'inset(0 0% 0 0)',duration:1.3,ease:'power2.inOut',scrollTrigger:{trigger:'#lph',start:'top 88%',toggleActions:'play none none reverse'}});
+ gsap.from('#path .pl2',{scaleX:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'#path',start:'top 88%',toggleActions:'play none none reverse'}});
+ gsap.from('#lnote',{opacity:0,y:24,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#lnote',start:'top 90%',toggleActions:'play none none reverse'}})}
 /* 04 how: pinned on large screens */
 rise('h-how','#h-how','top 90%');
 gsap.matchMedia().add('(min-width:901px) and (min-height:640px)',()=>{
@@ -260,6 +434,17 @@ gsap.matchMedia().add('(min-width:901px) and (min-height:640px)',()=>{
  return()=>{gsap.set([...st,...$$('.st .card'),...$$('.st .num'),'#tk'],{clearProps:'all'})}});
 gsap.matchMedia().add('(max-width:900px),(max-height:639px)',()=>{gsap.set('#tk',{scaleX:1})});
 gsap.from('.how .after p, .how .after .go',{opacity:0,y:30,duration:.9,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.after',start:'top 85%',toggleActions:'play none none reverse'}});
+/* 04h locations */
+gsap.matchMedia().add('(min-width:901px) and (min-height:640px)',()=>{
+ const tr=$('#ht'),dist=()=>tr.scrollWidth-innerWidth;
+ const mv=gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#hv',start:'top top+='+$('.nav').offsetHeight,end:()=>'+='+dist()*1.15,pin:true,scrub:.7,invalidateOnRefresh:true,onUpdate:s=>$('#hp').style.setProperty('--p',s.progress)}});
+ rise('h-loc','#hv','top 80%');
+ ['h-l1','h-l2','h-l3','h-l4'].forEach(id=>{const el=$('#'+id);lines[id].forEach((cs,i)=>gsap.to(cs,{yPercent:0,duration:.9,ease:'power3.out',stagger:.03,delay:i*.12,scrollTrigger:{trigger:el,containerAnimation:mv,start:'left 88%',toggleActions:'play none none reverse'}}))});
+ $$('.loc .fg').forEach(f=>{gsap.fromTo($('img',f),{xPercent:-7},{xPercent:7,ease:'none',scrollTrigger:{trigger:f,containerAnimation:mv,start:'left right',end:'right left',scrub:true}});
+   gsap.fromTo(f,{y:40},{y:-40,ease:'none',scrollTrigger:{trigger:f,containerAnimation:mv,start:'left right',end:'right left',scrub:true}})});
+ $$('.loc .pl-n').forEach(n=>gsap.fromTo(n,{x:60},{x:-60,ease:'none',scrollTrigger:{trigger:n,containerAnimation:mv,start:'left right',end:'right left',scrub:true}}));
+});
+gsap.matchMedia().add('(max-width:900px),(max-height:639px)',()=>{['h-loc','h-l1','h-l2','h-l3','h-l4'].forEach(id=>rise(id,'#'+id,'top 88%'))});
 /* 05 inv */
 rise('h-inv','#h-inv');
 gsap.from('.inv .p, .inv .bs',{opacity:0,y:28,duration:.9,stagger:.14,ease:'power3.out',scrollTrigger:{trigger:'.inv .p',start:'top 90%',toggleActions:'play none none reverse'}});
