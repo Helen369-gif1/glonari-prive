@@ -17,7 +17,7 @@
 
 ## Members, экраны 03–04c (2026-12-10)
 - Прототипа `mem/index.html` в репозитории нет, работал по `prototype/members/index.html`: подтвердите.
-- Нет своих фото для трёх экранов: стоят временные заглушки из уже загруженных снимков Members (fee: members-03a, own: members-03b, leave: members-04c). Нужны финальные: вертикальное 4:5, широкое 21:6, широкое 21:8.
+- Нет своего фото для экрана fee (стоит временное members-03a). Нужно вертикальное 4:5. Фото own (members-04b-owns) и leave (members-04c-leave) поставлены 2026-12-10.
 - Экран-пауза (3g): в прототипе фото, на сайте видео members-gap (1920×1080, 5 с, 1,4 МБ) с постером; в прототипе была статичная картинка: оставить видео?
 - Фото members-03-capital и members-loc-* 1106×1422: мелкий исходник не увеличивал; на экранах шире 1900px желательны 1600×2060.
 - Тексты, которых нет в файле текстов (взяты из прототипа): «Illustrative example», «03 — Capital Flexibility», «Residences · Locations», «Distinctive places. Different ways to live.», названия Texas / Minnesota / Colorado / Florida, «Who owns what.», «Property ownership», «Residential rights», «If you move or leave.», «Availability», «New Home terms», «Qualification». Одобрите или поправьте.
