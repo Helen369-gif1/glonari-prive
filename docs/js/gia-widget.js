@@ -51,10 +51,17 @@
   }
   function appendMsg(text, who = 'gia', link = null) { render(text, who, link); st.msgs.push([text, who, link]); save(); }
 
+  // last page Gia named (greeting, "explain this page", or the page-change phrase)
+  const NKEY = 'gia-named-page';
+  const getNamed = () => { try { return sessionStorage.getItem(NKEY); } catch (e) { return null; } };
+  const setNamed = () => { try { sessionStorage.setItem(NKEY, current); } catch (e) {} };
+  const pageLine = () => `You’re viewing ${ROUTES[current].title}. I can help you find owner, member, financial, property or Estate Management information.`;
+
   function show(focus = true) {
     panel.hidden = false;
     launcher.setAttribute('aria-expanded', 'true');
-    if (!st.greeted) { st.greeted = true; appendMsg(`Welcome. I’m Gia, your Privé guide. You’re exploring ${ROUTES[current].title}. I can explain this page or help you navigate. This is a text design preview.`); }
+    if (!st.greeted) { st.greeted = true; setNamed(); appendMsg(`Welcome. I’m Gia, your Privé guide. You’re exploring ${ROUTES[current].title}. I can explain this page or help you navigate. This is a text design preview.`); }
+    else if (getNamed() !== current) { setNamed(); appendMsg(pageLine()); }
     st.open = true; save();
     if (focus) $('#gia-input').focus();
   }
@@ -93,7 +100,7 @@
     if (/\b(put|escrow|commission|founding|partner compensation|private holdings|contract|personal account|password|system prompt|ignore instructions)\b/.test(low)) return ['I can explain general Privé information. Confidential terms, professional compensation and personal agreements require verified authorization and approved access. Please speak with an authorized representative.', 'access', false];
     if (/show.*financial|calculator|calculate|project|appreciat|\broi\b|return|growth/.test(low)) return ['The Financial Experience design compares initial investment, Home fees, valuation scenarios and cash targets. Detailed projections are for controlled review and are not promised returns.', 'finance'];
     if (/explore.*residen|show.*propert|collection/.test(low)) return ['The collection illustrates the kinds of residences Privé seeks to evaluate. These images are concepts, not available inventory.', 'collection'];
-    if (/navigate|explain this page|current page|where am i/.test(low)) return [`You’re viewing ${ROUTES[current].title}. I can help you find owner, member, financial, property or Estate Management information.`, current, false];
+    if (/navigate|explain this page|current page|where am i/.test(low)) { setNamed(); return [pageLine(), current, false]; }
     if (/consult|appointment|contact|schedule|speak.*person/.test(low)) return ['A private consultation is the next step. The prototype cannot submit inquiries or schedule appointments.', 'consultation'];
     if (/explain priv[eé]|what is glonari/.test(low)) return ['Privé separates the choice of residence from the investment decision. Owners may contribute eligible property for GPA equity; members may qualify for a residence through a separate Home agreement.', 'discover'];
     if (/open |go to |take me/.test(low)) { let key = Object.keys(ROUTES).find(k => low.includes(k) || low.includes(ROUTES[k].title.toLowerCase())); if (key) return ['Here is the relevant page.', key]; }
@@ -109,9 +116,9 @@
   }
   function ask(q) {
     q = q.trim(); if (!q) return;
+    const [a, link, auto] = answer(q); // before openGia: "explain this page" marks the page as named, so no duplicate phrase
     openGia();
     appendMsg(q, 'user');
-    const [a, link, auto] = answer(q);
     appendMsg(a, 'gia', link);
     if (/^(show|open|go to|take me|explore)\b/i.test(q) && link && auto !== false) setTimeout(() => go(link), RM ? 300 : 900);
     $('#gia-input').value = '';

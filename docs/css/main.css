@@ -91,5 +91,30 @@ em{font-family:var(--accent);font-style:italic;text-transform:none}
 .foot-legal h2{font:600 12px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px;color:var(--champagne)}
 .foot-legal small{display:block;margin-top:16px;font-size:16px}
 @media (max-width:768px){.foot{padding-bottom:96px}}
+/* footer invitation */
+.foot-cta{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;padding-bottom:var(--section-y);margin-bottom:var(--section-y);border-bottom:1px solid #E2D7C638}
+.fc-head{grid-column:1/8}
+.fc-body{grid-column:8/13}
+.fc-k{font:500 12px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--rose-soft);margin-bottom:20px}
+.fc-h{color:var(--champagne);font-size:clamp(30px,3.6vw,56px)}
+.fc-h .ln{display:block;white-space:normal}
+.fc-h .ln:first-child{text-transform:uppercase;letter-spacing:.02em}
+.fc-h .l2{margin-top:.1em;padding-left:6vw;font:italic 400 .8em/1.15 var(--accent);color:var(--rose-soft);text-transform:none;letter-spacing:0}
+.fc-h-gia{display:none}
+body[data-foot-cta="gia"] .fc-h-default{display:none}
+body[data-foot-cta="gia"] .fc-h-gia{display:block}
+body[data-no-foot-cta] .foot-cta{display:none}
+.fc-body p{font-size:17px;line-height:1.6;color:var(--platinum);max-width:30em}
+.fc-acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.fc-w{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:top;padding:0 .14em .2em 0;margin:0 -.14em -.2em 0}
+.fc-c{display:inline-block;transform:translateY(115%);transition:transform .9s var(--ease);transition-delay:calc(var(--i) * 30ms + var(--l,0) * 120ms)}
+.foot-cta.is-in .fc-c{transform:none}
+.foot-tag{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px;margin-top:10px}
+.foot-tag .foot-line{margin-top:0}
+.foot-cons{font:400 13px/1.4 var(--sans);color:var(--rose-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.foot-cons:hover,.foot-cons:focus-visible{border-bottom-color:var(--rose-soft)}
+@media (max-width:900px){.fc-head,.fc-body{grid-column:1/13}.fc-body{margin-top:32px}.fc-h .l2{padding-left:0}}
+@media (max-width:480px){.fc-acts{flex-direction:column}.fc-acts .btn{width:100%}}
+
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

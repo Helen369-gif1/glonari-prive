@@ -4,15 +4,6 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-// corner card hides over the dark invitation and the footer
-{
-  const tag = $('#tag');
-  const dark = [$('#s5'), $('.foot')];
-  const upd = () => tag.classList.toggle('off', dark.some(e => { const r = e.getBoundingClientRect(); return r.top < innerHeight - 40 && r.bottom > 0; }));
-  addEventListener('scroll', upd, { passive: true });
-  addEventListener('resize', upd);
-  upd();
-}
 
 // hero and pause videos: reduced motion or data saver, only the poster is shown
 {

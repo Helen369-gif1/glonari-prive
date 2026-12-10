@@ -51,3 +51,9 @@
 - Шапка: «Private Access», «Meet Gia».
 - access.html: «Private access» / «Your Privé experience.» / «A separate, authorized environment for participants and selected professionals.» / «PRIVATE ACCESS · PREVIEW» / «Access is reserved for verified participants.» / «Founding invitations, partner resources, member workspaces and individual documents will be available only after secure authentication and permission checks. This prototype does not authenticate or accept credentials.» / «Request assistance» / «Talk with Gia». Закрывающий блок: «A private invitation» / «Your next chapter begins with a conversation.» / «Explore your property, your residence and your financial objectives in a confidential discussion.» / «Request a private consultation» / «Talk with Gia».
 - Панель Gia: «Gia™», «YOUR PRIVÉ GUIDE», «YOUR PRIVÉ GUIDE · PREVIEW», «Explain Privé», «Financial experience», «Explore residences», «Ask about this page…», «Text demo · Live voice/video and personal records require integration.», приветствие, ответы и «Open <title> ↗» — как в source/app.js (answer, openGia, appendMsg).
+
+## Подвал: приглашение (2026-12-10)
+Источник: Website Package v1.0, cta() / footer (prototype/gia-widget/source/app.js, index.html). Тексты дословно.
+- Блок .foot-cta на всех страницах, кроме index.html (там последняя секция уже «Your next chapter begins with a conversation.»): «A private invitation» / «Your next chapter» + «begins with a conversation.» / «Explore your property, your residence and your financial objectives in a confidential discussion.» / «Request a private consultation ↗» / «Talk with Gia».
+- consultation.html: заголовок «Prefer a conversation» + «with Gia?».
+- Строка «Exceptional Living. Intelligent Wealth.» + справа «Request a private consultation ↗».
