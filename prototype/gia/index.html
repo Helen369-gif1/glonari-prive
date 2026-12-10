@@ -1,196 +1,140 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Glonari Privé — Gia &amp; Estate Management, scroll prototype</title>
-<style>
-@font-face{font-family:Cinzel;font-weight:400;src:url(fonts/cinzel-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Cinzel;font-weight:500;src:url(fonts/cinzel-latin-500-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Playfair;font-style:italic;font-weight:400;src:url(fonts/playfair-display-latin-400-italic.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Mont;font-weight:400;src:url(fonts/montserrat-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Mont;font-weight:500;src:url(fonts/montserrat-latin-500-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Mont;font-weight:600;src:url(fonts/montserrat-latin-600-normal.woff2) format("woff2");font-display:swap}
-:root{--bg:#F4EDE2;--surface:#FBF7F0;--line:#E2D7C6;--ink:#1F1A14;--ink2:#5C5145;--obs:#0B1016;--mid:#142332;--rose:#B76E4C;--rose-soft:#D39A7B;--plat:#D9DDE3;--cham:#F3EFE6;--pad:clamp(24px,4vw,56px);--y:clamp(88px,10vw,148px);--hh:84px;--ease:cubic-bezier(.22,.61,.36,1)}
-@media(max-width:768px){:root{--hh:72px}}@media(max-width:480px){:root{--hh:64px;--pad:20px}}
-*{margin:0;padding:0;box-sizing:border-box}
-html{background:var(--obs);-webkit-text-size-adjust:100%}
-body{font:400 17px/1.65 Mont,sans-serif;color:var(--ink);background:var(--bg)}
-img{display:block;max-width:100%}a{color:inherit}ul{list-style:none}
-h1,h2,h3{font-weight:400}
-.cn{font-family:Cinzel,serif;font-weight:400;line-height:1.04}
-.pf{font-family:Playfair,serif;font-style:italic;font-weight:400;line-height:1.1;text-transform:none}
-.ln{display:block;white-space:nowrap}
-.w{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:top;padding:0 .14em .18em 0;margin:0 -.14em -.18em 0}.c{display:inline-block;will-change:transform}.pf .w{padding:0 .22em .32em 0;margin:0 -.22em -.32em 0}
-.k{display:flex;align-items:center;gap:18px;font:500 12px/1.4 Mont;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}.k:before{content:"";width:72px;height:1px;background:var(--rose);flex:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border:1px solid var(--rose);border-radius:2px;background:var(--rose);color:var(--obs);font:600 13px/1.3 Mont;letter-spacing:.06em;text-decoration:none;transition:background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease)}
-.btn:hover{background:var(--rose-soft);border-color:var(--rose-soft)}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px)}.grid>*{min-width:0}
-/* header: same as the site (solid obsidian) */
-.nav{position:fixed;inset:0 0 auto;z-index:40;height:var(--hh);background:var(--obs);color:var(--cham);border-bottom:1px solid #ffffff24}
-.nav-in{display:flex;align-items:center;gap:32px;height:100%;padding-inline:var(--pad)}
-.brand{display:grid;justify-items:center;line-height:1;text-decoration:none;margin-right:auto}
-.brand b{font:500 20px/1 Cinzel;letter-spacing:.2em;margin-right:-.2em}.brand span{font:500 9px/1 Mont;letter-spacing:.7em;margin:7px -.7em 0 0;color:var(--rose-soft)}
-.menu{display:flex;gap:clamp(18px,2vw,32px);font-size:13px;font-weight:500}.menu a{text-decoration:none;padding:8px 0;border-bottom:1px solid transparent}.menu a:hover,.menu a[aria-current]{border-color:var(--rose-soft)}
-.nav .btn{min-height:42px;padding:8px 20px}
-@media(max-width:900px){.menu{display:none}}@media(max-width:600px){.nav .btn{display:none}}
-#note{position:fixed;left:16px;bottom:16px;z-index:60;max-width:430px;background:#0B1016e6;color:var(--cham);font:400 13px/1.45 Mont,Arial,sans-serif;padding:12px 16px;border-left:3px solid var(--rose)}#note b{display:block;font:500 11px Mont,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-soft);margin-bottom:4px}
-@media(max-width:700px){#note{display:none}}
-
-
-
-.pf .w{padding:0 .22em .32em 0;margin:0 -.22em -.32em 0}
-.nt-lbl{font:500 12px/1.4 Mont;letter-spacing:.2em;text-transform:uppercase}
-.on-dark{color:var(--cham)}
-
-
-/* 01 Hero — dark, stepped headline crossing a tall photo that drops into the next screen */
-.hero{position:relative;z-index:3;min-height:100svh;background:var(--obs);color:var(--cham);padding:calc(var(--hh) + clamp(40px,9vh,110px)) var(--pad) clamp(48px,8vh,96px)}
-.hero .k{color:var(--rose-soft)}
-.hero h1{margin-top:clamp(28px,5vh,56px);position:relative;z-index:2}
-.hero h1 .l1{font-size:clamp(34px,6.3vw,112px)}
-.hero h1 .l2{font-size:clamp(34px,6.8vw,120px);color:var(--rose-soft);padding-left:7vw}
-.hero h1 .l3{font-size:clamp(34px,6.3vw,112px);padding-left:19vw}
-.hero .ph{position:absolute;z-index:1;right:var(--pad);top:calc(var(--hh) + 7vh);bottom:-13vh;width:29vw;overflow:hidden;background:#142332}
-.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
-.hero .bt{position:relative;z-index:2;margin-top:clamp(36px,7vh,80px);max-width:30em;font-size:clamp(17px,1.4vw,21px);color:#F3EFE6e0}
-.hero .btn{margin-top:28px}
-@media(max-width:900px){.hero{padding-top:calc(var(--hh) + 28px)}.hero .ph{position:relative;inset:auto;width:70%;aspect-ratio:3/4;margin:40px 0 0 auto;bottom:auto}.hero h1 .ln{white-space:normal}.hero h1 .l2,.hero h1 .l3{padding-left:0}.hero{padding-bottom:0}.hero .bt{margin-top:32px}.hero .ph{transform:translateY(12vh);margin-bottom:12vh}}
-
-/* 02 Meet Gia — a conversation set as type */
-.meet{background:var(--bg);padding:calc(var(--y) + 13vh) var(--pad) var(--y)}
-.meet h2{grid-column:1/13}
-.meet h2 .l1{font-size:clamp(36px,8.6vw,152px)}
-.meet h2 .l2{font-size:clamp(34px,7.4vw,132px);color:var(--rose);padding-left:12vw}
-.meet .p{grid-column:1/6;margin-top:clamp(32px,4vw,64px);font-size:clamp(18px,1.55vw,22px);color:var(--ink2)}
-.ask{grid-column:1/13;margin-top:clamp(48px,6vw,96px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:end}
-.ask .lbl{grid-column:1/3;font:500 12px/1.4 Mont;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
-.ask .field{min-height:1.5em;border-bottom:1px solid var(--ink);padding-bottom:.12em;font:italic 400 clamp(26px,4.4vw,76px)/1.25 Playfair;color:var(--ink);overflow:hidden;white-space:nowrap}
-.ask .cur{display:inline-block;width:2px;height:.95em;background:var(--rose);margin-left:6px;vertical-align:-.1em;animation:bl 1.05s steps(1) infinite}
-@keyframes bl{50%{opacity:0}}
-@media(max-width:900px){.meet h2 .l2{padding-left:0}.meet h2 .ln{white-space:normal}.meet .p{grid-column:1/13}.ask{grid-template-columns:1fr}.ask .lbl{grid-column:auto}.ask .field{white-space:normal}}
-@media(prefers-reduced-motion:reduce){.ask .cur{animation:none}}
-
-/* 03 Estate Experience — sticky photo, giant counter numeral, six services */
-.exp{background:var(--surface);padding:var(--y) var(--pad);border-top:1px solid var(--line)}
-.exp .stage{grid-column:1/6;position:sticky;top:calc(var(--hh) + 3vh);height:calc(100svh - var(--hh) - 6vh);align-self:start}
-.exp .ph{position:absolute;inset:0;overflow:hidden;background:#d8cdbb}
-.exp .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
-.exp .ph img.on{clip-path:inset(0 0 0 0);z-index:2}.exp .ph img.prev{clip-path:inset(0 0 0 0);z-index:1}
-.exp .cnt{position:absolute;left:0;top:-2.2em;font:500 12px/1 Mont;letter-spacing:.2em;color:var(--ink2)}
-.exp .nums{position:absolute;z-index:3;right:-9vw;bottom:-3vh;height:1.05em;width:1.6em;font:400 clamp(110px,16vw,260px)/1.05 Cinzel;color:var(--rose);overflow:hidden;pointer-events:none}
-.exp .nums span{position:absolute;inset:0;transform:translateY(105%);transition:transform .8s cubic-bezier(.7,0,.2,1)}.exp .nums span.on{transform:none}
-.exp .list{grid-column:7/13}
-.exp h2{font-size:clamp(30px,3.7vw,62px)}.exp h2 .ln{white-space:normal}.exp h2 .l2{padding-left:4vw;color:var(--rose)}
-.exp ol{list-style:none;margin-top:clamp(48px,7vh,96px)}
-.exp .it{min-height:50vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--ink);opacity:.26;transition:opacity .6s}.exp .it.on{opacity:1}
-.exp .it h3{font:400 clamp(30px,3.8vw,64px)/1.05 Cinzel}
-.exp .it p{margin-top:16px;max-width:24em;font-size:clamp(17px,1.4vw,20px);color:var(--ink2)}
-.exp .it img{display:none}
-.exp .fine{margin-top:clamp(40px,6vh,72px);max-width:34em;font:italic 400 clamp(18px,1.6vw,24px)/1.4 Playfair;color:var(--ink2);border-top:1px solid var(--ink);padding-top:20px}
-@media(max-width:900px){.exp .stage{display:none}.exp .list{grid-column:1/13}.exp .it{min-height:0;opacity:1;padding:28px 0 40px}.exp .it img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:24px}.exp h2 .ln{white-space:normal}.exp h2 .l2{padding-left:0}}
-@media(prefers-reduced-motion:reduce){.exp .ph img,.exp .nums span,.exp .it{transition:none}}
-
-/* 04 Invitation — quiet type */
-.inv{background:var(--bg);padding:calc(var(--y) * 1.1) var(--pad) calc(var(--y) * 1.3)}
-.inv h2{grid-column:1/13}
-.inv h2 .l1{font-size:clamp(46px,14vw,250px);line-height:.95}
-.inv h2 .l2{font-size:clamp(28px,6.6vw,118px);color:var(--rose);text-align:right;margin-top:-.1em}
-.inv .r{grid-column:7/13;margin-top:clamp(40px,6vw,88px);border-top:1px solid var(--ink);padding-top:24px}
-.inv .r p{font-size:clamp(18px,1.55vw,22px);color:var(--ink2);max-width:26em}.inv .r .btn{margin-top:28px}
-@media(max-width:900px){.inv h2 .ln{white-space:normal}.inv h2 .l2{text-align:left}.inv .r{grid-column:1/13}}
-
-/* footer — as on the site */
-.foot{background:var(--obs);color:var(--plat);padding:var(--y) var(--pad) 40px}
-.foot-big{font:400 clamp(44px,8vw,128px)/1 Cinzel;color:var(--cham);letter-spacing:.04em}.foot-line{margin-top:12px;font:italic 400 clamp(24px,3vw,44px)/1.1 Playfair}
-.foot-row{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-top:64px;padding-top:28px;border-top:1px solid #ffffff24;font:500 12px/1.6 Mont;letter-spacing:.14em;text-transform:uppercase}
-.foot-links{display:flex;gap:10px 28px;flex-wrap:wrap}.foot-links a{text-decoration:none}.foot-docs{display:flex;gap:10px 28px;flex-wrap:wrap}
-.foot-legal{margin-top:40px;max-width:60em}.foot-legal h2{font:600 16px Mont;color:var(--cham)}.foot-legal p{margin-top:8px;font-size:16px}.foot-legal small{display:block;margin-top:16px;font-size:16px}
-</style></head>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gia &amp; Estate Management — Glonari Privé</title>
+  <meta name="theme-color" content="#0B1016">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/gia.css">
+</head>
 <body>
-<header class="nav"><div class="nav-in"><a class="brand" href="#"><b>GLONARI</b><span>PRIVÉ</span></a>
-<nav aria-label="Main"><ul class="menu"><li><a href="#">Home</a></li><li><a href="#">Property Owners</a></li><li><a href="#">Members</a></li><li><a href="#">The Collection</a></li><li><a href="#" aria-current="page">Gia &amp; Estate Management</a></li></ul></nav>
-<a class="btn" href="#">Private Consultation</a></div></header>
-<div id="note"><b>Прототип</b><span>Листайте вниз: эффекты привязаны к прокрутке.</span></div>
+<!-- partial:header -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html" aria-label="Glonari Privé — Home"><img src="assets/img/logo-160.webp" srcset="assets/img/logo-160.webp 410w, assets/img/logo-320.webp 820w" sizes="164px" width="164" height="64" alt="Glonari Privé"></a>
+    <nav aria-label="Main">
+      <ul class="menu" id="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="owners.html">Property Owners</a></li>
+      <li><a href="members.html">Members</a></li>
+      <li><a href="collection.html">The Collection</a></li>
+      <li><a href="gia.html">Gia &amp; Estate Management</a></li>
+      <li><a class="menu-cta" href="consultation.html">Private Consultation</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="consultation.html">Private Consultation</a>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"></button>
+  </div>
+</header>
+<!-- /partial:header -->
+<div class="progress" aria-hidden="true"><i></i></div>
+<main id="main">
+  <section class="hero" id="s1" aria-labelledby="h-hero">
+    <p class="k">Gia™ — AI-Powered Estate Manager</p>
+    <h1 class="cn" id="h-hero" data-split><span class="ln l1">Enjoy your estate.</span><span class="ln pf l2">Leave the management</span><span class="ln l3">to us.</span></h1>
+    <div class="ph" id="hph"><picture><source type="image/webp" srcset="assets/img/gia-01-640.webp 640w, assets/img/gia-01-1000.webp 1000w" sizes="(max-width:900px) 70vw, 29vw"><img src="assets/img/gia-01-1000.jpg" srcset="assets/img/gia-01-640.jpg 640w, assets/img/gia-01-1000.jpg 1000w" sizes="(max-width:900px) 70vw, 29vw" width="1000" height="1250" alt="A modern stone and glass house above a lake at dusk, its windows glowing, with a terrace and pool" fetchpriority="high"></picture></div>
+    <p class="bt">Exceptional homes involve complex responsibilities. Privé brings together Gia and human estate management professionals to coordinate the residence.</p>
+    <button class="btn" type="button" data-gia-open>Talk with Gia</button>
+  </section>
 
-<main>
-<section class="hero" id="s1" aria-labelledby="h-hero" data-theme="dark" data-note="01 Hero|Тёмный экран. Заголовок ступенями пересекает высокое фото справа, фото опускается на следующий экран. Фото временное.">
-  <p class="k">Gia™ — AI-Powered Estate Manager</p>
-  <h1 class="cn" id="h-hero" data-split><span class="ln l1">Enjoy your estate.</span><span class="ln pf l2">Leave the management</span><span class="ln l3">to us.</span></h1>
-  <div class="ph" id="hph"><img src="img/home-06-1600.jpg" alt=""></div>
-  <p class="bt">Exceptional homes involve complex responsibilities. Privé brings together Gia and human estate management professionals to coordinate the residence.</p>
-  <a class="btn" href="#">Talk with Gia</a>
-</section>
-
-<section class="meet" id="s2" aria-labelledby="h-meet" data-theme="light" data-note="02 Meet Gia|Разговор как типографика: огромная фраза и строка ввода. Фразы в строке берутся из текста абзаца и печатаются по очереди, мигает курсор. Реплик нет.">
-  <div class="grid">
-    <h2 class="cn" id="h-meet" data-split><span class="ln l1">A conversation,</span><span class="ln pf l2">not a search box.</span></h2>
-    <p class="p">Gia is your intelligent guide to Glonari Privé. Ask questions about the opportunity, explore residences, understand GPA or request an explanation of the information presented on the website.</p>
-    <div class="ask">
-      <span class="lbl">Ask questions about</span>
-      <div class="field" aria-hidden="true"><span id="ty">the opportunity</span><i class="cur"></i></div>
-      <a class="btn" href="#">Start a Conversation</a>
+  <section class="meet" id="s2" aria-labelledby="h-meet">
+    <div class="grid">
+      <h2 class="cn" id="h-meet" data-split><span class="ln l1">A conversation,</span><span class="ln pf l2">not a search box.</span></h2>
+      <p class="p">Gia is your intelligent guide to Glonari Privé. Ask questions about the opportunity, explore residences, understand GPA or request an explanation of the information presented on the website.</p>
+      <div class="ask">
+        <span class="lbl" aria-hidden="true">Ask questions about</span>
+        <div class="field" aria-hidden="true"><span id="ty">the opportunity</span><i class="cur"></i></div>
+        <button class="btn" type="button" data-gia-open>Start a Conversation</button>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="exp" id="s3" aria-labelledby="h-exp" data-theme="light" data-note="03 The Estate Experience|Слева фото закреплено и меняется, на нём огромный номер выходит за край. Справа шесть услуг, активная подсвечена по прокрутке. Фото временные.">
-  <div class="grid">
-    <div class="stage" id="stage" aria-hidden="true"><span class="cnt" id="cnt">01 / 06</span><div class="ph"><img src="img/home-05-villa-900.jpg" alt="" class="on" loading="lazy"><img src="img/home-05-city-900.jpg" alt="" loading="lazy"><img src="img/home-05-retreat-900.jpg" alt="" loading="lazy"><img src="img/home-03-1122.jpg" alt="" loading="lazy"><img src="img/home-02-member-1448.jpg" alt="" loading="lazy"><img src="img/owners-04-1600.jpg" alt="" loading="lazy"></div><div class="nums"><span class="on">01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span></div></div>
-    <div class="list">
-      <h2 class="cn" id="h-exp" data-split><span class="ln l1">Thoughtful coordination</span><span class="ln pf l2">throughout your home.</span></h2>
-      <ol id="its"><li class="it on"><img src="img/home-05-villa-900.jpg" alt="" loading="lazy"><h3>Household Staff</h3><p>Scheduling, communication and coordination.</p></li><li class="it"><img src="img/home-05-city-900.jpg" alt="" loading="lazy"><h3>Maintenance</h3><p>Service schedules, maintenance history and preventive care.</p></li><li class="it"><img src="img/home-05-retreat-900.jpg" alt="" loading="lazy"><h3>Contractors</h3><p>Coordinate estimates, approved work and vendors.</p></li><li class="it"><img src="img/home-03-1122.jpg" alt="" loading="lazy"><h3>Property Systems</h3><p>Track appliances, mechanical equipment and service needs.</p></li><li class="it"><img src="img/home-02-member-1448.jpg" alt="" loading="lazy"><h3>Estate Administration</h3><p>Assist with budgets, documentation and renewal coordination.</p></li><li class="it"><img src="img/owners-04-1600.jpg" alt="" loading="lazy"><h3>Personal Preferences</h3><p>Support a residential experience tailored to your preferences.</p></li></ol>
-      <p class="fine">Gia is designed to support coordination alongside qualified human professionals. Services and responsibility for costs depend on each Home agreement.</p>
+  <div class="fr" id="pause" aria-hidden="true">
+    <div class="fv"><video id="pvid" muted loop playsinline autoplay preload="auto" poster="assets/img/gia-02-pause-poster-1600.jpg" width="1920" height="1080" tabindex="-1"><source src="assets/video/gia-02-pause.mp4" type="video/mp4"></video></div>
+  </div>
+
+  <section class="exp" id="s3" aria-labelledby="h-exp">
+    <div class="grid">
+      <div class="stage" id="stage" aria-hidden="true"><span class="cnt" id="cnt">01 / 06</span><div class="ph"><picture><source type="image/webp" srcset="assets/img/gia-03-staff-560.webp 560w, assets/img/gia-03-staff-900.webp 900w" sizes="29vw"><img class="on" src="assets/img/gia-03-staff-900.jpg" srcset="assets/img/gia-03-staff-560.jpg 560w, assets/img/gia-03-staff-900.jpg 900w" sizes="29vw" width="900" height="1125" alt=""></picture><picture><source type="image/webp" srcset="assets/img/gia-03-maintenance-560.webp 560w, assets/img/gia-03-maintenance-900.webp 900w" sizes="29vw"><img src="assets/img/gia-03-maintenance-900.jpg" srcset="assets/img/gia-03-maintenance-560.jpg 560w, assets/img/gia-03-maintenance-900.jpg 900w" sizes="29vw" width="900" height="1125" alt=""></picture><picture><source type="image/webp" srcset="assets/img/gia-03-contractors-560.webp 560w, assets/img/gia-03-contractors-900.webp 900w" sizes="29vw"><img src="assets/img/gia-03-contractors-900.jpg" srcset="assets/img/gia-03-contractors-560.jpg 560w, assets/img/gia-03-contractors-900.jpg 900w" sizes="29vw" width="900" height="1125" alt=""></picture><picture><source type="image/webp" srcset="assets/img/gia-03-systems-560.webp 560w, assets/img/gia-03-systems-900.webp 900w" sizes="29vw"><img src="assets/img/gia-03-systems-900.jpg" srcset="assets/img/gia-03-systems-560.jpg 560w, assets/img/gia-03-systems-900.jpg 900w" sizes="29vw" width="900" height="1125" alt=""></picture><picture><source type="image/webp" srcset="assets/img/gia-03-admin-560.webp 560w, assets/img/gia-03-admin-900.webp 900w" sizes="29vw"><img src="assets/img/gia-03-admin-900.jpg" srcset="assets/img/gia-03-admin-560.jpg 560w, assets/img/gia-03-admin-900.jpg 900w" sizes="29vw" width="900" height="1125" alt=""></picture><picture><source type="image/webp" srcset="assets/img/gia-03-preferences-560.webp 560w, assets/img/gia-03-preferences-900.webp 900w" sizes="29vw"><img src="assets/img/gia-03-preferences-900.jpg" srcset="assets/img/gia-03-preferences-560.jpg 560w, assets/img/gia-03-preferences-900.jpg 900w" sizes="29vw" width="900" height="1125" alt=""></picture></div><div class="nums"><span class="on">01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span></div></div>
+      <div class="list">
+        <h2 class="cn" id="h-exp" data-split><span class="ln l1">Thoughtful coordination</span><span class="ln pf l2">throughout your home.</span></h2>
+        <ol id="its"><li class="it on"><picture><source type="image/webp" srcset="assets/img/gia-03-staff-560.webp 560w, assets/img/gia-03-staff-900.webp 900w" sizes="(max-width:900px) 100vw, 29vw"><img src="assets/img/gia-03-staff-900.jpg" srcset="assets/img/gia-03-staff-560.jpg 560w, assets/img/gia-03-staff-900.jpg 900w" sizes="(max-width:900px) 100vw, 29vw" width="900" height="1125" alt="A hand arranging white hydrangeas on a set dining table beside a silver teapot, with the Eiffel Tower in the window" loading="lazy"></picture><h3>Household Staff</h3><p>Scheduling, communication and coordination.</p></li><li class="it"><picture><source type="image/webp" srcset="assets/img/gia-03-maintenance-560.webp 560w, assets/img/gia-03-maintenance-900.webp 900w" sizes="(max-width:900px) 100vw, 29vw"><img src="assets/img/gia-03-maintenance-900.jpg" srcset="assets/img/gia-03-maintenance-560.jpg 560w, assets/img/gia-03-maintenance-900.jpg 900w" sizes="(max-width:900px) 100vw, 29vw" width="900" height="1125" alt="Gloved hands pruning a potted olive tree on a stone terrace above a lake" loading="lazy"></picture><h3>Maintenance</h3><p>Service schedules, maintenance history and preventive care.</p></li><li class="it"><picture><source type="image/webp" srcset="assets/img/gia-03-contractors-560.webp 560w, assets/img/gia-03-contractors-900.webp 900w" sizes="(max-width:900px) 100vw, 29vw"><img src="assets/img/gia-03-contractors-900.jpg" srcset="assets/img/gia-03-contractors-560.jpg 560w, assets/img/gia-03-contractors-900.jpg 900w" sizes="(max-width:900px) 100vw, 29vw" width="900" height="1125" alt="A contractor measuring a wooden window frame that looks out on pine trees and a lake" loading="lazy"></picture><h3>Contractors</h3><p>Coordinate estimates, approved work and vendors.</p></li><li class="it"><picture><source type="image/webp" srcset="assets/img/gia-03-systems-560.webp 560w, assets/img/gia-03-systems-900.webp 900w" sizes="(max-width:900px) 100vw, 29vw"><img src="assets/img/gia-03-systems-900.jpg" srcset="assets/img/gia-03-systems-560.jpg 560w, assets/img/gia-03-systems-900.jpg 900w" sizes="(max-width:900px) 100vw, 29vw" width="900" height="1125" alt="A plant room with a control panel, pipework and a water heater, and a service log on a shelf" loading="lazy"></picture><h3>Property Systems</h3><p>Track appliances, mechanical equipment and service needs.</p></li><li class="it"><picture><source type="image/webp" srcset="assets/img/gia-03-admin-560.webp 560w, assets/img/gia-03-admin-900.webp 900w" sizes="(max-width:900px) 100vw, 29vw"><img src="assets/img/gia-03-admin-900.jpg" srcset="assets/img/gia-03-admin-560.jpg 560w, assets/img/gia-03-admin-900.jpg 900w" sizes="(max-width:900px) 100vw, 29vw" width="900" height="1125" alt="A walnut desk with a folder of documents, a pen and a cup of coffee beside a window over the garden" loading="lazy"></picture><h3>Estate Administration</h3><p>Assist with budgets, documentation and renewal coordination.</p></li><li class="it"><picture><source type="image/webp" srcset="assets/img/gia-03-preferences-560.webp 560w, assets/img/gia-03-preferences-900.webp 900w" sizes="(max-width:900px) 100vw, 29vw"><img src="assets/img/gia-03-preferences-900.jpg" srcset="assets/img/gia-03-preferences-560.jpg 560w, assets/img/gia-03-preferences-900.jpg 900w" sizes="(max-width:900px) 100vw, 29vw" width="900" height="1125" alt="A guest bedroom with fresh linen, a bowl of oranges and a lamp, a red maple outside the glass wall" loading="lazy"></picture><h3>Personal Preferences</h3><p>Support a residential experience tailored to your preferences.</p></li></ol>
+        <p class="fine">Gia is designed to support coordination alongside qualified human professionals. Services and responsibility for costs depend on each Home agreement.</p>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="inv" id="s4" aria-labelledby="h-inv" data-theme="light" data-note="04 Invitation|Тихий экран: огромное «More time», вторая строка курсивом справа, линия, текст и кнопка. Без фото.">
-  <div class="grid">
-    <h2 class="cn" id="h-inv" data-split><span class="ln l1">More time</span><span class="ln pf l2">to enjoy your home.</span></h2>
-    <div class="r"><p>Discover an estate experience designed around the way you want to live.</p><a class="btn" href="#">Request a Private Consultation</a></div>
-  </div>
-</section>
+  <section class="who" id="s3w" aria-labelledby="h-who">
+    <div class="grid">
+      <h2 class="cn" id="h-who" data-split><span class="ln l1">Who does</span><span class="ln pf l2">what.</span></h2>
+      <i class="who-ax" aria-hidden="true"></i>
+      <div class="who-a">
+        <div class="who-ph" id="wpa"><picture><source type="image/webp" srcset="assets/img/gia-03-admin-560.webp 560w, assets/img/gia-03-admin-900.webp 900w" sizes="(max-width:900px) 100vw, 30vw"><img src="assets/img/gia-03-admin-900.jpg" srcset="assets/img/gia-03-admin-560.jpg 560w, assets/img/gia-03-admin-900.jpg 900w" sizes="(max-width:900px) 100vw, 30vw" width="900" height="1125" alt="" loading="lazy"></picture></div>
+        <p class="who-t"><span class="cn who-s">Gia</span> coordinates requests, staff schedules, maintenance records, vendor tasks and expenses.</p>
+      </div>
+      <div class="who-b">
+        <div class="who-ph" id="wpb"><picture><source type="image/webp" srcset="assets/img/gia-03-contractors-560.webp 560w, assets/img/gia-03-contractors-900.webp 900w" sizes="(max-width:900px) 100vw, 30vw"><img src="assets/img/gia-03-contractors-900.jpg" srcset="assets/img/gia-03-contractors-560.jpg 560w, assets/img/gia-03-contractors-900.jpg 900w" sizes="(max-width:900px) 100vw, 30vw" width="900" height="1125" alt="" loading="lazy"></picture></div>
+        <p class="who-t"><span class="cn who-s">The human team</span> handles physical services, judgment and escalations.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hlp" id="s3h" aria-labelledby="h-hlp">
+    <div class="grid">
+      <h2 class="cn" id="h-hlp" data-split><span class="ln l1">Need</span><span class="ln pf l2">help?</span></h2>
+      <div class="hlp-r">
+        <p class="hlp-i hlp-1" data-hl><i aria-hidden="true"></i><span>Use your service channel or Gia.</span></p>
+        <p class="hlp-i hlp-2 pf" data-hl><i aria-hidden="true"></i><span>For immediate danger, contact local emergency services directly.</span></p>
+        <p class="hlp-i hlp-3" data-hl><i aria-hidden="true"></i><span>Gia does not approve spending beyond delegated authority.</span></p>
+        <button class="btn" type="button" data-gia-open data-hl>Talk with Gia</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="inv" id="s4" aria-labelledby="h-inv">
+    <div class="grid">
+      <h2 class="cn" id="h-inv" data-split><span class="ln l1">More time</span><span class="ln pf l2">to enjoy your home.</span></h2>
+      <div class="r"><p>Discover an estate experience designed around the way you want to live.</p><a class="btn" href="consultation.html">Request a Private Consultation</a></div>
+    </div>
+  </section>
 </main>
-<footer class="foot" data-theme="dark"><p class="foot-big">GLONARI PRIVÉ™</p><p class="foot-line">Exceptional Living. Intelligent Wealth.</p>
-<div class="foot-row"><nav class="foot-links" aria-label="Footer"><a href="#">Home</a><a href="#">Property Owners</a><a href="#">Members</a><a href="#">The Collection</a><a href="#">Gia &amp; Estate Management</a><a href="#">Private Consultation</a></nav><ul class="foot-docs"><li>Privacy Policy</li><li>Terms of Use</li><li>Investment Disclosures</li></ul></div>
-<div class="foot-legal"><h2>General Website Disclosure</h2><p>Participation is subject to property qualification, investor eligibility, applicable law and definitive agreements. GPA represents corporate equity and involves investment risk. Property imagery may be illustrative. Residential availability, investment performance and liquidity are not guaranteed.</p><small>© 2026 Glonari Properties. All rights reserved.</small></div></footer>
+<!-- partial:footer -->
+<footer class="foot">
+  <div class="container">
+    <p class="foot-big">GLONARI PRIVÉ™</p>
+    <p class="foot-line">Exceptional Living. Intelligent Wealth.</p>
+    <div class="foot-row">
+      <nav class="foot-links" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="owners.html">Property Owners</a>
+        <a href="members.html">Members</a>
+        <a href="collection.html">The Collection</a>
+        <a href="gia.html">Gia &amp; Estate Management</a>
+        <a href="consultation.html">Private Consultation</a>
+      </nav>
+      <ul class="foot-docs"><li>Privacy Policy</li><li>Terms of Use</li><li>Investment Disclosures</li></ul>
+    </div>
+    <div class="foot-legal">
+      <h2>General Website Disclosure</h2>
+      <p>Participation is subject to property qualification, investor eligibility, applicable law and definitive agreements. GPA represents corporate equity and involves investment risk. Property imagery may be illustrative. Residential availability, investment performance and liquidity are not guaranteed.</p>
+      <small>© 2026 Glonari Properties. All rights reserved.</small>
+    </div>
+  </div>
+</footer>
 
-<script src="lib/gsap.min.js"></script><script src="lib/ScrollTrigger.min.js"></script>
-<script>
-(()=>{
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const note=$('#note');
-function noteWatch(){const secs=$$('[data-note]');let cur=null;const upd=()=>{const m=innerHeight*.5;for(const x of [...secs].reverse()){const r=x.getBoundingClientRect();if(r.top<=m&&r.bottom>m){if(cur!==x){cur=x;const [a,b]=x.dataset.note.split('|');note.innerHTML='<b>'+a+'</b>'+b}break}}};addEventListener('scroll',upd,{passive:true});upd()}
-noteWatch();
-const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* 02 typed fragments from the copy */
-{const el=$('#ty');const F=['the opportunity','residences','GPA','the information presented on the website'];
- if(!RM){let i=0,n=0,dir=1,t;const tick=()=>{const w=F[i];n+=dir;el.textContent=w.slice(0,n);let d=dir>0?70:34;
-   if(dir>0&&n===w.length){dir=-1;d=1800}else if(dir<0&&n===0){dir=1;i=(i+1)%F.length;d=450}t=setTimeout(tick,d)};
-  new IntersectionObserver(e=>{clearTimeout(t);if(e[0].isIntersecting)tick()}).observe($('.ask'))}}
-/* 03 active service: photo wipe, numeral, counter (no GSAP needed) */
-{const its=$$('#its .it'),ph=$$('.exp .ph img'),nm=$$('.exp .nums span'),cn=$('#cnt');let cur=0;
- const set=i=>{if(i===cur)return;ph.forEach((p,k)=>{p.classList.remove('prev');if(k===cur)p.classList.add('prev');p.classList.toggle('on',k===i)});
-  nm.forEach((n,k)=>n.classList.toggle('on',k===i));its.forEach((x,k)=>x.classList.toggle('on',k===i));cn.textContent='0'+(i+1)+' / 06';cur=i};
- const upd=()=>{const m=innerHeight*.5;let k=0;its.forEach((x,i)=>{if(x.getBoundingClientRect().top<=m)k=i});set(k)};
- if(matchMedia('(min-width:901px)').matches){addEventListener('scroll',upd,{passive:true});upd()}}
-if(!window.gsap||RM)return;
-gsap.registerPlugin(ScrollTrigger);
-function split(h){h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());return $$('.ln',h).map(ln=>{const t=ln.textContent;ln.textContent='';ln.setAttribute('aria-hidden','true');t.split(' ').forEach((wd,i,a)=>{const w=document.createElement('span');w.className='w';[...wd].forEach(ch=>{const c=document.createElement('span');c.className='c';c.textContent=ch;w.appendChild(c)});ln.appendChild(w);if(i<a.length-1)ln.appendChild(document.createTextNode(' '))});return $$('.c',ln)})}
-const lines={};$$('[data-split]').forEach(h=>{lines[h.id]=split(h);gsap.set(lines[h.id].flat(),{yPercent:115})});
-const rise=(id,trig,start='top 82%')=>lines[id].forEach((cs,i)=>gsap.to(cs,{yPercent:0,duration:.9,ease:'power3.out',stagger:.03,delay:i*.12,scrollTrigger:{trigger:trig,start,toggleActions:'play none none reverse'}}));
-/* 01 hero: photo rises, headline by letters */
-{gsap.set('#hph',{clipPath:'inset(100% 0 0 0)'});gsap.set('#hph img',{scale:1.2});gsap.set('.hero .bt,.hero .btn,.hero .k',{autoAlpha:0,y:22});
- const tl=gsap.timeline({defaults:{ease:'power3.out'}});
- tl.to('.hero .k',{autoAlpha:1,y:0,duration:.7},0).to('#hph',{clipPath:'inset(0% 0 0 0)',duration:1.6,ease:'power2.inOut'},.2).to('#hph img',{scale:1,duration:2.2},.2);
- lines['h-hero'].forEach((c,i)=>tl.to(c,{yPercent:0,duration:.9,stagger:.03},.5+i*.18));
- tl.to('.hero .bt,.hero .btn',{autoAlpha:1,y:0,duration:.8,stagger:.12},'-=.4');
- gsap.to('#hph img',{yPercent:6,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}})}
-rise('h-meet','#h-meet','top 85%');
-gsap.from('.meet .p',{opacity:0,y:28,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.meet .p',start:'top 90%',toggleActions:'play none none reverse'}});
-gsap.from('.ask',{opacity:0,y:28,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.ask',start:'top 92%',toggleActions:'play none none reverse'}});
-rise('h-exp','#h-exp','top 85%');
-rise('h-inv','#h-inv','top 85%');
-gsap.from('.inv .r',{opacity:0,y:28,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.inv .r',start:'top 92%',toggleActions:'play none none reverse'}});
-addEventListener('load',()=>ScrollTrigger.refresh());
-})();
-</script>
-</body></html>
+<button id="gia-launch" type="button" aria-controls="gia-panel" aria-expanded="false">Talk with Gia</button>
+<aside id="gia-panel" aria-label="Gia" hidden>
+  <h2>Meet Gia</h2>
+  <p>Your intelligent Privé guide.</p>
+</aside>
+<!-- /partial:footer -->
+<script src="js/main.js" defer></script>
+<script src="lib/gsap.min.js" defer></script>
+<script src="lib/ScrollTrigger.min.js" defer></script>
+
+<script src="js/gia.js" defer></script>
+</body>
+</html>

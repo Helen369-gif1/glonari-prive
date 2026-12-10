@@ -2,6 +2,7 @@
 Last updated: 2026-12-05
 
 ## 2026-12-10
+- Gia: добавлены экраны 03w «Who does what» (section.who#s3w, тёмный) и 03h «Need help?» (section.hlp#s3h) между .exp и .inv по prototype/gia/. Фото gia-who-gia и gia-who-team (560/900, webp+jpg, 46–198 КБ) из assets-src/photos. Отступы сверху и снизу = --section-y на 1440/1024/768/375 (проверено при reduced motion). Копии в masters/retired/gia.before-who-help.*. Ждёт проверки.
 - Collection: добавлен экран 03b «How residences are evaluated» (section.eval#s3b между .pick и .inv) по prototype/collection/index.html: заголовок по буквам, арка с фото collection-eval (560/900, webp+jpg, 77–180 КБ) на всю высоту экрана, два пункта 01/02 и оговорка с розовой чертой. Отступы: padding-top --section-y, низ 0; .inv сохранил margin-top. Копии в masters/retired/collection.before-eval.*. Ждёт проверки.
 
 ## 2026-12-09

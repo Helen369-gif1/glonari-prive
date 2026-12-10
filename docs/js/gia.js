@@ -112,6 +112,27 @@ if (window.gsap && window.ScrollTrigger && !RM) {
   }
 
   rise('h-exp', '#h-exp');
+  // 03w who does what: axis draws down with scroll, photos open from below, right side drifts up
+  rise('h-who', '#h-who');
+  gsap.fromTo('.who-ax', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.who', start: 'top 55%', end: 'bottom 85%', scrub: true } });
+  ['#wpa', '#wpb'].forEach(id => {
+    gsap.fromTo(id, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.3, ease: 'power2.inOut', scrollTrigger: { trigger: id, start: 'top 85%', toggleActions: 'play none none reverse' } });
+    gsap.fromTo(id + ' img', { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: id, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+  fade('.who-a .who-t'); fade('.who-b .who-t');
+  gsap.matchMedia().add('(min-width: 901px)', () => {
+    gsap.fromTo('.who-b', { y: 80 }, { y: -40, ease: 'none', scrollTrigger: { trigger: '.who', start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  // 03h need help: lines draw left to right, each statement rises after its line
+  rise('h-hlp', '#h-hlp');
+  $$('[data-hl]').forEach(el => {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' } });
+    const ln = $('i', el);
+    if (ln) tl.from(ln, { scaleX: 0, duration: .9, ease: 'power3.inOut' });
+    tl.from(ln ? $('span', el) : el, { opacity: 0, y: 18, duration: .7, ease: 'power3.out' }, ln ? '-=.35' : 0);
+  });
+
   rise('h-inv', '#h-inv');
   fade('.inv .r');
   addEventListener('load', () => ScrollTrigger.refresh());
