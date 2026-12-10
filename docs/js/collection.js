@@ -65,6 +65,13 @@ if (window.gsap && window.ScrollTrigger) {
     reveal('.pick .p', { opacity: 0, y: 28 }, '.pick .p', 'top 90%');
     reveal('.pick .cta', { opacity: 0, y: 20 }, '.pick .cta', 'top 95%', { duration: .8 });
 
+    // 03b evaluation: the arch opens from the bottom, the two halves and the note rise in turn
+    rise('h-eval', '#h-eval');
+    gsap.set('#evarch .in', { clipPath: 'inset(100% 0 0 0)' });
+    gsap.to('#evarch .in', { clipPath: 'inset(0% 0 0 0)', duration: 1.4, ease: 'power2.inOut', scrollTrigger: { trigger: '#evarch', start: 'top 85%', toggleActions: 'play none none reverse' } });
+    gsap.fromTo('#evarch img', { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#evarch', start: 'top bottom', end: 'bottom top', scrub: true } });
+    $$('[data-ev]').forEach(el => reveal(el, { opacity: 0, y: 28 }, el, 'top 90%'));
+
     // 04 invitation: opens from an arch to the full frame
     rise('h-inv', '#h-inv', 'top 85%');
     gsap.fromTo('#ibg', { clipPath: 'inset(12% 30% 0% 30% round 999px 999px 0 0)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0 0)', ease: 'none', scrollTrigger: { trigger: '.inv', start: 'top 85%', end: 'top 10%', scrub: true } });

@@ -1,0 +1,77 @@
+/* Gia & Estate Management. Every finished layout lives here; gia.js only plays towards it. */
+:root{--gap-scene:clamp(120px,16vw,240px)}
+.pf{font-family:var(--accent);font-style:italic;font-weight:400;line-height:1.1;text-transform:none}
+.cn{font-family:var(--display);font-weight:400;line-height:1.04}
+.ln{display:block;white-space:nowrap}
+.chw{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:top;padding:0 .14em .18em 0;margin:0 -.14em -.18em 0}
+.pf .chw{padding:0 .22em .32em 0;margin:0 -.22em -.32em 0}
+.chc{display:inline-block;will-change:transform}
+.k{display:flex;align-items:center;gap:18px;font:500 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.k::before{content:"";width:72px;height:1px;background:var(--rose);flex:none}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px)}
+.grid>*{min-width:0}
+
+/* 01 Hero — dark, stepped headline crossing a tall photo that drops onto the next screen */
+.hero{position:relative;z-index:3;min-height:100svh;background:var(--obsidian);color:var(--champagne);padding:calc(var(--header-h) + clamp(40px,9vh,110px)) var(--page-pad) clamp(48px,8vh,96px)}
+.hero .k{color:var(--rose-soft)}
+.hero h1{margin-top:clamp(28px,5vh,56px);position:relative;z-index:2;font-size:inherit}
+.hero h1 .l1{font-size:clamp(34px,6.3vw,112px)}
+.hero h1 .l2{font-size:clamp(34px,6.8vw,120px);color:var(--rose-soft);padding-left:7vw}
+.hero h1 .l3{font-size:clamp(34px,6.3vw,112px);padding-left:19vw}
+.hero .ph{position:absolute;z-index:1;right:var(--page-pad);top:calc(var(--header-h) + 7vh);bottom:-13vh;width:29vw;overflow:hidden;background:var(--midnight)}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.hero .bt{position:relative;z-index:2;margin-top:clamp(36px,7vh,80px);max-width:30em;font-size:clamp(17px,1.4vw,21px);color:#F3EFE6e0}
+.hero .btn{position:relative;z-index:2;margin-top:28px}
+@media(max-width:900px){.hero{padding-top:calc(var(--header-h) + 28px);padding-bottom:0}.hero h1 .ln{white-space:normal}.hero h1 .l2,.hero h1 .l3{padding-left:0}.hero .bt{margin-top:32px}.hero .ph{position:relative;inset:auto;width:70%;aspect-ratio:3/4;margin:40px 0 12vh auto;transform:translateY(12vh)}}
+
+/* 02 Meet Gia — a conversation set as type */
+.meet{background:var(--bg);padding:calc(var(--section-y) + 13vh) var(--page-pad) 0}
+.meet h2{grid-column:1/13}
+.meet h2 .l1{font-size:clamp(36px,8.6vw,152px)}
+.meet h2 .l2{font-size:clamp(34px,7.4vw,132px);color:var(--rose);padding-left:12vw}
+.meet .p{grid-column:1/6;margin-top:clamp(32px,4vw,64px);font-size:clamp(18px,1.55vw,22px);color:var(--ink-2)}
+.ask{grid-column:1/13;margin-top:clamp(48px,6vw,96px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:end}
+.ask .lbl{grid-column:1/3;font:500 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.ask .field{min-height:1.5em;border-bottom:1px solid var(--ink);padding-bottom:.12em;font:italic 400 clamp(26px,4.4vw,76px)/1.25 var(--accent);color:var(--ink);overflow:hidden;white-space:nowrap}
+.ask .cur{display:inline-block;width:2px;height:.95em;background:var(--rose);margin-left:6px;vertical-align:-.1em;animation:bl 1.05s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+@media(max-width:900px){.meet h2 .l2{padding-left:0}.meet h2 .ln{white-space:normal}.meet .p{grid-column:1/13}.ask{grid-template-columns:1fr}.ask .lbl{grid-column:auto}.ask .field{white-space:normal}.ask .btn{justify-self:start}}
+@media(prefers-reduced-motion:reduce){.ask .cur{animation:none}}
+
+/* pause between 02 and 03 — video opens from an inset frame while scrolling */
+.fr{margin-top:var(--gap-scene);height:min(94svh,900px);width:100%;background:var(--obsidian);overflow:hidden}
+.fr .fv{width:100%;height:100%;overflow:hidden}
+.fr video{width:100%;height:100%;object-fit:cover}
+
+/* 03 The Estate Experience — sticky photo stack, giant numeral, six services */
+.exp{background:var(--surface);padding:calc(var(--gap-scene) + 40px) var(--page-pad) var(--section-y)}
+.exp .stage{grid-column:1/6;position:sticky;top:calc(var(--header-h) + 3vh);height:calc(100svh - var(--header-h) - 6vh);align-self:start}
+.exp .ph{position:absolute;inset:0;z-index:1;overflow:hidden;background:var(--surface)}
+.exp .ph picture{position:absolute;inset:0}
+.exp .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0)}
+.exp .ph picture:first-child img{clip-path:inset(0)}
+.exp .cnt{position:absolute;left:0;top:-2.2em;font:500 12px/1 var(--sans);letter-spacing:.2em;color:var(--ink-2)}
+.exp .nums{position:absolute;z-index:3;right:-9vw;bottom:-3vh;height:1.05em;width:1.6em;font:400 clamp(110px,16vw,260px)/1.05 var(--display);color:var(--rose);overflow:hidden;pointer-events:none}
+.exp .nums span{position:absolute;inset:0;transform:translateY(105%);transition:transform .8s cubic-bezier(.7,0,.2,1)}
+.exp .nums span.on{transform:none}
+.exp .list{grid-column:7/13}
+.exp h2{font-size:clamp(30px,3.7vw,62px)}.exp h2 .ln{white-space:normal}.exp h2 .l2{padding-left:4vw;color:var(--rose)}
+.exp ol{margin-top:clamp(48px,7vh,96px)}
+.exp .it{min-height:50vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--ink);opacity:.26;transition:opacity .6s}
+.exp .it.on{opacity:1}
+.exp .it picture{display:none}
+.exp .it h3{font:400 clamp(30px,3.8vw,64px)/1.05 var(--display)}
+.exp .it p{margin-top:16px;max-width:24em;font-size:clamp(17px,1.4vw,20px);color:var(--ink-2)}
+.exp .fine{margin-top:clamp(40px,6vh,72px);max-width:34em;font:italic 400 clamp(18px,1.6vw,24px)/1.4 var(--accent);color:var(--ink-2);border-top:1px solid var(--ink);padding-top:20px}
+@media(max-width:900px){.exp .stage{display:none}.exp .list{grid-column:1/13}.exp .it{min-height:0;opacity:1;padding:28px 0 40px}.exp .it picture{display:block;margin-bottom:24px}.exp .it img{width:100%;aspect-ratio:4/5;object-fit:cover}.exp h2 .l2{padding-left:0}}
+@media(prefers-reduced-motion:reduce){.exp .nums span,.exp .it{transition:none}}
+
+/* 04 Invitation — quiet type */
+.inv{background:var(--bg);padding:calc(var(--section-y)*1.1) var(--page-pad) calc(var(--section-y)*1.3)}
+.inv h2{grid-column:1/13}
+.inv h2 .l1{font-size:clamp(46px,14vw,250px);line-height:.95}
+.inv h2 .l2{font-size:clamp(28px,6.6vw,118px);color:var(--rose);text-align:right;margin-top:-.1em}
+.inv .r{grid-column:7/13;margin-top:clamp(40px,6vw,88px);border-top:1px solid var(--ink);padding-top:24px}
+.inv .r p{font-size:clamp(18px,1.55vw,22px);color:var(--ink-2);max-width:26em}
+.inv .r .btn{margin-top:28px}
+@media(max-width:900px){.inv h2 .ln{white-space:normal}.inv h2 .l2{text-align:left}.inv .r{grid-column:1/13}}

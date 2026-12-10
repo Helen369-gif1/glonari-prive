@@ -1,6 +1,9 @@
 # Glonari Privé — Project Status
 Last updated: 2026-12-05
 
+## 2026-12-10
+- Collection: добавлен экран 03b «How residences are evaluated» (section.eval#s3b между .pick и .inv) по prototype/collection/index.html: заголовок по буквам, арка с фото collection-eval (560/900, webp+jpg, 77–180 КБ) на всю высоту экрана, два пункта 01/02 и оговорка с розовой чертой. Отступы: padding-top --section-y, низ 0; .inv сохранил margin-top. Копии в masters/retired/collection.before-eval.*. Ждёт проверки.
+
 ## 2026-12-09
 - Home обновлена по новому прототипу: hero (подзаголовок, две колонки «фраза + кнопка» → owners/members), новый 01b «How it works» (заходит на hero на 14vh, дымка на hero), 02 без перекрытия (верх 0.6 --section-y), новый 02b «Plain answers» перед «Quiet Constraint». Тексты перенесены в Glonari_Prive_Website_Copy_Final_EN.md, SITE-STRUCTURE и OPEN-QUESTIONS обновлены. Копии в masters/retired/*before-howitworks*. Ждёт проверки.
 - Consultation построена (docs/consultation.html, css/consultation.css, js/consultation.js) по prototype/consultation/index.html: 01 тёмный кадр с фото consultation-01, 02 форма-макет (радио-варианты крупным шрифтом, поля одной линией), поддержка ?interest=. Копия заглушки в masters/retired/consultation.before-consultation-page.html. SITE-STRUCTURE обновлён. Ждёт проверки.

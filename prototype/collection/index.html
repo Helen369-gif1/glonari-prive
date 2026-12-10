@@ -1,232 +1,130 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Glonari Privé — The Collection, scroll prototype</title>
-<style>
-@font-face{font-family:Cinzel;font-weight:400;src:url(fonts/cinzel-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Cinzel;font-weight:500;src:url(fonts/cinzel-latin-500-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Playfair;font-style:italic;font-weight:400;src:url(fonts/playfair-display-latin-400-italic.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Mont;font-weight:400;src:url(fonts/montserrat-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Mont;font-weight:500;src:url(fonts/montserrat-latin-500-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Mont;font-weight:600;src:url(fonts/montserrat-latin-600-normal.woff2) format("woff2");font-display:swap}
-:root{--bg:#F4EDE2;--surface:#FBF7F0;--line:#E2D7C6;--ink:#1F1A14;--ink2:#5C5145;--obs:#0B1016;--mid:#142332;--rose:#B76E4C;--rose-soft:#D39A7B;--plat:#D9DDE3;--cham:#F3EFE6;--pad:clamp(24px,4vw,56px);--y:clamp(88px,10vw,148px);--hh:84px;--ease:cubic-bezier(.22,.61,.36,1)}
-@media(max-width:768px){:root{--hh:72px}}@media(max-width:480px){:root{--hh:64px;--pad:20px}}
-*{margin:0;padding:0;box-sizing:border-box}
-html{background:var(--obs);-webkit-text-size-adjust:100%}
-body{font:400 17px/1.65 Mont,sans-serif;color:var(--ink);background:var(--bg)}
-img{display:block;max-width:100%}a{color:inherit}ul{list-style:none}
-h1,h2,h3{font-weight:400}
-.cn{font-family:Cinzel,serif;font-weight:400;line-height:1.04}
-.pf{font-family:Playfair,serif;font-style:italic;font-weight:400;line-height:1.1;text-transform:none}
-.ln{display:block;white-space:nowrap}
-.w{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:top;padding:0 .14em .18em 0;margin:0 -.14em -.18em 0}.c{display:inline-block;will-change:transform}.pf .w{padding:0 .22em .32em 0;margin:0 -.22em -.32em 0}
-.k{display:flex;align-items:center;gap:18px;font:500 12px/1.4 Mont;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}.k:before{content:"";width:72px;height:1px;background:var(--rose);flex:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border:1px solid var(--rose);border-radius:2px;background:var(--rose);color:var(--obs);font:600 13px/1.3 Mont;letter-spacing:.06em;text-decoration:none;transition:background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease)}
-.btn:hover{background:var(--rose-soft);border-color:var(--rose-soft)}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px)}.grid>*{min-width:0}
-/* header: same as the site (solid obsidian) */
-.nav{position:fixed;inset:0 0 auto;z-index:40;height:var(--hh);background:var(--obs);color:var(--cham);border-bottom:1px solid #ffffff24}
-.nav-in{display:flex;align-items:center;gap:32px;height:100%;padding-inline:var(--pad)}
-.brand{display:grid;justify-items:center;line-height:1;text-decoration:none;margin-right:auto}
-.brand b{font:500 20px/1 Cinzel;letter-spacing:.2em;margin-right:-.2em}.brand span{font:500 9px/1 Mont;letter-spacing:.7em;margin:7px -.7em 0 0;color:var(--rose-soft)}
-.menu{display:flex;gap:clamp(18px,2vw,32px);font-size:13px;font-weight:500}.menu a{text-decoration:none;padding:8px 0;border-bottom:1px solid transparent}.menu a:hover,.menu a[aria-current]{border-color:var(--rose-soft)}
-.nav .btn{min-height:42px;padding:8px 20px}
-@media(max-width:900px){.menu{display:none}}@media(max-width:600px){.nav .btn{display:none}}
-#note{position:fixed;left:16px;bottom:16px;z-index:60;max-width:430px;background:#0B1016e6;color:var(--cham);font:400 13px/1.45 Mont,Arial,sans-serif;padding:12px 16px;border-left:3px solid var(--rose)}#note b{display:block;font:500 11px Mont,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-soft);margin-bottom:4px}
-@media(max-width:700px){#note{display:none}}
-
-
-
-.pf .w{padding:0 .22em .32em 0;margin:0 -.22em -.32em 0}
-.nt-lbl{font:500 12px/1.4 Mont;letter-spacing:.2em;text-transform:uppercase}
-.on-dark{color:var(--cham)}
-
-/* 01 Hero — light, arch-topped photo on the left, four-line headline on the right */
-.hero{position:relative;min-height:100svh;background:var(--bg);overflow:hidden;padding:calc(var(--hh) + clamp(24px,4vh,48px)) var(--pad) clamp(32px,5vh,56px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px);align-items:end}
-.arch{grid-column:1/6;grid-row:1;align-self:stretch;position:relative;min-height:calc(100svh - var(--hh) - clamp(56px,9vh,104px))}
-.arch .in{position:absolute;inset:0;border-radius:999px 999px 0 0;overflow:hidden;background:#cdbfa8}
-.arch .in video,.arch .in img{width:100%;height:100%;object-fit:cover}
-.arch:before{content:"";position:absolute;inset:-14px -14px 0 -14px;border:1px solid var(--rose);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
-.hero .tx{grid-column:6/13;grid-row:1;padding-left:clamp(0px,2vw,32px);align-self:end}
-.hero h1{font-size:clamp(38px,6.1vw,104px)}.hero h1 .ln+.ln{margin-top:.02em}.hero h1 .l3{padding-left:3.2vw}.hero h1 .l4{padding-left:6.4vw}
-.hero h1 .pf{font-size:.96em}
-.hero .sub{margin-top:clamp(28px,3vw,44px);font-size:clamp(20px,1.9vw,28px);color:var(--ink2);max-width:22em}
-.hero .btn{margin-top:clamp(24px,2.6vw,36px)}
-@media(max-width:900px){.hero{display:block;min-height:0;padding-top:calc(var(--hh) + 36px)}.arch{min-height:0;aspect-ratio:3/4;margin:0 14px 40px}.hero h1 .ln{white-space:normal}.hero h1 .l3,.hero h1 .l4{padding-left:0}.hero h1{font-size:clamp(38px,11vw,72px)}}
-
-/* 02 The Collection — dark, pinned, the page travels sideways */
-.coll{background:var(--obs);color:var(--cham);position:relative}
-.pin{position:relative;height:calc(100svh - var(--hh));overflow:hidden}
-.track{display:flex;height:100%;width:max-content;will-change:transform}
-.pn{flex:none;width:100vw;height:100%;position:relative}
-.pn .ph{position:absolute;overflow:hidden;background:#142332}.pn .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.pn .tt{position:absolute;z-index:3}
-.pn h3{font:400 clamp(32px,5.2vw,92px)/.98 Cinzel;letter-spacing:.02em;text-shadow:0 2px 28px #0B1016aa}
-.pn h3 .cap{display:block}
-.pn .st{margin-top:.5em;font:italic 400 clamp(20px,2.1vw,34px)/1.15 'Playfair Display',serif;color:var(--rose-soft)}
-.pn .ds{position:absolute;z-index:3;font-size:clamp(16px,1.35vw,20px);line-height:1.6;color:var(--plat);max-width:19em}
-.pn .no{position:absolute;z-index:2;font:400 clamp(120px,22vw,340px)/.8 Cinzel;color:#ffffff12;letter-spacing:-.02em;pointer-events:none}
-.p0{display:flex;align-items:center;padding:0 var(--pad)}.p0 h2{font-size:clamp(40px,7.2vw,124px);max-width:11em}.p0 h2 .ln+.ln{padding-left:6vw;color:var(--rose-soft)}
-.p0 .ar{position:absolute;right:var(--pad);bottom:clamp(40px,8vh,88px);display:flex;align-items:center;gap:16px;font:500 12px Mont;letter-spacing:.2em;text-transform:uppercase;color:var(--plat)}.p0 .ar:after{content:"";width:96px;height:1px;background:var(--rose)}
-/* panel 1 coastal: wide photo left, title crossing its lower edge, small detail on the right */
-.p1 .m{left:var(--pad);top:9vh;width:56vw;height:64vh}
-.p1 .tt{left:calc(var(--pad) + 20vw);bottom:6vh}
-.p1 .d{left:72vw;top:52vh;width:13vw;aspect-ratio:3/4;z-index:2}
-.p1 .ds{left:68vw;top:14vh}
-.p1 .no{right:3vw;top:1vh}
-/* panel 2 urban: tall arch, title to the right, detail bottom-left */
-.p2 .m{left:20vw;top:8vh;width:26vw;height:78vh;border-radius:999px 999px 0 0}
-.p2 .tt{left:52vw;top:11vh}
-.p2 .ds{left:52vw;top:52vh}
-.p2 .d{left:7vw;top:54vh;width:11vw;aspect-ratio:3/4;z-index:2}
-.p2 .no{left:var(--pad);top:2vh}
-/* panel 3 retreat: photo bleeds off the right edge, title crosses its left edge */
-.p3 .m{left:34vw;top:10vh;width:66vw;height:70vh}
-.p3 .tt{left:var(--pad);top:11vh}
-.p3 .ds{left:var(--pad);top:50vh}
-.p3 .d{left:calc(var(--pad) + 3vw);bottom:7vh;width:11vw;aspect-ratio:3/4;z-index:2}
-.p3 .no{right:var(--pad);bottom:-4vh}
-.hud{position:absolute;left:var(--pad);right:var(--pad);bottom:0;z-index:6;display:flex;align-items:center;gap:20px;padding-bottom:14px;pointer-events:none}
-.hud .cnt{font:400 14px/1 Cinzel;letter-spacing:.2em;color:var(--cham);min-width:5.2em;opacity:0;transition:opacity .3s}
-.hud .bar{flex:1;height:1px;background:#ffffff33;position:relative}.hud .bar i{position:absolute;inset:0;background:var(--rose);transform:scaleX(0);transform-origin:0 50%}
-.coll .disc{padding:clamp(28px,3vw,44px) var(--pad) clamp(48px,6vw,88px);font-size:16px;font-style:italic;color:#aab2bc;max-width:56em}
-@media(max-width:900px){.pin{height:auto;overflow:visible}.track{display:block;width:auto}.hud{display:none}.pn{width:auto;height:auto;padding:var(--y) var(--pad) 0}.pn:first-child{padding-top:var(--y)}.pn .ph,.pn .tt,.pn .ds,.pn .no{position:static}.pn .no{display:none}.pn .m{width:100%;aspect-ratio:3/2;border-radius:0}.p2 .m{border-radius:999px 999px 0 0;aspect-ratio:3/4;width:80%;margin:0 auto}.pn h3{margin-top:28px;font-size:clamp(34px,10vw,64px)}.pn .st{margin-top:10px;display:block}.pn .ds{margin-top:18px;max-width:none}.pn .d{display:none}.p0{display:block}.p0 .ar{display:none}.p0 h2 .ln{white-space:normal}.p0 h2 .ln+.ln{padding-left:0}.p0{padding-bottom:0}}
-
-/* 03 A Residence of Your Choosing — light, an empty arch waits for the visitor's house */
-.pick{padding:var(--y) var(--pad);overflow-x:clip}
-.pick h2{grid-column:1/13;font-weight:400}
-.pick h2 .ln{display:block;white-space:nowrap}
-.pick .l1{font-size:clamp(24px,4.2vw,72px);letter-spacing:.02em}
-.pick .l2{font-size:clamp(30px,5.6vw,96px);padding-left:7vw;line-height:1.1}
-.pick .l3{font-size:clamp(64px,19vw,330px);line-height:.95;color:var(--rose);padding-left:1vw;position:relative}
-.pick .l3 .w{padding-right:.1em}
-.pick .l4{font-size:clamp(24px,4.2vw,72px);letter-spacing:.02em;text-align:right;margin-top:-.15em}
-.pick .rule{grid-column:1/13;height:1px;background:var(--ink);transform-origin:left;margin-top:clamp(36px,4vw,64px)}
-.pick .p{grid-column:1/6;margin-top:clamp(24px,2.6vw,40px);font-size:clamp(18px,1.55vw,22px);color:var(--ink2)}
-.pick .cta{grid-column:9/13;align-self:end;justify-self:end}
-@media(max-width:900px){.pick .p,.pick .cta{grid-column:1/13}.pick .cta{justify-self:start;margin-top:28px}.pick .l2{padding-left:0}.pick .l4{text-align:left}}
-
-/* 04 Private Invitation — full photo, the arch opens to the full frame */
-.inv{position:relative;min-height:100svh;overflow:hidden;color:#fff;display:flex;align-items:flex-end;background:var(--obs)}
-.inv .bg{position:absolute;inset:0}.inv .bg img{width:100%;height:100%;object-fit:cover}
-.inv:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0B101600 30%,#0B1016dd 100%),linear-gradient(90deg,#0B1016aa 0%,#0B101600 60%)}
-.inv .tx{position:relative;z-index:2;width:100%;padding:0 var(--pad) clamp(48px,8vh,96px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px);align-items:end}
-.inv h2{grid-column:1/9;font-size:clamp(36px,6.4vw,108px)}.inv h2 .ln+.ln{padding-left:5vw}
-.inv .r{grid-column:9/13;padding-bottom:.6em}.inv .r p{font-size:clamp(17px,1.4vw,20px);color:#ffffffd9}.inv .r .btn{margin-top:28px}
-@media(max-width:900px){.inv{min-height:92svh}.inv h2,.inv .r{grid-column:1/13}.inv h2 .ln{white-space:normal}.inv h2 .ln+.ln{padding-left:0}.inv .r{margin-top:28px}}
-
-/* footer — as on the site */
-.foot{background:var(--obs);color:var(--plat);padding:var(--y) var(--pad) 40px}
-.foot-big{font:400 clamp(44px,8vw,128px)/1 Cinzel;color:var(--cham);letter-spacing:.04em}.foot-line{margin-top:12px;font:italic 400 clamp(24px,3vw,44px)/1.1 Playfair}
-.foot-row{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-top:64px;padding-top:28px;border-top:1px solid #ffffff24;font:500 12px/1.6 Mont;letter-spacing:.14em;text-transform:uppercase}
-.foot-links{display:flex;gap:10px 28px;flex-wrap:wrap}.foot-links a{text-decoration:none}.foot-docs{display:flex;gap:10px 28px;flex-wrap:wrap}
-.foot-legal{margin-top:40px;max-width:60em}.foot-legal h2{font:600 16px Mont;color:var(--cham)}.foot-legal p{margin-top:8px;font-size:16px}.foot-legal small{display:block;margin-top:16px;font-size:16px}
-</style></head>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Collection — Glonari Privé</title>
+  <meta name="theme-color" content="#0B1016">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/collection.css">
+</head>
 <body>
-<header class="nav"><div class="nav-in"><a class="brand" href="#"><b>GLONARI</b><span>PRIVÉ</span></a>
-<nav aria-label="Main"><ul class="menu"><li><a href="#">Home</a></li><li><a href="#">Property Owners</a></li><li><a href="#">Members</a></li><li><a href="#" aria-current="page">The Collection</a></li><li><a href="#">Gia &amp; Estate Management</a></li></ul></nav>
-<a class="btn" href="#">Private Consultation</a></div></header>
-<div id="note"><b>Прототип</b><span>Листайте вниз: эффекты привязаны к прокрутке.</span></div>
-
-<main>
-<section class="hero" id="s1" aria-labelledby="h-hero" data-theme="light" data-note="01 Hero|Светлый экран. Высокое фото в форме арки слева (тонкая розовая арка-контур сдвинута наружу), справа огромный заголовок в четыре строки ступенями. Арка открывается снизу вверх. Вместо фото видео-луп.">
-  <div class="arch" id="arch"><div class="in"><video id="hv" muted loop playsinline autoplay preload="auto" poster="img/collection-01-poster.jpg" aria-hidden="true"><source src="img/collection-01.mp4" type="video/mp4"></video></div></div>
-  <div class="tx">
-    <h1 class="cn" id="h-hero" data-split><span class="ln">Exceptional</span><span class="ln l2">places.</span><span class="ln pf l3">Exceptional</span><span class="ln pf l4">possibilities.</span></h1>
-    <p class="sub pf" id="hs">A curated vision for extraordinary residential experiences.</p>
-    <a class="btn" href="#" id="hb">Explore Residences</a>
+<!-- partial:header -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html" aria-label="Glonari Privé — Home"><img src="assets/img/logo-160.webp" srcset="assets/img/logo-160.webp 410w, assets/img/logo-320.webp 820w" sizes="164px" width="164" height="64" alt="Glonari Privé"></a>
+    <nav aria-label="Main">
+      <ul class="menu" id="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="owners.html">Property Owners</a></li>
+      <li><a href="members.html">Members</a></li>
+      <li><a href="collection.html">The Collection</a></li>
+      <li><a href="gia.html">Gia &amp; Estate Management</a></li>
+      <li><a class="menu-cta" href="consultation.html">Private Consultation</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="consultation.html">Private Consultation</a>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"></button>
   </div>
-</section>
+</header>
+<!-- /partial:header -->
+<div class="progress" aria-hidden="true"><i></i></div>
+<main id="main">
+  <section class="hero" id="s1" aria-labelledby="h-hero">
+    <div class="arch" id="arch"><div class="in"><video id="hv" muted loop playsinline autoplay preload="auto" poster="assets/img/collection-01-poster.jpg" width="800" height="1088" aria-hidden="true"><source src="assets/video/collection-01.mp4" type="video/mp4"></video></div></div>
+    <div class="tx">
+      <h1 class="cn" id="h-hero" data-split><span class="ln">Exceptional</span><span class="ln l2">places.</span><span class="ln pf l3">Exceptional</span><span class="ln pf l4">possibilities.</span></h1>
+      <p class="sub pf" id="hs">A curated vision for extraordinary residential experiences.</p>
+      <a class="btn" href="#s2" id="hb">Explore Residences</a>
+    </div>
+  </section>
 
-<section class="coll" id="s2" aria-label="The Collection" data-theme="dark" data-note="02 The Collection|Закреплённый тёмный экран: страница едет вбок. Сначала заголовок, потом три резиденции, у каждой своя раскладка (широкое фото, арка, фото от края), своё название, маленькое второе фото и огромный номер. Внизу счётчик и линия прогресса. Фото временные.">
-  <div class="pin" id="pin">
-    <div class="track" id="ctrack">
-      <div class="pn p0"><h2 class="cn" id="h-coll" data-split><span class="ln">A residence as individual</span><span class="ln pf">as your life.</span></h2><span class="ar" aria-hidden="true">Scroll</span></div>
+  <section class="coll" id="s2" aria-label="The Collection">
+    <div class="pin" id="pin">
+      <div class="track" id="ctrack">
+        <div class="pn p0"><h2 class="cn" id="h-coll" data-split><span class="ln">A residence as individual</span><span class="ln pf">as your life.</span></h2><span class="ar" aria-hidden="true">Scroll</span></div>
       <article class="pn p1"><span class="no" aria-hidden="true">01</span>
-        <div class="ph m"><img src="img/coll-coastal-1600.jpg" alt=""></div><div class="ph d"><img src="img/home-05-villa-900.jpg" alt=""></div>
+        <div class="ph m"><picture><source type="image/webp" srcset="assets/img/residence-coastal-960.webp 960w, assets/img/residence-coastal-1600.webp 1600w" sizes="(max-width:900px) 100vw, 60vw"><img src="assets/img/residence-coastal-1600.jpg" srcset="assets/img/residence-coastal-960.jpg 960w, assets/img/residence-coastal-1600.jpg 1600w" sizes="(max-width:900px) 100vw, 60vw" width="1600" height="1067" alt="A modern coastal residence with an infinity pool, a glass-walled living room and cypress trees above the ocean at sunset" loading="lazy"></picture></div><div class="ph d"><picture><source type="image/webp" srcset="assets/img/residence-coastal-detail-560.webp 560w, assets/img/residence-coastal-detail-900.webp 900w" sizes="(max-width:900px) 40vw, 14vw"><img src="assets/img/residence-coastal-detail-900.jpg" srcset="assets/img/residence-coastal-detail-560.jpg 560w, assets/img/residence-coastal-detail-900.jpg 900w" sizes="(max-width:900px) 40vw, 14vw" width="900" height="1200" alt="A terrace lounge with a stone coffee table and white hydrangeas before the glass-walled living room" loading="lazy"></picture></div>
         <div class="tt"><h3 data-t><span class="cap">Coastal</span><span class="cap">Residences</span></h3><p class="st" data-t>— The Oceanfront Experience</p></div>
         <p class="ds" data-t>An expansive terrace, panoramic views and architecture designed around the horizon.</p></article>
       <article class="pn p2"><span class="no" aria-hidden="true">02</span>
-        <div class="ph m"><img src="img/coll-urban-1600.jpg" alt=""></div><div class="ph d"><img src="img/home-05-city-900.jpg" alt=""></div>
+        <div class="ph m"><picture><source type="image/webp" srcset="assets/img/residence-urban-960.webp 960w, assets/img/residence-urban-1600.webp 1600w" sizes="(max-width:900px) 100vw, 60vw"><img src="assets/img/residence-urban-1600.jpg" srcset="assets/img/residence-urban-960.jpg 960w, assets/img/residence-urban-1600.jpg 1600w" sizes="(max-width:900px) 100vw, 60vw" width="1600" height="1067" alt="A penthouse terrace at dusk with a woman holding a glass of wine and a lit city skyline beyond" loading="lazy"></picture></div><div class="ph d"><picture><source type="image/webp" srcset="assets/img/residence-urban-detail-560.webp 560w, assets/img/residence-urban-detail-900.webp 900w" sizes="(max-width:900px) 40vw, 14vw"><img src="assets/img/residence-urban-detail-900.jpg" srcset="assets/img/residence-urban-detail-560.jpg 560w, assets/img/residence-urban-detail-900.jpg 900w" sizes="(max-width:900px) 40vw, 14vw" width="900" height="1200" alt="A city skyline at dusk with a lit tower, seen across a terrace balustrade, with a candle and white flowers" loading="lazy"></picture></div>
         <div class="tt"><h3 data-t><span class="cap">Urban</span><span class="cap">Residences</span></h3><p class="st" data-t>— Above the Extraordinary</p></div>
         <p class="ds" data-t>A refined city residence with a different perspective on the skyline.</p></article>
       <article class="pn p3"><span class="no" aria-hidden="true">03</span>
-        <div class="ph m"><img src="img/coll-retreat-1600.jpg" alt=""></div><div class="ph d"><img src="img/home-05-retreat-900.jpg" alt=""></div>
+        <div class="ph m"><picture><source type="image/webp" srcset="assets/img/residence-retreat-960.webp 960w, assets/img/residence-retreat-1600.webp 1600w" sizes="(max-width:900px) 100vw, 60vw"><img src="assets/img/residence-retreat-1600.jpg" srcset="assets/img/residence-retreat-960.jpg 960w, assets/img/residence-retreat-1600.jpg 1600w" sizes="(max-width:900px) 100vw, 60vw" width="1600" height="1067" alt="A stone and timber mountain retreat with a steaming pool, lanterns and snow-covered pines at dusk" loading="lazy"></picture></div><div class="ph d"><picture><source type="image/webp" srcset="assets/img/residence-retreat-detail-560.webp 560w, assets/img/residence-retreat-detail-900.webp 900w" sizes="(max-width:900px) 40vw, 14vw"><img src="assets/img/residence-retreat-detail-900.jpg" srcset="assets/img/residence-retreat-detail-560.jpg 560w, assets/img/residence-retreat-detail-900.jpg 900w" sizes="(max-width:900px) 40vw, 14vw" width="900" height="1200" alt="A glass-walled stone lounge with a fireplace, a lantern with candles and a knitted throw on a sunbed" loading="lazy"></picture></div>
         <div class="tt"><h3 data-t><span class="cap">Private</span><span class="cap">Retreats</span></h3><p class="st" data-t>— A Private Sanctuary</p></div>
         <p class="ds" data-t>A retreat where architectural beauty meets privacy and calm.</p></article>
+      </div>
+      <div class="hud" aria-hidden="true"><span class="cnt" id="cnt">01 / 03</span><div class="bar"><i id="bar"></i></div></div>
     </div>
-    <div class="hud" aria-hidden="true"><span class="cnt" id="cnt">01 / 03</span><div class="bar"><i id="bar"></i></div></div>
-  </div>
-  <p class="disc">Conceptual residences and imagery only. No residence pictured is represented as owned, listed or available.</p>
-</section>
+    <p class="disc">Conceptual residences and imagery only. No residence pictured is represented as owned, listed or available.</p>
+  </section>
 
-<section class="pick" id="s3" aria-labelledby="h-pick" data-theme="light" data-note="03 A Residence of Your Choosing|Без фото и рамок: заголовок как плакат. Слово introduce огромное, розовое, курсивом. Линия прорисовывается слева направо, под ней текст и кнопка.">
-  <div class="grid">
-    <h2 class="cn" id="h-pick" data-split><span class="ln l1">Your next home may</span><span class="ln l2 pf">be one you</span><span class="ln l3 pf">introduce</span><span class="ln l4">to us.</span></h2>
-    <div class="rule" id="rl" aria-hidden="true"></div>
-    <p class="p">Rather than limit your search to available portfolio properties, introduce an exceptional residence you would like Glonari Properties to evaluate for acquisition and Privé participation.</p>
-    <a class="btn cta" href="#">Introduce a Residence</a>
-  </div>
-</section>
+  <section class="pick" id="s3" aria-labelledby="h-pick">
+    <div class="grid">
+      <h2 class="cn" id="h-pick" data-split><span class="ln l1">Your next home may</span><span class="ln l2 pf">be one you</span><span class="ln l3 pf">introduce</span><span class="ln l4">to us.</span></h2>
+      <div class="rule" id="rl" aria-hidden="true"></div>
+      <p class="p">Rather than limit your search to available portfolio properties, introduce an exceptional residence you would like Glonari Properties to evaluate for acquisition and Privé participation.</p>
+      <a class="btn cta" href="consultation.html">Introduce a Residence</a>
+    </div>
+  </section>
 
-<section class="inv" id="s4" aria-labelledby="h-inv" data-theme="dark" data-note="04 Private Invitation|Полное фото: оно раскрывается из арки на весь экран. Крупная фраза внизу слева, текст и кнопка справа. Вместо фото видео-луп.">
-  <div class="bg" id="ibg"><img src="img/home-06-1600.jpg" alt=""></div>
-  <div class="tx">
-    <h2 class="cn" id="h-inv" data-split><span class="ln">Find a place</span><span class="ln pf">that feels like you.</span></h2>
-    <div class="r"><p>Tell us where you would like to live and what matters most in your residential experience.</p><a class="btn" href="#">Request a Private Consultation</a></div>
-  </div>
-</section>
+  <section class="eval" id="s3b" aria-labelledby="h-eval">
+    <div class="grid">
+      <h2 class="cn" id="h-eval" data-split><span class="ln">How residences</span><span class="ln pf">are evaluated.</span></h2>
+      <div class="ev-arch" id="evarch"><div class="in"><picture><source type="image/webp" srcset="assets/img/residence-coastal-detail-560.webp 560w, assets/img/residence-coastal-detail-900.webp 900w" sizes="(max-width:900px) 70vw, 28vw"><img src="assets/img/residence-coastal-detail-900.jpg" srcset="assets/img/residence-coastal-detail-560.jpg 560w, assets/img/residence-coastal-detail-900.jpg 900w" sizes="(max-width:900px) 70vw, 28vw" width="900" height="1200" alt="" loading="lazy"></picture></div></div>
+      <div class="ev-cols">
+        <p class="ev-it" data-ev><b aria-hidden="true">01</b>We look for location, quality, appeal to members and service feasibility,</p>
+        <p class="ev-it ev-b" data-ev><b aria-hidden="true">02</b>and assess covered costs, vacancy, maintenance, reserves and financing.</p>
+      </div>
+      <p class="ev-note pf" data-ev>A property may be declined or need different qualification and fees.</p>
+    </div>
+  </section>
+
+  <section class="inv" id="s4" aria-labelledby="h-inv">
+    <div class="bg" id="ibg"><picture><source type="image/webp" srcset="assets/img/collection-04-960.webp 960w, assets/img/collection-04-1600.webp 1600w, assets/img/collection-04-2560.webp 2560w" sizes="100vw"><img src="assets/img/collection-04-2560.jpg" srcset="assets/img/collection-04-960.jpg 960w, assets/img/collection-04-1600.jpg 1600w, assets/img/collection-04-2560.jpg 2560w" sizes="100vw" width="2560" height="1707" alt="" loading="lazy"></picture></div>
+    <div class="tx">
+      <h2 class="cn" id="h-inv" data-split><span class="ln">Find a place</span><span class="ln pf">that feels like you.</span></h2>
+      <div class="r"><p>Tell us where you would like to live and what matters most in your residential experience.</p><a class="btn" href="consultation.html">Request a Private Consultation</a></div>
+    </div>
+  </section>
 </main>
+<!-- partial:footer -->
+<footer class="foot">
+  <div class="container">
+    <p class="foot-big">GLONARI PRIVÉ™</p>
+    <p class="foot-line">Exceptional Living. Intelligent Wealth.</p>
+    <div class="foot-row">
+      <nav class="foot-links" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="owners.html">Property Owners</a>
+        <a href="members.html">Members</a>
+        <a href="collection.html">The Collection</a>
+        <a href="gia.html">Gia &amp; Estate Management</a>
+        <a href="consultation.html">Private Consultation</a>
+      </nav>
+      <ul class="foot-docs"><li>Privacy Policy</li><li>Terms of Use</li><li>Investment Disclosures</li></ul>
+    </div>
+    <div class="foot-legal">
+      <h2>General Website Disclosure</h2>
+      <p>Participation is subject to property qualification, investor eligibility, applicable law and definitive agreements. GPA represents corporate equity and involves investment risk. Property imagery may be illustrative. Residential availability, investment performance and liquidity are not guaranteed.</p>
+      <small>© 2026 Glonari Properties. All rights reserved.</small>
+    </div>
+  </div>
+</footer>
 
-<footer class="foot" data-theme="dark"><p class="foot-big">GLONARI PRIVÉ™</p><p class="foot-line">Exceptional Living. Intelligent Wealth.</p>
-<div class="foot-row"><nav class="foot-links" aria-label="Footer"><a href="#">Home</a><a href="#">Property Owners</a><a href="#">Members</a><a href="#">The Collection</a><a href="#">Gia &amp; Estate Management</a><a href="#">Private Consultation</a></nav><ul class="foot-docs"><li>Privacy Policy</li><li>Terms of Use</li><li>Investment Disclosures</li></ul></div>
-<div class="foot-legal"><h2>General Website Disclosure</h2><p>Participation is subject to property qualification, investor eligibility, applicable law and definitive agreements. GPA represents corporate equity and involves investment risk. Property imagery may be illustrative. Residential availability, investment performance and liquidity are not guaranteed.</p><small>© 2026 Glonari Properties. All rights reserved.</small></div></footer>
-
-<script src="lib/gsap.min.js"></script><script src="lib/ScrollTrigger.min.js"></script>
-<script>
-(()=>{
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const note=$('#note');
-function noteWatch(){const secs=$$('[data-note]');let cur=null;const upd=()=>{const m=innerHeight*.5;for(const x of [...secs].reverse()){const r=x.getBoundingClientRect();if(r.top<=m&&r.bottom>m){if(cur!==x){cur=x;const [a,b]=x.dataset.note.split('|');note.innerHTML='<b>'+a+'</b>'+b}break}}};addEventListener('scroll',upd,{passive:true});upd()}
-noteWatch();
-if(!window.gsap||matchMedia('(prefers-reduced-motion:reduce)').matches){$('#rl').style.transform='none';return}
-gsap.registerPlugin(ScrollTrigger);
-function split(h){h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());return $$('.ln',h).map(ln=>{const t=ln.textContent;ln.textContent='';ln.setAttribute('aria-hidden','true');t.split(' ').forEach((wd,i,a)=>{const w=document.createElement('span');w.className='w';[...wd].forEach(ch=>{const c=document.createElement('span');c.className='c';c.textContent=ch;w.appendChild(c)});ln.appendChild(w);if(i<a.length-1)ln.appendChild(document.createTextNode(' '))});return $$('.c',ln)})}
-const lines={};$$('[data-split]').forEach(h=>{lines[h.id]=split(h);gsap.set(lines[h.id].flat(),{yPercent:115})});
-const rise=(id,trig,start='top 82%')=>lines[id].forEach((cs,i)=>gsap.to(cs,{yPercent:0,duration:.9,ease:'power3.out',stagger:.03,delay:i*.12,scrollTrigger:{trigger:trig,start,toggleActions:'play none none reverse'}}));
-/* 01 hero: the arch opens from the bottom */
-{gsap.set('#arch .in',{clipPath:'inset(100% 0 0 0)'});gsap.set('#arch .in video',{scale:1.25});gsap.set('#arch',{'--o':0});gsap.set(['#hs','#hb'],{autoAlpha:0,y:24});
- const tl=gsap.timeline({defaults:{ease:'power3.out'}});
- tl.to('#arch .in',{clipPath:'inset(0% 0 0 0)',duration:1.5,ease:'power2.inOut'},0).to('#arch .in video',{scale:1,duration:2.2},0);
- lines['h-hero'].forEach((c,i)=>tl.to(c,{yPercent:0,duration:.9,stagger:.03},.4+i*.16));
- tl.to(['#hs','#hb'],{autoAlpha:1,y:0,duration:.8,stagger:.12},'-=.4');
- gsap.to('#arch .in video',{yPercent:6,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}})}
-/* 02 the collection: pinned, horizontal */
-gsap.matchMedia().add('(min-width:901px) and (min-height:640px)',()=>{
- rise('h-coll','#pin','top 70%');
- const tr=$('#ctrack'),dist=()=>tr.scrollWidth-innerWidth;
- const tw=gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#pin',start:'top top+='+$('.nav').offsetHeight,end:()=>'+='+(dist()*1.15),pin:true,scrub:.7,invalidateOnRefresh:true,onUpdate:s=>{
-   $('#bar').style.transform='scaleX('+s.progress+')';
-   const k=Math.min(3,Math.max(0,Math.round(s.progress*dist()/innerWidth+.0001)));const c=$('#cnt');
-   c.style.opacity=k>=1?1:0;if(k>=1)c.textContent='0'+k+' / 03'}}});
- $$('.pn[class*=p]:not(.p0)').forEach(p=>{
-   gsap.fromTo($$('[data-t]',p),{y:40,opacity:0},{y:0,opacity:1,duration:.9,ease:'power3.out',stagger:.12,scrollTrigger:{trigger:p,containerAnimation:tw,start:'left 72%',toggleActions:'play none none reverse'}});
-   gsap.fromTo($('.m img',p),{xPercent:-8,scale:1.12},{xPercent:8,scale:1.12,ease:'none',scrollTrigger:{trigger:p,containerAnimation:tw,start:'left right',end:'right left',scrub:true}});
-   gsap.fromTo($('.d',p),{y:50},{y:-40,ease:'none',scrollTrigger:{trigger:p,containerAnimation:tw,start:'left right',end:'right left',scrub:true}})});
-});
-gsap.matchMedia().add('(max-width:900px),(max-height:639px)',()=>{rise('h-coll','#h-coll','top 85%')});
-/* hero video: poster only for reduced motion / save-data */
-{const v=$('#hv');if(v&&(matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData))){v.removeAttribute('autoplay');v.pause()}}
-/* 03 pick: poster headline, rule draws */
-rise('h-pick','#h-pick');
-gsap.fromTo('#rl',{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:'#rl',start:'top 92%',end:'top 55%',scrub:true}});
-gsap.from('.pick .p',{opacity:0,y:28,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.pick .p',start:'top 90%',toggleActions:'play none none reverse'}});
-gsap.from('.pick .cta',{opacity:0,y:20,duration:.8,scrollTrigger:{trigger:'.pick .cta',start:'top 95%',toggleActions:'play none none reverse'}});
-/* 04 inv: opens from an arch to the full frame */
-rise('h-inv','#h-inv','top 85%');
-gsap.fromTo('#ibg',{clipPath:'inset(12% 30% 0% 30% round 999px 999px 0 0)'},{clipPath:'inset(0% 0% 0% 0% round 0px 0px 0 0)',ease:'none',scrollTrigger:{trigger:'.inv',start:'top 85%',end:'top 10%',scrub:true}});
-gsap.fromTo('#ibg img',{scale:1.2},{scale:1,ease:'none',scrollTrigger:{trigger:'.inv',start:'top bottom',end:'bottom bottom',scrub:true}});
-gsap.from('.inv .r',{opacity:0,y:28,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.inv .r',start:'top 92%',toggleActions:'play none none reverse'}});
-addEventListener('load',()=>ScrollTrigger.refresh());
-})();
-</script>
-</body></html>
+<button id="gia-launch" type="button" aria-controls="gia-panel" aria-expanded="false">Talk with Gia</button>
+<aside id="gia-panel" aria-label="Gia" hidden>
+  <h2>Meet Gia</h2>
+  <p>Your intelligent Privé guide.</p>
+</aside>
+<!-- /partial:footer -->
+<script src="js/main.js" defer></script>
+<script src="lib/gsap.min.js" defer></script>
+<script src="lib/ScrollTrigger.min.js" defer></script>
+<script src="js/collection.js" defer></script>
+</body>
+</html>
