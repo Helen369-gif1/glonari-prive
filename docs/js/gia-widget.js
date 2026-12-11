@@ -99,14 +99,19 @@
     if (/consult|appointment|contact|schedule|speak.*person/.test(low)) return ['A private consultation is the next step. The prototype cannot submit inquiries or schedule appointments.', 'consultation'];
     if (/explain priv[eé]|what is glonari/.test(low)) return ['Privé separates the choice of residence from the investment decision. Owners may contribute eligible property for GPA equity; members may qualify for a residence through a separate Home agreement.', 'discover'];
     if (/open |go to |take me/.test(low)) { let key = Object.keys(ROUTES).find(k => low.includes(k) || low.includes(ROUTES[k].title.toLowerCase())); if (key) return ['Here is the relevant page.', key]; }
-    const words = low.match(/[\p{L}\d]+/gu)?.filter(w => !stop.has(w)) || [];
+    // whole-word search: apostrophe tails dropped, short words ignored, plural «s» folded
+    const keep = new Set(['nav', 'gpa', 'gp', 'roi']);
+    const tok = (s, nostop) => (s.toLowerCase().replace(/[’'][a-z]+/g, '').match(/[\p{L}\d]+/gu) || [])
+      .filter(w => (w.length >= 3 || keep.has(w)) && !(nostop && stop.has(w))).map(w => w.length > 3 ? w.replace(/s$/, '') : w);
+    const words = tok(low, true);
+    const hit = (w, list) => list.some(e => e === w || (w.length >= 4 && e.startsWith(w)));
     let best = null, bscore = 0;
     for (const r of window.PRIVE_KNOWLEDGE) {
-      const text = (r.question + ' ' + r.answer).toLowerCase();
-      let score = words.reduce((s, w) => s + (r.question.toLowerCase().includes(w) ? 3 : text.includes(w) ? 1 : 0), 0);
+      const qw = tok(r.question), aw = tok(r.answer);
+      const score = words.reduce((s, w) => s + (hit(w, qw) ? 3 : hit(w, aw) ? 1 : 0), 0);
       if (score > bscore) { best = r; bscore = score; }
     }
-    if (!best || bscore < 2) return ['I can help with general program questions, but I do not have enough information to answer that accurately. Try the Experience Guide or request a private conversation.', 'guide'];
+    if (!best || bscore < 3) return ['Could you tell me a little more about what you’re looking for? I can help with property owners, members, the Home fee, GPA or Estate Management, or you can browse the Experience Guide.', 'guide'];
     return [best.answer + '\nSource: ' + best.id + ' · review knowledge', 'q-' + best.id.replace(/^PRV-/, '').toLowerCase()];
   }
   function ask(q) {
