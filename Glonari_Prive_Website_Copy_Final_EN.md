@@ -10,11 +10,13 @@ Exceptional Living. Intelligent Wealth.
 
 ## Screen 01 — Hero
 
-**The Private Estates Collection**
+**A residential program by Glonari Properties**
 
 ### Exceptional Living. Intelligent Wealth.
 
 Live in an exceptional home without tying your wealth to it.
+
+Cared for by Gia, your AI-powered Estate Manager.
 
 Own a property? Exchange it for company shares (GPA).
 
@@ -24,55 +26,79 @@ Looking for a residence? Live in one under a separate agreement.
 
 **CTA:** I Want to Live in One
 
-## Screen 01b — How it works
+## Screen 02 — What is Glonari Privé
+
+**What is Glonari Privé**
+
+### Where you live. Where you invest.
+
+Glonari Privé is the luxury residential program of Glonari Properties. It separates the choice of an exceptional residence from the choice of investment.
+
+**Your Home.**
+
+An exceptional residence, governed by a separate Home agreement. Living costs are set in that agreement.
+
+**Your Wealth.**
+
+An investment in Glonari Properties through GPA, its Class A corporate equity, rather than in one particular house.
+
+**Your Estate Manager.**
+
+Gia and a professional team help manage the residence.
+
+## Screen 03 — How it works
 
 **How it works**
 
-1. You contribute your property.
-2. You receive GPA shares.
-3. You choose where to live, under a separate Home agreement.
-
-## Screen 02 — Two Opportunities
-
 ### One program. Two distinct opportunities.
 
-The freedom to think differently about real estate.
+**Property Owners — Reposition Your Wealth.**
 
-**For Property Owners — Reposition Your Wealth.**
-
-Explore a qualifying property contribution in exchange for GPA equity, and a different way to hold your real estate wealth.
+1. Property evaluation
+2. Agreed acquisition of your property
+3. Receive GPA shares
 
 **CTA:** The Owner Opportunity
 
-**For Prospective Members — Own Your Wealth. Experience Your Home.**
+**Privé Members — Experience Your Home.**
 
-Enjoy an exceptional residence through a separate Home agreement while investing your capital differently.
+1. Choose a residence
+2. Establish a qualifying GPA investment
+3. Complete your Home agreement
 
 **CTA:** The Member Experience
 
-## Screen 02b — Plain answers
+**Gia & Estate Management.** Residences in the program are managed with Gia and professional estate teams.
 
-**Plain answers**
+*Participation in one path does not require participation in the other.*
 
-**One person or two?**
+## Screen 04 — Gia & Estate Management
 
-Two relationships. You can take part in one or both, where approved. One does not automatically grant the rights of the other.
+**Gia™, your AI-powered Estate Manager**
 
-**Is GPA the same as owning the home?**
+### Enjoy your estate. Leave the management to us.
 
-No. GPA is corporate equity, not title to the home.
+Supported by human estate management professionals, Gia is designed to coordinate household staff, property maintenance, contractors and estate administration, and to help prepare your home for your return.
 
-**What does living cost?**
+**Diagnostics**
 
-Example: on a $20M residence the reference Home fee is 10% a year, about $166,667 a month. The actual fee is set in your Home agreement.
+### Looked After, Even While You Are Away
 
-**When can money from shares be received?**
+Gia is designed to help keep watch over the residence, notice early signs of possible problems, coordinate maintenance and follow the work through.
 
-After a 12-month holding period, eligible shares may be sold in part to eligible buyers. A buyer and a price are not assured.
+You hear about what matters.
 
-**CTA:** All questions
+### A Home That Understands You
 
-## Screen 03 — The Quiet Constraint
+Your preferences shape the home: comfort, lighting, climate and blinds, adjusted to the way you live.
+
+Where compatible technology is installed and you permit it, Gia can help bring these together and use energy thoughtfully.
+
+**CTA:** Meet Gia & Explore Estate Management
+
+More time for the life you love.
+
+## Screen 05 — The Quiet Constraint
 
 **The Quiet Constraint**
 
@@ -86,19 +112,7 @@ What if you could enjoy the lifestyle you desire without committing your wealth 
 
 Glonari Privé introduces a different relationship between your home, your lifestyle and your capital.
 
-## Screen 04 — The Privé Philosophy
-
-### Where you live. Where you invest.
-
-Your lifestyle and investment need not be represented by the same asset.
-
-Glonari Properties seeks to own and operate a curated residential portfolio. GPA is its Class A corporate equity; occupancy is governed by a separate Home agreement.
-
-Your investment participates in a broader real estate portfolio and operating business, rather than being tied to the ownership of a single residence.
-
-**CTA:** Discover the Owner Opportunity
-
-## Screen 05 — The Freedom to Live Differently
+## Screen 06 — The Freedom to Live Differently
 
 **One Life. Many Homes.**
 
@@ -114,7 +128,7 @@ Privé is designed to give you the freedom to explore different residential expe
 
 **CTA:** Explore the Member Experience
 
-## Screen 06 — The Private Estates Collection
+## Screen 07 — The Private Estates Collection
 
 ### Exceptional places. Exceptional possibilities.
 
@@ -132,21 +146,33 @@ Your next home may even be a residence you introduce to us for evaluation.
 
 *Illustrative residences; not available inventory.*
 
-## Screen 07 — Gia & Estate Management
+## Screen 08 — Plain answers
 
-**Gia™ — AI-Powered Estate Manager**
+**Plain answers**
 
-### Enjoy your estate. Leave the management to us.
+**Is GPA the same as owning the home?**
 
-A specialized Gia, supported by human estate management professionals, is designed to coordinate the responsibilities of an exceptional home.
+No. GPA is corporate equity, not title to the home.
 
-From household staff and property maintenance to contractors and estate administration, Gia is designed to help simplify the everyday responsibilities of exceptional living.
+**One person or two?**
 
-More time for the life you love.
+Two relationships. You can take part in one or both, where approved. One does not automatically grant the rights of the other.
 
-**CTA:** Meet Gia & Explore Estate Management
+**Who looks after the home?**
 
-## Screen 08 — Private Invitation
+Gia, your Estate Manager, together with human estate management professionals. Services and costs are set in your Home agreement.
+
+**What does living cost?**
+
+Example: on a $20M residence the reference Home fee is 10% a year, about $166,667 a month. The actual fee is set in your Home agreement.
+
+**When can money from shares be received?**
+
+After a 12-month holding period, eligible shares may be sold in part to eligible buyers. A buyer and a price are not assured.
+
+**CTA:** All questions
+
+## Screen 09 — Private Invitation
 
 ### Your next chapter begins with a conversation.
 
@@ -157,6 +183,7 @@ Explore your property, your residence and your financial objectives in a confide
 **Secondary CTA:** Talk with Gia
 
 ---
+
 
 # PAGE 02 — PROPERTY OWNERS
 
