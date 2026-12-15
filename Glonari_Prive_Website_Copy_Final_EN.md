@@ -265,31 +265,7 @@ An exceptional place to live. An intelligent way to invest.
 
 **CTA:** Explore the Member Experience
 
-## Screen 02 — Beyond Traditional Renting
-
-### A residence that feels like your home.
-
-An exceptional home is more than a place to stay. It is a reflection of your lifestyle, preferences and personal choices.
-
-Traditional leases may limit personalization and residential continuity. Privé is designed around a more considered residential relationship, with opportunities to shape your home experience according to your individual agreement.
-
-Privacy, personal expression and greater continuity — supported by thoughtful estate management.
-
-*Occupancy rights, duration and permitted modifications are governed by the individual Home agreement.*
-
-## Screen 03 — Capital Flexibility
-
-### The same exceptional residence. A different capital decision.
-
-Rather than committing the full purchase price to one property, an eligible member may establish a qualifying GPA investment and enjoy the residence through a separate Home agreement.
-
-Choose how you allocate your capital while keeping your investment and residential relationship separate. Ending a Home agreement does not automatically redeem or sell your GPA holdings.
-
-GPA qualification and Home fees vary by property. Lower initial capital does not necessarily mean lower ongoing costs. Residential fees remain payable regardless of investment performance.
-
-GPA is corporate equity, not cash or direct title to an individual property. Investment values may rise or fall, and capital may be lost.
-
-## Screen 04 — How It Works
+## Screen 02 — How It Works
 
 ### Enjoy the residence. Invest separately.
 
@@ -305,21 +281,111 @@ Qualify under the property-specific financial and investment requirements.
 
 Complete the Home agreement and onboarding with Estate Management.
 
-Gia and human estate professionals are designed to coordinate household staff, contractors, maintenance, equipment and estate administration. You may also explore other qualifying residences as your needs change, subject to availability and new agreements.
+You may also explore other qualifying residences as your needs change, subject to availability and new agreements.
+
+## Screen 03 — Your Estate Manager
+
+**Your Estate Manager**
+
+### Come home to your life, not to a list of tasks.
+
+Gia and human estate professionals are designed to take the daily responsibilities off your hands: household staff, contractors, maintenance, equipment and estate administration.
 
 **CTA:** Explore Estate Management
 
-## Screen 05 — Private Invitation
+## Screen 04 — Beyond Traditional Renting
+
+### A residence that feels like your home.
+
+An exceptional home is more than a place to stay. It is a reflection of your lifestyle, preferences and personal choices.
+
+Traditional leases may limit personalization and residential continuity. Privé is designed around a more considered residential relationship, with opportunities to shape your home experience according to your individual agreement.
+
+Privacy, personal expression and greater continuity — supported by thoughtful estate management.
+
+*Occupancy rights, duration and permitted modifications are governed by the individual Home agreement.*
+
+## Screen 05 — Capital Flexibility
+
+**Capital Flexibility**
+
+### The same exceptional residence. A different capital decision.
+
+Rather than committing the full purchase price to one property, an eligible member may establish a qualifying GPA investment and enjoy the residence through a separate Home agreement.
+
+**01** Choose how you allocate your capital while keeping your investment and residential relationship separate. Ending a Home agreement does not automatically redeem or sell your GPA holdings.
+
+**02** GPA qualification and Home fees vary by property. Lower initial capital does not necessarily mean lower ongoing costs. Residential fees remain payable regardless of investment performance.
+
+*GPA is corporate equity, not cash or direct title to an individual property. Investment values may rise or fall, and capital may be lost.*
+
+*(After this screen: a short silent film, no text.)*
+
+## Screen 06 — Illustrative example
+
+**Illustrative example**
+
+### A $20M residence, by the numbers.
+
+- Residence value — $20M
+- GPA position — about $8M. *Planning range 35–50% of residence value; 40% in this example.*
+- Home fee — 10% a year. About $166,667 a month
+- Conventional ownership — about 3% a year. About $50,000 a month
+
+*A lower initial capital commitment does not mean lower ongoing fees. Illustration only, not an offer.*
+
+## Screen 07 — What the fee covers
+
+### What the fee covers.
+
+The fee is intended to cover agreed property expenses and management services.
+
+01 Taxes · 02 Insurance · 03 Maintenance · 04 Staff · 05 Utilities · 06 Repairs and improvements
+
+Each is set in your service schedule as:
+
+Included · Coordinated at extra cost · Your responsibility
+
+*Do not assume every expense is included.*
+
+## Screen 08 — Residences · Locations
+
+**Residences · Locations**
+
+### Distinctive places. Different ways to live.
+
+01 Texas · 02 Minnesota · 03 Colorado · 04 Florida
+
+## Screen 09 — Who owns what
+
+### Who owns what.
+
+**Property ownership** — Glonari Properties. Holds title to the residence.
+
+**Residential rights** — You. Receive contractual occupancy and included services, not a deed.
+
+*Separately.* Your GPA is a corporate investment.
+
+## Screen 10 — If you move or leave
+
+### If you move or leave.
+
+A member may explore other qualifying homes, subject to availability, new Home terms and qualification.
+
+Availability · New Home terms · Qualification
+
+*Ending a Home agreement does not automatically redeem GPA or guarantee resale.*
+
+## Screen 11 — Private Invitation
 
 ### The life you desire. The wealth you want to build.
 
 Discover a residential experience shaped around your lifestyle and financial objectives.
 
-**CTA:** Request a Private Consultation
-
-**Secondary CTA:** Explore the Collection
+(Buttons are in the shared footer: Request a private consultation ↗ / Talk with Gia.)
 
 ---
+
 
 # PAGE 04 — THE PRIVATE ESTATES COLLECTION
 

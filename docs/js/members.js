@@ -5,7 +5,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 
-// hero and pause videos: reduced motion or data saver, only the poster is shown
+// hero and film videos: reduced motion or data saver, only the poster is shown
 {
   const saver = navigator.connection && navigator.connection.saveData;
   if (saver || matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -77,6 +77,33 @@ if (window.gsap && window.ScrollTrigger) {
     tl.to(['#hs', '#hb'], { autoAlpha: 1, y: 0, duration: .8, stagger: .12 }, '-=.5');
     scrub('#hph .m', { yPercent: 0 }, { yPercent: 6 }, '.hero', 'top top', 'bottom top');
 
+    // 04 how: heading, the pinned stage (wide and tall screens), closing paragraph
+    rise('h-how', '#h-how', 'top 90%');
+    if (pinned) {
+      const st = $$('.st', how);
+      gsap.set(st.slice(1), { clipPath: 'inset(100% 0 0 0)' });
+      gsap.set(st.slice(1).map(s => $('.card', s)), { y: 60, opacity: 0 });
+      gsap.set(st.slice(1).map(s => $('.num', s)), { y: 80, opacity: 0 });
+      const pin = gsap.timeline({ defaults: { ease: 'power2.inOut' }, scrollTrigger: { trigger: '#stage', start: () => 'top top+=' + navH(), end: '+=260%', pin: true, scrub: .6, invalidateOnRefresh: true } });
+      pin.fromTo('#tk', { scaleX: 0 }, { scaleX: 1 / 3, duration: .01 }, 0).to({}, { duration: .5 });
+      [1, 2].forEach(i => {
+        pin.to(st[i], { clipPath: 'inset(0% 0 0 0)', duration: 1 }, 's' + i)
+          .to($('.card', st[i - 1]), { y: -40, opacity: 0, duration: .5 }, 's' + i)
+          .to($('.num', st[i - 1]), { y: -60, opacity: 0, duration: .6 }, 's' + i)
+          .to($('.num', st[i]), { y: 0, opacity: 1, duration: .7 }, 's' + i + '+=.45')
+          .to($('.card', st[i]), { y: 0, opacity: 1, duration: .6 }, 's' + i + '+=.6')
+          .to('#tk', { scaleX: (i + 1) / 3, duration: 1 }, 's' + i)
+          .to({}, { duration: .5 });
+      });
+    }
+    reveal('.how .after p, .how .after .go', { opacity: 0, y: 30 }, '.after', 'top 85%', { stagger: .12 });
+
+    // your estate manager: heading, then the photo opens slat by slat (as on Home and Gia)
+    gsap.fromTo('.man h2, .man .tx', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: '.man', start: 'top 70%', toggleActions: 'play none none reverse' } });
+    gsap.timeline({ scrollTrigger: { trigger: '#mph', start: 'top 75%', toggleActions: 'play none none reverse' } })
+      .fromTo('#mph .sl i', { scaleX: 1 }, { scaleX: 0, duration: .9, ease: 'power3.inOut', stagger: .11 })
+      .fromTo('#mph img', { scale: 1.35 }, { scale: 1, duration: 2, ease: 'power2.out' }, 0);
+
     // 02 beyond
     rise('h-beyond', '#h-beyond');
     scrub('.beyond .big img', { yPercent: -8 }, { yPercent: 8 }, '.big');
@@ -98,11 +125,13 @@ if (window.gsap && window.ScrollTrigger) {
 
     // 03g pause: no entrance; the film is simply there, drifts slightly upward with the scroll, and plays a single time (no loop, no replay)
     scrub('.gap video', { yPercent: 6 }, { yPercent: -6 }, '.gap');
-    const vid = $('#gvid');
-    // every time the screen is entered (from above or below) it plays once from the start; on leaving it is rewound
-    const playOnce = () => { vid.currentTime = 0; const p = vid.play(); if (p) p.catch(() => {}); };
-    const rewind = () => { vid.pause(); vid.currentTime = 0; };
-    ScrollTrigger.create({ trigger: '#s3g', start: 'top 85%', end: 'bottom 15%', onEnter: playOnce, onEnterBack: playOnce, onLeave: rewind, onLeaveBack: rewind });
+    // every time a film's screen is entered (from above or below) it plays once from the start; on leaving it is rewound
+    const playOncePer = (vid, trigger, start, end) => {
+      const playOnce = () => { vid.currentTime = 0; const p = vid.play(); if (p) p.catch(() => {}); };
+      const rewind = () => { vid.pause(); vid.currentTime = 0; };
+      ScrollTrigger.create({ trigger, start, end, onEnter: playOnce, onEnterBack: playOnce, onLeave: rewind, onLeaveBack: rewind });
+    };
+    playOncePer($('#gvid'), '#s3g', 'top 85%', 'bottom 15%');
 
     // 03a numbers: one trigger, one movement
     rise('h-num', '#h-num', 'top 82%');
@@ -116,27 +145,6 @@ if (window.gsap && window.ScrollTrigger) {
     reveal('#fl2 li', { opacity: 0, y: 20 }, '#fl2', 'top 85%', { duration: .7, stagger: .09 });
     reveal('#opt li', { opacity: 0, y: 16 }, '#opt', 'top 92%', { duration: .7, stagger: .1 });
     reveal('#warn', { opacity: 0, y: 20 }, '#warn', 'top 92%');
-
-    // 04 how: heading, the pinned stage (wide and tall screens), closing paragraph
-    rise('h-how', '#h-how', 'top 90%');
-    if (pinned) {
-      const st = $$('.st', how);
-      gsap.set(st.slice(1), { clipPath: 'inset(100% 0 0 0)' });
-      gsap.set(st.slice(1).map(s => $('.card', s)), { y: 60, opacity: 0 });
-      gsap.set(st.slice(1).map(s => $('.num', s)), { y: 80, opacity: 0 });
-      const pin = gsap.timeline({ defaults: { ease: 'power2.inOut' }, scrollTrigger: { trigger: '#stage', start: () => 'top top+=' + navH(), end: '+=260%', pin: true, scrub: .6, invalidateOnRefresh: true } });
-      pin.fromTo('#tk', { scaleX: 0 }, { scaleX: 1 / 3, duration: .01 }, 0).to({}, { duration: .5 });
-      [1, 2].forEach(i => {
-        pin.to(st[i], { clipPath: 'inset(0% 0 0 0)', duration: 1 }, 's' + i)
-          .to($('.card', st[i - 1]), { y: -40, opacity: 0, duration: .5 }, 's' + i)
-          .to($('.num', st[i - 1]), { y: -60, opacity: 0, duration: .6 }, 's' + i)
-          .to($('.num', st[i]), { y: 0, opacity: 1, duration: .7 }, 's' + i + '+=.45')
-          .to($('.card', st[i]), { y: 0, opacity: 1, duration: .6 }, 's' + i + '+=.6')
-          .to('#tk', { scaleX: (i + 1) / 3, duration: 1 }, 's' + i)
-          .to({}, { duration: .5 });
-      });
-    }
-    reveal('.how .after p, .how .after .go', { opacity: 0, y: 30 }, '.after', 'top 85%', { stagger: .12 });
 
     // 04h locations: pin plus a horizontal glide (wide and tall screens); the heading, the names and the parallax read the glide through containerAnimation
     if (pinned) {
@@ -173,7 +181,9 @@ if (window.gsap && window.ScrollTrigger) {
     gsap.fromTo('#path .pl2', { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '#path', start: 'top 88%', toggleActions: 'play none none reverse' } });
     reveal('#lnote', { opacity: 0, y: 24 }, '#lnote', 'top 90%');
 
-    // 05 invitation
+    // 05 invitation: the film opens from a window (as on Gia)
+    playOncePer($('#ivid'), '#s5', 'top 60%', 'bottom top');
+    scrub('.inv', { clipPath: 'inset(14% 22% 14% 22%)' }, { clipPath: 'inset(0% 0% 0% 0%)' }, '.inv', 'top 85%', 'top 20%');
     rise('h-inv', '#h-inv');
     reveal('.inv .p, .inv .bs', { opacity: 0, y: 28 }, '.inv .p', 'top 90%', { stagger: .14 });
 
