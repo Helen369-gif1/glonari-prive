@@ -1,0 +1,169 @@
+/* Gia & Estate Management. Finished layouts live here; gia.js only plays towards them. */
+:root{--to-media:clamp(64px,6.5vw,96px)}
+.pad{padding-inline:var(--page-pad)}
+.pf{font-family:var(--accent);font-style:italic;font-weight:400;line-height:1.1;text-transform:none}
+.cn{font-family:var(--display);font-weight:400;line-height:1.04}
+.ln{display:block;white-space:nowrap}
+.chw{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:top;padding:0 .14em .18em 0;margin:0 -.14em -.18em 0}
+.pf .chw{padding:0 .22em .32em 0;margin:0 -.22em -.32em 0}
+.chc{display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px)}
+.grid>*{min-width:0}
+.h-big{font-size:clamp(34px,6.6vw,112px)}
+.h-big .l2{font-size:.9em;color:var(--rose);text-align:right}
+img{display:block}
+.k{display:flex;align-items:center;gap:18px;font:500 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.k::before{content:"";width:72px;height:1px;background:var(--rose);flex:none}
+/* 01 Hero — dark, stepped headline crossing a tall photo that drops onto the next screen */
+.hero{position:relative;z-index:3;min-height:100svh;background:var(--obsidian);color:var(--champagne);padding:calc(var(--header-h) + clamp(40px,9vh,110px)) var(--page-pad) clamp(48px,8vh,96px)}
+.hero .k{color:var(--rose-soft)}
+.hero h1{margin-top:clamp(28px,5vh,56px);position:relative;z-index:2;font-size:inherit}
+.hero h1 .l1{font-size:clamp(34px,6.3vw,112px)}
+.hero h1 .l2{font-size:clamp(34px,6.8vw,120px);color:var(--rose-soft);padding-left:7vw}
+.hero h1 .l3{font-size:clamp(34px,6.3vw,112px);padding-left:19vw}
+.hero .ph{position:absolute;z-index:1;right:var(--page-pad);top:calc(var(--header-h) + 7vh);bottom:-13vh;width:29vw;overflow:hidden;background:var(--midnight)}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.hero .bt{position:relative;z-index:2;margin-top:clamp(36px,7vh,80px);max-width:30em;font-size:clamp(17px,1.4vw,21px);color:#F3EFE6e0}
+.hero .btn{position:relative;z-index:2;margin-top:28px}
+@media(max-width:900px){.hero{padding-top:calc(var(--header-h) + 28px);padding-bottom:0}.hero h1 .ln{white-space:normal}.hero h1 .l2,.hero h1 .l3{padding-left:0}.hero .bt{margin-top:32px}.hero .ph{position:relative;inset:auto;width:70%;aspect-ratio:3/4;margin:40px 0 12vh auto;transform:translateY(12vh)}}
+
+/* pause between 02 and 03 — video opens from an inset frame while scrolling */
+.fr{margin-top:var(--section-y);height:min(94svh,900px);width:100%;background:var(--obsidian);overflow:hidden}
+.fr .fv{width:100%;height:100%;overflow:hidden}
+.fr video{width:100%;height:100%;object-fit:cover}
+
+
+/* 02 one manager: six services travel sideways, photos alternate above and below the text */
+.team{padding-top:var(--section-y)}
+.pan{position:relative;margin-top:var(--to-media);overflow:hidden}
+.pan-track{list-style:none}
+.svc{padding:0 var(--page-pad);margin-top:72px}
+.svc:first-child{margin-top:0}
+.svc-ph{aspect-ratio:4/5;overflow:hidden}
+.svc-ph picture,.svc-ph img,.who-ph picture,.diag-ph picture,.diag-ph img,.scene-bg picture,.scene-bg img{display:block;width:100%;height:100%;object-fit:cover}
+.svc h3{margin-top:28px;font:700 clamp(30px,8vw,56px)/1.02 var(--display)}
+.svc h3 span{display:block}
+.svc p{margin-top:16px;max-width:24em;color:var(--ink-2);font-size:18px}
+.svc.end p{font-size:clamp(22px,2.4vw,36px);line-height:1.4;color:var(--ink);border-top:1px solid var(--rose);padding-top:24px}
+.svc:nth-child(even) .svc-ph{margin-left:14%}
+.svc:nth-child(odd) .svc-ph{margin-right:14%}
+.v1 .svc-ph,.v5 .svc-ph{border-radius:999px 999px 0 0}
+.hud{display:none}
+.pan.is-pan{height:calc(100svh - var(--header-h))}
+.is-pan .pan-track{display:flex;width:max-content;height:100%;padding-left:var(--page-pad)}
+.is-pan .svc{flex:none;display:flex;flex-direction:column;justify-content:space-between;height:100%;margin:0;padding:40px 7vw 72px 0}
+.is-pan .svc:nth-child(even){flex-direction:column-reverse;padding-bottom:64px}
+.is-pan .svc-ph{flex:none;margin:0;aspect-ratio:auto;width:clamp(320px,34vw,620px);height:54%}
+.is-pan .v2 .svc-ph,.is-pan .v4 .svc-ph{width:clamp(400px,46vw,800px)}
+.is-pan .v3 .svc-ph{width:clamp(280px,27vw,480px);height:60%}
+.is-pan .svc h3{margin:0;font-size:min(5.2vw,8.4vh,96px)}
+.is-pan .svc-tx{padding-left:4vw}
+.is-pan .svc.end{justify-content:center;width:44vw;padding-right:var(--page-pad)}
+.is-pan .hud{position:absolute;left:var(--page-pad);right:var(--page-pad);bottom:0;display:flex;align-items:center;gap:20px;padding-bottom:18px}
+.hud .cnt{font:400 14px/1 var(--display);letter-spacing:.2em}
+.hud .bar{flex:1;height:1px;background:var(--line);position:relative}
+.hud .bar i{position:absolute;inset:0;background:var(--rose);transform:scaleX(0);transform-origin:0 50%}
+
+/* 03 return: a wide arch rises over the page, captions float up across one photo */
+.ret{margin-top:clamp(120px,16vw,240px);color:var(--champagne);background:var(--obsidian)}
+.scene{position:relative}
+.scene-bg{position:sticky;top:0;height:100svh;overflow:hidden}
+.scene-bg::after{content:"";position:absolute;inset:0;background:#0b10167a}
+.floats{position:relative;margin-top:-100svh;padding:38svh var(--page-pad) 20svh;text-align:center}
+.float{max-width:980px;margin-inline:auto;text-shadow:0 1px 18px #0b1016b3}
+.float+.float{margin-top:46svh}
+.float h2{font-size:clamp(36px,7vw,116px)}
+.float h2 .ln{white-space:normal}
+.q p{font-size:clamp(46px,8.4vw,140px);line-height:1.12;text-wrap:balance}
+.story p{max-width:27em;margin-inline:auto;font-size:clamp(20px,2vw,30px);line-height:1.55}
+
+/* 04 + 05 diagnostics and comfort share one layout (same as on Home) */
+.care{background:var(--obsidian);color:var(--champagne);padding-bottom:var(--section-y);overflow-x:clip}
+.diag{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);padding-top:var(--section-y)}
+.diag-t{grid-column:1/13;font-size:clamp(36px,7.4vw,120px)}
+.diag-t .ln.pf{padding-left:10vw;color:var(--rose-soft)}
+.diag-t .ln:last-child:not(.pf){padding-left:4vw}
+.diag-ph{position:relative;grid-column:7/13;margin-top:var(--to-media);height:min(84vh,900px);overflow:hidden}
+.diag-tx{grid-column:1/7;grid-row:2;align-self:center;margin-top:var(--to-media);padding-right:clamp(0px,2vw,32px)}
+.diag-ph{grid-row:2}
+.diag-big{font-size:clamp(26px,2.9vw,44px);line-height:1.36;text-indent:2.4em}
+.diag-big mark{background:none;color:var(--rose-soft);text-decoration:underline 1.5px;text-underline-offset:.2em}
+.diag-s{margin-top:32px;border-top:1px solid #ffffff38;padding-top:24px;font-size:20px}
+.ping{position:absolute;left:57%;top:36%;width:18px;height:18px;border:1.5px solid var(--champagne);border-radius:50%;background:var(--rose)}
+.ping.p2{left:31%;top:52%}
+.ping::after{content:"";position:absolute;inset:-14px;border:1px solid var(--champagne);border-radius:50%;animation:ping 2.8s ease-out infinite}
+@keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(1.7);opacity:0}}
+.sl{position:absolute;inset:0;display:grid;grid-template-rows:repeat(6,1fr);pointer-events:none}
+.sl i{display:block;margin-bottom:-1px;background:var(--obsidian);transform:scaleX(0)}
+.sl i:nth-child(odd){transform-origin:left}
+.sl i:nth-child(even){transform-origin:right}
+
+/* 06 who does what: Gia and the team on two heights, their lines meet at You */
+.who{padding:var(--section-y) var(--page-pad) 0}
+.who h2{grid-column:1/13}
+.who-a{grid-column:1/6;margin-top:var(--to-media)}
+.who-b{grid-column:8/13;margin-top:calc(var(--to-media) + 14vw)}
+.who-ph{aspect-ratio:4/5;overflow:hidden}
+.who-ph img{width:100%;height:100%;object-fit:cover}
+.who-a .who-ph{border-radius:999px 999px 0 0}
+.who-t{margin-top:32px;font-size:clamp(18px,1.6vw,24px);color:var(--ink-2)}
+.who-s{display:block;margin-bottom:.25em;font-size:clamp(40px,4.6vw,78px);line-height:1.05;color:var(--ink)}
+.who-you{grid-column:3/11;text-align:center;margin-top:48px;font-size:clamp(20px,2vw,30px);line-height:1.5}
+.who-ax{display:block;width:1px;height:96px;margin:0 auto 32px;background:var(--rose);transform-origin:50% 0}
+.who-you .who-s{font-size:clamp(90px,15vw,240px);color:var(--rose);margin:0 0 .1em}
+.who-you p{max-width:22em;margin-inline:auto}
+.who-note{grid-column:7/13;margin-top:var(--section-y);border-top:1px solid var(--ink);padding-top:28px}
+.who-note .pf{font-size:clamp(26px,2.9vw,44px);line-height:1.25}
+.who-note p+p{margin-top:20px;color:var(--ink-2)}
+/* 02 Meet Gia — a conversation set as type */
+.meet{background:var(--bg);padding:var(--section-y) var(--page-pad) 0}
+.meet h2{grid-column:1/13}
+.meet h2 .l1{font-size:clamp(36px,8.6vw,152px)}
+.meet h2 .l2{font-size:clamp(34px,7.4vw,132px);color:var(--rose);padding-left:12vw}
+.meet .p{grid-column:1/6;margin-top:clamp(32px,4vw,64px);font-size:clamp(18px,1.55vw,22px);color:var(--ink-2)}
+.ask{grid-column:1/13;margin-top:clamp(48px,6vw,96px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:end}
+.ask .lbl{grid-column:1/3;font:500 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.ask .field{min-height:1.5em;border-bottom:1px solid var(--ink);padding-bottom:.12em;font:italic 400 clamp(26px,4.4vw,76px)/1.25 var(--accent);color:var(--ink);overflow:hidden;white-space:nowrap}
+.ask .cur{display:inline-block;width:2px;height:.95em;background:var(--rose);margin-left:6px;vertical-align:-.1em;animation:bl 1.05s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+@media(max-width:900px){.meet h2 .l2{padding-left:0}.meet h2 .ln{white-space:normal}.meet .p{grid-column:1/13}.ask{grid-template-columns:1fr}.ask .lbl{grid-column:auto}.ask .field{white-space:normal}.ask .btn{justify-self:start}}
+@media(prefers-reduced-motion:reduce){.ask .cur{animation:none}}
+
+/* 04 Invitation — quiet type */
+.inv{background:var(--bg);padding:var(--section-y) var(--page-pad)}
+.inv h2{grid-column:1/13}
+.inv h2 .l1{font-size:clamp(46px,14vw,250px);line-height:.95}
+.inv h2 .l2{font-size:clamp(28px,6.6vw,118px);color:var(--rose);text-align:right;margin-top:-.1em}
+.inv .r{grid-column:7/13;margin-top:clamp(40px,6vw,88px);border-top:1px solid var(--ink);padding-top:24px}
+.inv .r p{font-size:clamp(18px,1.55vw,22px);color:var(--ink-2);max-width:26em}
+.inv .r .btn{margin-top:28px}
+@media(max-width:900px){.inv h2 .ln{white-space:normal}.inv h2 .l2{text-align:left}.inv .r{grid-column:1/13}}
+
+@media(max-width:900px){
+  .h-big .ln,.diag-t .ln{white-space:normal}
+  .h-big .l2{text-align:left}
+  .diag{display:block}
+  .diag-t .ln.pf,.diag-t .ln:last-child:not(.pf){padding-left:0}
+  .diag-ph{height:auto;aspect-ratio:4/5}
+  .diag-tx{margin-top:40px;padding:0}
+  .who-a,.who-b,.who-you,.who-note{grid-column:1/13}
+  .who-a .who-ph{margin-right:14%}
+  .who-b{margin-top:72px}
+  .who-b .who-ph{margin-left:14%}
+  .float h2 .ln{display:block}
+}
+.ret{overflow:clip}
+#gia-launch{transition:opacity .25s var(--ease)}
+@media(max-width:600px){#gia-launch .gw-name,#gia-launch b{display:none}#gia-launch{min-width:0;width:auto;padding:4px}.nav:not(.is-solid)~#gia-launch{opacity:0;pointer-events:none}}
+.is-pan .svc{gap:32px}
+.is-pan .svc-ph{flex:0 1 54%;min-height:0}
+.is-pan .v3 .svc-ph{flex-basis:60%}
+
+/* 08 invitation: the call sits on a full-screen evening film that opens from a window */
+.inv{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:100svh;margin-top:var(--section-y);padding:30svh var(--page-pad) 112px;background:var(--obsidian);color:var(--champagne)}
+.inv video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.inv::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#0b1016e6 0,#0b101680 45%,#0b10161f 80%)}
+.inv .grid{width:100%}
+.inv h2 .l2{color:var(--rose-soft)}
+.inv .r{margin-top:48px;border-top-color:var(--champagne)}
+.inv .r p{color:var(--champagne)}

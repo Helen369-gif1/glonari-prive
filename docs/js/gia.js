@@ -7,7 +7,7 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // 02 decorative input line: phrases taken from the paragraph, typed one after another
 if (!RM) {
   const el = $('#ty');
-  const F = ['the opportunity', 'residences', 'GPA', 'the information presented on the website'];
+  const F = ['the Privé program', 'residences', 'GPA', 'the way estate management works'];
   let i = 0, n = 0, dir = 1, t;
   const tick = () => {
     const w = F[i];
@@ -21,42 +21,23 @@ if (!RM) {
   new IntersectionObserver(e => { clearTimeout(t); if (e[0].isIntersecting) tick(); }).observe($('.ask'));
 }
 
-// 03 active service from scroll position (works without GSAP and under reduced motion)
-if (matchMedia('(min-width: 901px)').matches) {
-  const its = $$('#its .it'), ph = $$('.exp .ph img'), nm = $$('.exp .nums span'), cn = $('#cnt');
-  let cur = 0, z = 1, raf = 0;
-  const set = i => {
-    if (i === cur) return;
-    // the new photo opens on top of the old one; the old one is never removed, so no empty frame can show
-    ph[i].parentNode.style.zIndex = ++z;
-    ph[i].animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)' }],
-      { duration: RM ? 0 : 1000, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
-    nm.forEach((n, k) => n.classList.toggle('on', k === i));
-    its.forEach((x, k) => x.classList.toggle('on', k === i));
-    cn.textContent = '0' + (i + 1) + ' / 06';
-    cur = i;
-  };
-  const upd = () => {
-    const m = innerHeight * .5;
-    let k = 0;
-    its.forEach((x, i) => { if (x.getBoundingClientRect().top <= m) k = i; });
-    set(k);
-  };
-  addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(upd); }, { passive: true });
-  addEventListener('resize', upd);
-  upd();
-}
-
-// pause video: reduced motion or data saver, only the poster is shown
+// videos: reduced motion or data saver, only the poster is shown
 {
-  const v = $('#pvid');
   const saver = navigator.connection && navigator.connection.saveData;
-  if (v && (saver || RM)) {
+  if (saver || RM) $$('#pvid, #ivid').forEach(v => {
     v.pause();
     v.removeAttribute('autoplay');
     $$('source', v).forEach(s => s.remove());
     v.preload = 'none';
     v.load();
+  });
+  // invitation video: not a loop; plays once from the start every time it comes into view
+  const iv = $('#ivid');
+  if (iv && !saver && !RM) {
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { iv.currentTime = 0; iv.play().catch(() => {}); }
+      else iv.pause();
+    }), { threshold: .35 }).observe(iv);
   }
 }
 
@@ -105,37 +86,43 @@ if (window.gsap && window.ScrollTrigger && !RM) {
 
   // pause: frame opens from an inset window, video settles from 1.18
   {
-    const pad = () => parseFloat(getComputedStyle($('.exp')).paddingLeft) || 0;
+    const pad = () => parseFloat(getComputedStyle($('.team .pad')).paddingLeft) || 0;
     const st = { trigger: '#pause', start: 'top 85%', end: 'top 15%', scrub: true, invalidateOnRefresh: true };
     gsap.fromTo('#pause .fv', { clipPath: () => `inset(34% ${pad()}px)` }, { clipPath: 'inset(0% 0px)', ease: 'none', scrollTrigger: st });
     gsap.fromTo('#pause video', { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: st });
   }
 
-  rise('h-exp', '#h-exp');
-  // 03w who does what: axis draws down with scroll, photos open from below, right side drifts up
+  rise('h-team', '#h-team');
+
+  // 02 six services travel sideways (same mechanics as the owner steps on Home)
+  gsap.matchMedia().add('(min-width: 901px) and (min-height: 600px)', () => {
+    const pan = $('#pan'), track = $('.pan-track', pan), bar = $('.bar i', pan), cnt = $('.cnt', pan);
+    pan.classList.add('is-pan');
+    const travel = () => track.scrollWidth - pan.clientWidth;
+    gsap.to(track, { x: () => -travel(), ease: 'none', scrollTrigger: { trigger: pan, start: () => 'top ' + $('.nav').offsetHeight + 'px', end: () => '+=' + travel(), pin: true, scrub: .7, invalidateOnRefresh: true, anticipatePin: 1, refreshPriority: 1,
+      onUpdate: s => { bar.style.transform = `scaleX(${s.progress})`; cnt.textContent = `0${1 + Math.round(s.progress * 5)} / 06`; } } });
+    return () => { pan.classList.remove('is-pan'); gsap.set(track, { clearProps: 'all' }); };
+  });
+
+  // 03 the arch: the dark photo rises as a wide dome and flattens to a straight edge
+  gsap.fromTo('.ret', { borderRadius: () => `50% 50% 0 0 / ${Math.min(innerHeight * .3, innerWidth * .28)}px ${Math.min(innerHeight * .3, innerWidth * .28)}px 0 0` }, { borderRadius: '50% 50% 0 0 / 0px 0px 0 0', ease: 'none', scrollTrigger: { trigger: '.ret', start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true } });
+
+  // 04 + 05 photos open slat by slat while the picture settles
+  $$('.slats').forEach(ph => {
+    gsap.timeline({ scrollTrigger: { trigger: ph, start: 'top 75%', toggleActions: 'play none none reverse' } })
+      .fromTo($$('.sl i', ph), { scaleX: 1 }, { scaleX: 0, duration: .9, ease: 'power3.inOut', stagger: .11 })
+      .fromTo($('img', ph), { scale: 1.35 }, { scale: 1, duration: 2, ease: 'power2.out' }, 0);
+  });
+
+  // 06 who does what
   rise('h-who', '#h-who');
-  gsap.fromTo('.who-ax', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.who', start: 'top 55%', end: 'bottom 85%', scrub: true } });
-  ['#wpa', '#wpb'].forEach(id => {
-    gsap.fromTo(id, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.3, ease: 'power2.inOut', scrollTrigger: { trigger: id, start: 'top 85%', toggleActions: 'play none none reverse' } });
-    gsap.fromTo(id + ' img', { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: id, start: 'top bottom', end: 'bottom top', scrub: true } });
-  });
-  fade('.who-a .who-t'); fade('.who-b .who-t');
-  gsap.matchMedia().add('(min-width: 901px)', () => {
-    gsap.fromTo('.who-b', { y: 80 }, { y: -40, ease: 'none', scrollTrigger: { trigger: '.who', start: 'top bottom', end: 'bottom top', scrub: true } });
-  });
+  ['#wpa', '#wpb'].forEach(id => gsap.fromTo(id, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.3, ease: 'power2.inOut', scrollTrigger: { trigger: id, start: 'top 85%', toggleActions: 'play none none reverse' } }));
+  gsap.fromTo('.who-ax', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.who-you', start: 'top 90%', end: 'top 55%', scrub: true } });
 
-  // 03h need help: lines draw left to right, each statement rises after its line
-  rise('h-hlp', '#h-hlp');
-  $$('[data-hl]').forEach(el => {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' } });
-    const ln = $('i', el);
-    if (ln) tl.from(ln, { scaleX: 0, duration: .9, ease: 'power3.inOut' });
-    tl.from(ln ? $('span', el) : el, { opacity: 0, y: 18, duration: .7, ease: 'power3.out' }, ln ? '-=.35' : 0);
-  });
-
-  rise('h-inv', '#h-inv');
+  gsap.fromTo('.inv', { clipPath: 'inset(14% 22% 14% 22%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: '.inv', start: 'top 85%', end: 'top 20%', scrub: true } });
+  rise('h-inv', '#h-inv', 'top 75%');
   fade('.inv .r');
-  addEventListener('load', () => ScrollTrigger.refresh());
+  addEventListener('load', () => { ScrollTrigger.sort(); ScrollTrigger.refresh(); });
 
   // smooth inertial scroll, driven by the GSAP ticker so pinned/scrubbed parts stay in sync
   if (window.Lenis) {

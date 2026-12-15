@@ -1,16 +1,19 @@
-/* Gia & Estate Management. Every finished layout lives here; gia.js only plays towards it. */
-:root{--gap-scene:clamp(120px,16vw,240px)}
+/* Gia & Estate Management. Finished layouts live here; gia.js only plays towards them. */
+:root{--to-media:clamp(64px,6.5vw,96px)}
+.pad{padding-inline:var(--page-pad)}
 .pf{font-family:var(--accent);font-style:italic;font-weight:400;line-height:1.1;text-transform:none}
 .cn{font-family:var(--display);font-weight:400;line-height:1.04}
 .ln{display:block;white-space:nowrap}
 .chw{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:top;padding:0 .14em .18em 0;margin:0 -.14em -.18em 0}
 .pf .chw{padding:0 .22em .32em 0;margin:0 -.22em -.32em 0}
-.chc{display:inline-block;will-change:transform}
-.k{display:flex;align-items:center;gap:18px;font:500 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
-.k::before{content:"";width:72px;height:1px;background:var(--rose);flex:none}
+.chc{display:inline-block}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px)}
 .grid>*{min-width:0}
-
+.h-big{font-size:clamp(34px,6.6vw,112px)}
+.h-big .l2{font-size:.9em;color:var(--rose);text-align:right}
+img{display:block}
+.k{display:flex;align-items:center;gap:18px;font:500 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.k::before{content:"";width:72px;height:1px;background:var(--rose);flex:none}
 /* 01 Hero — dark, stepped headline crossing a tall photo that drops onto the next screen */
 .hero{position:relative;z-index:3;min-height:100svh;background:var(--obsidian);color:var(--champagne);padding:calc(var(--header-h) + clamp(40px,9vh,110px)) var(--page-pad) clamp(48px,8vh,96px)}
 .hero .k{color:var(--rose-soft)}
@@ -24,8 +27,95 @@
 .hero .btn{position:relative;z-index:2;margin-top:28px}
 @media(max-width:900px){.hero{padding-top:calc(var(--header-h) + 28px);padding-bottom:0}.hero h1 .ln{white-space:normal}.hero h1 .l2,.hero h1 .l3{padding-left:0}.hero .bt{margin-top:32px}.hero .ph{position:relative;inset:auto;width:70%;aspect-ratio:3/4;margin:40px 0 12vh auto;transform:translateY(12vh)}}
 
-/* 02 Meet Gia — a conversation set as type */
-.meet{background:var(--bg);padding:calc(var(--section-y) + 13vh) var(--page-pad) 0}
+/* pause between 02 and 03 — video opens from an inset frame while scrolling */
+.fr{margin-top:var(--section-y);height:min(94svh,900px);width:100%;background:var(--obsidian);overflow:hidden}
+.fr .fv{width:100%;height:100%;overflow:hidden}
+.fr video{width:100%;height:100%;object-fit:cover}
+
+
+/* 02 one manager: six services travel sideways, photos alternate above and below the text */
+.team{padding-top:var(--section-y)}
+.pan{position:relative;margin-top:var(--to-media);overflow:hidden}
+.pan-track{list-style:none}
+.svc{padding:0 var(--page-pad);margin-top:72px}
+.svc:first-child{margin-top:0}
+.svc-ph{aspect-ratio:4/5;overflow:hidden}
+.svc-ph picture,.svc-ph img,.who-ph picture,.diag-ph picture,.diag-ph img,.scene-bg picture,.scene-bg img{display:block;width:100%;height:100%;object-fit:cover}
+.svc h3{margin-top:28px;font:700 clamp(30px,8vw,56px)/1.02 var(--display)}
+.svc h3 span{display:block}
+.svc p{margin-top:16px;max-width:24em;color:var(--ink-2);font-size:18px}
+.svc.end p{font-size:clamp(22px,2.4vw,36px);line-height:1.4;color:var(--ink);border-top:1px solid var(--rose);padding-top:24px}
+.svc:nth-child(even) .svc-ph{margin-left:14%}
+.svc:nth-child(odd) .svc-ph{margin-right:14%}
+.v1 .svc-ph,.v5 .svc-ph{border-radius:999px 999px 0 0}
+.hud{display:none}
+.pan.is-pan{height:calc(100svh - var(--header-h))}
+.is-pan .pan-track{display:flex;width:max-content;height:100%;padding-left:var(--page-pad)}
+.is-pan .svc{flex:none;display:flex;flex-direction:column;justify-content:space-between;gap:32px;height:100%;margin:0;padding:40px 7vw 72px 0}
+.is-pan .svc:nth-child(even){flex-direction:column-reverse;padding-bottom:64px}
+.is-pan .svc-ph{flex:0 1 54%;min-height:0;margin:0;aspect-ratio:auto;width:clamp(320px,34vw,620px)}
+.is-pan .v2 .svc-ph,.is-pan .v4 .svc-ph{width:clamp(400px,46vw,800px)}
+.is-pan .v3 .svc-ph{flex-basis:60%;width:clamp(280px,27vw,480px)}
+.is-pan .svc h3{margin:0;font-size:min(5.2vw,8.4vh,96px)}
+.is-pan .svc-tx{padding-left:4vw}
+.is-pan .svc.end{justify-content:center;width:44vw;padding-right:var(--page-pad)}
+.is-pan .hud{position:absolute;left:var(--page-pad);right:var(--page-pad);bottom:0;display:flex;align-items:center;gap:20px;padding-bottom:18px}
+.hud .cnt{font:400 14px/1 var(--display);letter-spacing:.2em}
+.hud .bar{flex:1;height:1px;background:var(--line);position:relative}
+.hud .bar i{position:absolute;inset:0;background:var(--rose);transform:scaleX(0);transform-origin:0 50%}
+
+/* 03 return: a wide arch rises over the page, captions float up across one photo */
+.ret{overflow:clip;margin-top:clamp(120px,16vw,240px);color:var(--champagne);background:var(--obsidian)}
+.scene{position:relative}
+.scene-bg{position:sticky;top:0;height:100svh;overflow:hidden}
+.scene-bg::after{content:"";position:absolute;inset:0;background:#0b10167a}
+.floats{position:relative;margin-top:-100svh;padding:38svh var(--page-pad) 20svh;text-align:center}
+.float{max-width:980px;margin-inline:auto;text-shadow:0 1px 18px #0b1016b3}
+.float+.float{margin-top:46svh}
+.float h2{font-size:clamp(36px,7vw,116px)}
+.float h2 .ln{white-space:normal}
+.q p{font-size:clamp(46px,8.4vw,140px);line-height:1.12;text-wrap:balance}
+.story p{max-width:27em;margin-inline:auto;font-size:clamp(20px,2vw,30px);line-height:1.55}
+
+/* 04 + 05 diagnostics and comfort share one layout (same as on Home) */
+.care{background:var(--obsidian);color:var(--champagne);padding-bottom:var(--section-y);overflow-x:clip}
+.diag{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);padding-top:var(--section-y)}
+.diag-t{grid-column:1/13;font-size:clamp(36px,7.4vw,120px)}
+.diag-t .ln.pf{padding-left:10vw;color:var(--rose-soft)}
+.diag-t .ln:last-child:not(.pf){padding-left:4vw}
+.diag-ph{position:relative;grid-column:7/13;grid-row:2;margin-top:var(--to-media);height:min(84vh,900px);overflow:hidden}
+.diag-tx{grid-column:1/7;grid-row:2;align-self:center;margin-top:var(--to-media);padding-right:clamp(0px,2vw,32px)}
+.diag-big{font-size:clamp(26px,2.9vw,44px);line-height:1.36;text-indent:2.4em}
+.diag-big mark{background:none;color:var(--rose-soft);text-decoration:underline 1.5px;text-underline-offset:.2em}
+.diag-s{margin-top:32px;border-top:1px solid #ffffff38;padding-top:24px;font-size:20px}
+.ping{position:absolute;left:57%;top:36%;width:18px;height:18px;border:1.5px solid var(--champagne);border-radius:50%;background:var(--rose)}
+.ping.p2{left:31%;top:52%}
+.ping::after{content:"";position:absolute;inset:-14px;border:1px solid var(--champagne);border-radius:50%;animation:ping 2.8s ease-out infinite}
+@keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(1.7);opacity:0}}
+.sl{position:absolute;inset:0;display:grid;grid-template-rows:repeat(6,1fr);pointer-events:none}
+.sl i{display:block;margin-bottom:-1px;background:var(--obsidian);transform:scaleX(0)}
+.sl i:nth-child(odd){transform-origin:left}
+.sl i:nth-child(even){transform-origin:right}
+
+/* 06 who does what: Gia and the team on two heights, their lines meet at You */
+.who{padding:var(--section-y) var(--page-pad) 0}
+.who h2{grid-column:1/13}
+.who-a{grid-column:1/6;margin-top:var(--to-media)}
+.who-b{grid-column:8/13;margin-top:calc(var(--to-media) + 14vw)}
+.who-ph{aspect-ratio:4/5;overflow:hidden}
+.who-ph img{width:100%;height:100%;object-fit:cover}
+.who-a .who-ph{border-radius:999px 999px 0 0}
+.who-t{margin-top:32px;font-size:clamp(18px,1.6vw,24px);color:var(--ink-2)}
+.who-s{display:block;margin-bottom:.25em;font-size:clamp(40px,4.6vw,78px);line-height:1.05;color:var(--ink)}
+.who-you{grid-column:3/11;text-align:center;margin-top:48px;font-size:clamp(20px,2vw,30px);line-height:1.5}
+.who-ax{display:block;width:1px;height:96px;margin:0 auto 32px;background:var(--rose);transform-origin:50% 0}
+.who-you .who-s{font-size:clamp(90px,15vw,240px);color:var(--rose);margin:0 0 .1em}
+.who-you p{max-width:22em;margin-inline:auto}
+.who-note{grid-column:7/13;margin-top:var(--section-y);border-top:1px solid var(--ink);padding-top:28px}
+.who-note .pf{font-size:clamp(26px,2.9vw,44px);line-height:1.25}
+.who-note p+p{margin-top:20px;color:var(--ink-2)}
+/* 07 Meet Gia — a conversation set as type */
+.meet{background:var(--bg);padding:var(--section-y) var(--page-pad) 0}
 .meet h2{grid-column:1/13}
 .meet h2 .l1{font-size:clamp(36px,8.6vw,152px)}
 .meet h2 .l2{font-size:clamp(34px,7.4vw,132px);color:var(--rose);padding-left:12vw}
@@ -38,86 +128,30 @@
 @media(max-width:900px){.meet h2 .l2{padding-left:0}.meet h2 .ln{white-space:normal}.meet .p{grid-column:1/13}.ask{grid-template-columns:1fr}.ask .lbl{grid-column:auto}.ask .field{white-space:normal}.ask .btn{justify-self:start}}
 @media(prefers-reduced-motion:reduce){.ask .cur{animation:none}}
 
-/* pause between 02 and 03 — video opens from an inset frame while scrolling */
-.fr{margin-top:var(--gap-scene);height:min(94svh,900px);width:100%;background:var(--obsidian);overflow:hidden}
-.fr .fv{width:100%;height:100%;overflow:hidden}
-.fr video{width:100%;height:100%;object-fit:cover}
-
-/* 03 The Estate Experience — sticky photo stack, giant numeral, six services */
-.exp{background:var(--surface);padding:calc(var(--gap-scene) + 40px) var(--page-pad) var(--section-y)}
-.exp .stage{grid-column:1/6;position:sticky;top:calc(var(--header-h) + 3vh);height:calc(100svh - var(--header-h) - 6vh);align-self:start}
-.exp .ph{position:absolute;inset:0;z-index:1;overflow:hidden;background:var(--surface)}
-.exp .ph picture{position:absolute;inset:0}
-.exp .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0)}
-.exp .ph picture:first-child img{clip-path:inset(0)}
-.exp .cnt{position:absolute;left:0;top:-2.2em;font:500 12px/1 var(--sans);letter-spacing:.2em;color:var(--ink-2)}
-.exp .nums{position:absolute;z-index:3;right:-9vw;bottom:-3vh;height:1.05em;width:1.6em;font:400 clamp(110px,16vw,260px)/1.05 var(--display);color:var(--rose);overflow:hidden;pointer-events:none}
-.exp .nums span{position:absolute;inset:0;transform:translateY(105%);transition:transform .8s cubic-bezier(.7,0,.2,1)}
-.exp .nums span.on{transform:none}
-.exp .list{grid-column:7/13}
-.exp h2{font-size:clamp(30px,3.7vw,62px)}.exp h2 .ln{white-space:normal}.exp h2 .l2{padding-left:4vw;color:var(--rose)}
-.exp ol{margin-top:clamp(48px,7vh,96px)}
-.exp .it{min-height:50vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--ink);opacity:.26;transition:opacity .6s}
-.exp .it.on{opacity:1}
-.exp .it picture{display:none}
-.exp .it h3{font:400 clamp(30px,3.8vw,64px)/1.05 var(--display)}
-.exp .it p{margin-top:16px;max-width:24em;font-size:clamp(17px,1.4vw,20px);color:var(--ink-2)}
-.exp .fine{margin-top:clamp(40px,6vh,72px);max-width:34em;font:italic 400 clamp(18px,1.6vw,24px)/1.4 var(--accent);color:var(--ink-2);border-top:1px solid var(--ink);padding-top:20px}
-@media(max-width:900px){.exp .stage{display:none}.exp .list{grid-column:1/13}.exp .it{min-height:0;opacity:1;padding:28px 0 40px}.exp .it picture{display:block;margin-bottom:24px}.exp .it img{width:100%;aspect-ratio:4/5;object-fit:cover}.exp h2 .l2{padding-left:0}}
-@media(prefers-reduced-motion:reduce){.exp .nums span,.exp .it{transition:none}}
-
-/* 03w Who does what — dark; Gia and the human team on either side of one rose axis, the right side set lower */
-.who{background:var(--obsidian);color:var(--champagne);padding:var(--section-y) var(--page-pad);overflow-x:clip}
-.who .grid{position:relative}
-.who h2{grid-column:1/13;grid-row:1}
-.who h2 .l1{font-size:clamp(40px,8.6vw,152px)}
-.who h2 .l2{font-size:clamp(38px,7.8vw,140px);color:var(--rose-soft);padding-left:24vw;margin-top:-.04em}
-.who-ax{position:absolute;left:50%;top:calc(clamp(40px,8.6vw,152px)*2.1);bottom:0;width:1px;background:var(--rose);transform-origin:50% 0}
-.who-a{grid-column:2/6;grid-row:2;margin-top:clamp(48px,6vw,96px)}
-.who-b{grid-column:8/12;grid-row:2;margin-top:clamp(200px,24vw,380px)}
-.who-ph{aspect-ratio:4/5;overflow:hidden;background:var(--midnight)}
-.who-ph img{width:100%;height:100%;object-fit:cover}
-.who-t{margin-top:clamp(28px,3vw,44px);font-size:clamp(18px,1.5vw,22px);line-height:1.55;color:var(--platinum)}
-.who-s{display:block;margin-bottom:.3em;font-size:clamp(40px,4.6vw,78px);line-height:1;color:var(--champagne)}
-.who-b .who-s{color:var(--rose-soft)}
 @media(max-width:900px){
-  .who h2 .ln{white-space:normal}
-  .who h2 .l2{padding-left:0}
-  .who-ax{display:none}
-  .who-a,.who-b{grid-column:1/13;grid-row:auto}
-  .who-a{margin-top:48px}
-  .who-b{margin-top:72px;padding-top:40px;border-top:1px solid var(--rose)}
-  .who-ph{width:82%}
-  .who-b .who-ph{margin-left:auto}
+  .h-big .ln,.diag-t .ln{white-space:normal}
+  .h-big .l2{text-align:left}
+  .diag{display:block}
+  .diag-t .ln.pf,.diag-t .ln:last-child:not(.pf){padding-left:0}
+  .diag-ph{height:auto;aspect-ratio:4/5}
+  .diag-tx{margin-top:40px;padding:0}
+  .who-a,.who-b,.who-you,.who-note{grid-column:1/13}
+  .who-a .who-ph{margin-right:14%}
+  .who-b{margin-top:72px}
+  .who-b .who-ph{margin-left:14%}
+  .float h2 .ln{display:block}
 }
+#gia-launch{transition:opacity .25s var(--ease)}
+@media(max-width:600px){#gia-launch .gw-name,#gia-launch b{display:none}#gia-launch{min-width:0;width:auto;padding:4px}.nav:not(.is-solid)~#gia-launch{opacity:0;pointer-events:none}}
 
-/* 03h Need help? — light; a large question on the left, three statements on the right drawn in with lines */
-.hlp{background:var(--surface);padding:var(--section-y) var(--page-pad)}
-.hlp .grid{align-items:start}
-.hlp h2{grid-column:1/6;position:sticky;top:calc(var(--header-h) + 6vh)}
-.hlp h2 .l1{font-size:clamp(44px,9vw,160px)}
-.hlp h2 .l2{font-size:clamp(44px,9.6vw,172px);color:var(--rose);padding-left:5vw;margin-top:-.06em}
-.hlp-r{grid-column:7/13;padding-top:clamp(12px,2vw,32px)}
-.hlp-i{position:relative;padding:clamp(28px,3vw,44px) 0;font-size:clamp(20px,1.9vw,28px);line-height:1.45;color:var(--ink)}
-.hlp-i span{display:block}
-.hlp-i i{position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink);transform-origin:0 50%}
-.hlp-2{padding-left:clamp(20px,2.4vw,36px);font-size:clamp(26px,2.9vw,46px);line-height:1.2;color:var(--ink)}
-.hlp-2::before{content:"";position:absolute;left:0;top:clamp(28px,3vw,44px);bottom:clamp(28px,3vw,44px);width:3px;background:var(--rose)}
-.hlp-3{color:var(--ink-2);border-bottom:1px solid var(--ink)}
-.hlp .btn{margin-top:clamp(32px,4vw,56px)}
-@media(max-width:900px){
-  .hlp h2{grid-column:1/13;position:static}
-  .hlp h2 .ln{white-space:normal}
-  .hlp h2 .l2{padding-left:0}
-  .hlp-r{grid-column:1/13;padding-top:36px}
-}
-
-/* 04 Invitation — quiet type */
-.inv{background:var(--bg);padding:calc(var(--section-y)*1.1) var(--page-pad) calc(var(--section-y)*1.3)}
+/* 08 invitation: the call sits on a full-screen evening film that opens from a window */
+.inv{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:100svh;margin-top:var(--section-y);padding:30svh var(--page-pad) 112px;background:var(--obsidian);color:var(--champagne)}
+.inv video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.inv::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#0b1016e6 0,#0b101680 45%,#0b10161f 80%)}
+.inv .grid{width:100%}
 .inv h2{grid-column:1/13}
 .inv h2 .l1{font-size:clamp(46px,14vw,250px);line-height:.95}
-.inv h2 .l2{font-size:clamp(28px,6.6vw,118px);color:var(--rose);text-align:right;margin-top:-.1em}
-.inv .r{grid-column:7/13;margin-top:clamp(40px,6vw,88px);border-top:1px solid var(--ink);padding-top:24px}
-.inv .r p{font-size:clamp(18px,1.55vw,22px);color:var(--ink-2);max-width:26em}
-.inv .r .btn{margin-top:28px}
+.inv h2 .l2{font-size:clamp(28px,6.6vw,118px);color:var(--rose-soft);text-align:right;margin-top:-.1em}
+.inv .r{grid-column:7/13;margin-top:48px;border-top:1px solid var(--champagne);padding-top:24px}
+.inv .r p{font-size:clamp(18px,1.55vw,22px);color:var(--champagne);max-width:26em}
 @media(max-width:900px){.inv h2 .ln{white-space:normal}.inv h2 .l2{text-align:left}.inv .r{grid-column:1/13}}

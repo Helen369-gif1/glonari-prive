@@ -369,49 +369,91 @@ Tell us where you would like to live and what matters most in your residential e
 
 # PAGE 05 — GIA & ESTATE MANAGEMENT
 
+*(Текст перенесён дословно с утверждённого прототипа `prototype/gia/` 2026-12-15.)*
+
 ## Screen 01 — Hero
 
-**Gia™ — AI-Powered Estate Manager**
+**Gia™, AI-Powered Estate Manager**
 
 ### Enjoy your estate. Leave the management to us.
 
-Exceptional homes involve complex responsibilities. Privé brings together Gia and human estate management professionals to coordinate the residence.
+Gia is the Estate Manager of your Privé home. Working with human estate management professionals, she is designed to keep the whole residence organised, cared for and ready for you.
 
 **CTA:** Talk with Gia
 
-## Screen 02 — Meet Gia
+## Screen 02 — One Estate Manager for the Whole Home
+
+### One Estate Manager for the Whole Home
+
+**Household Staff** — Scheduling, communication and coordination, so that everyone knows what is expected and when.
+
+**Maintenance** — Service schedules, maintenance history and preventive care, from the garden to the roof.
+
+**Contractors** — Gia helps gather estimates, arrange approved work and check that it is completed.
+
+**Property Systems** — Appliances, mechanical equipment and their service needs, tracked in one place.
+
+**Estate Administration** — Help with budgets, expenses, documentation and renewals.
+
+**Personal Preferences** — The way you like your home run, remembered and applied.
+
+*Services and responsibility for costs depend on each Home agreement.*
+
+## Screen 03 — A Home Ready for Your Return
+
+### A Home Ready for Your Return
+
+*“We’ll be home this evening.”*
+
+Gia is designed to take it from there: checking planned work, contacting household staff, coordinating cleaning and preparing the residence for your arrival. If something is still outstanding, you will know.
+
+## Screen 04 — Looked After, Even While You Are Away
+
+### Looked After, Even While You Are Away
+
+Gia is designed to help keep watch over the residence, notice early signs of possible problems, coordinate maintenance and follow the work through.
+
+You hear about what matters.
+
+## Screen 05 — A Home That Understands You
+
+### A Home That Understands You
+
+Your preferences shape the home: comfort, lighting, climate and blinds, adjusted to the way you live.
+
+Where compatible technology is installed and you permit it, Gia can help bring these together and use energy thoughtfully.
+
+## Screen 06 — Human Expertise. Intelligent Coordination.
+
+### Human Expertise. Intelligent Coordination.
+
+**Gia** coordinates requests, staff schedules, maintenance records, vendor tasks and expenses.
+
+**The human team** handles physical services, judgment and escalations.
+
+**You** decide on spending, access to your home and anything important.
+
+*For immediate danger, contact local emergency services directly.*
+
+*Gia does not approve spending beyond delegated authority and does not replace certified safety systems.*
+
+## Screen 07 — Meet Gia
 
 ### A conversation, not a search box.
 
-Gia is your intelligent guide to Glonari Privé. Ask questions about the opportunity, explore residences, understand GPA or request an explanation of the information presented on the website.
+Ask Gia about the Privé program, residences, GPA or the way estate management works.
+
+Ask Gia about *(строка ввода: the Privé program / residences / GPA / the way estate management works)*
 
 **CTA:** Start a Conversation
 
-## Screen 03 — The Estate Experience
-
-### Thoughtful coordination throughout your home.
-
-**Household Staff** — Scheduling, communication and coordination.
-
-**Maintenance** — Service schedules, maintenance history and preventive care.
-
-**Contractors** — Coordinate estimates, approved work and vendors.
-
-**Property Systems** — Track appliances, mechanical equipment and service needs.
-
-**Estate Administration** — Assist with budgets, documentation and renewal coordination.
-
-**Personal Preferences** — Support a residential experience tailored to your preferences.
-
-Gia is designed to support coordination alongside qualified human professionals. Services and responsibility for costs depend on each Home agreement.
-
-## Screen 04 — Invitation
+## Screen 08 — Invitation
 
 ### More time to enjoy your home.
 
 Discover an estate experience designed around the way you want to live.
 
-**CTA:** Request a Private Consultation
+*(Экран «Need help?» убран: объединён с «Human Expertise». Кнопки в финале нет, приглашение продолжает подвал.)*
 
 ---
 
