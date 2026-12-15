@@ -18,13 +18,29 @@ Live in an exceptional home without tying your wealth to it.
 
 Cared for by Gia, your AI-powered Estate Manager.
 
-Own a property? Exchange it for company shares (GPA).
+Own a property? Exchange it for **GPA**, the non-voting Class A shares of Glonari Properties.
 
 **CTA:** I Own a Property
 
-Looking for a residence? Live in one under a separate agreement.
+Want to live in one? Make a qualifying **GPA** investment and sign a Home agreement.
 
 **CTA:** I Want to Live in One
+
+## Screen 01b — Glonari Properties (GPA) — ждёт согласования клиента
+
+### Glonari Properties
+
+**GPA**
+
+Non-voting Class A shares of Glonari Properties.
+
+Corporate equity, not cash or direct title to an individual property.
+
+Property Owners — Your property
+
+Privé Members — Your residence
+
+Investment values may rise or fall, and capital may be lost.
 
 ## Screen 02 — What is Glonari Privé
 
